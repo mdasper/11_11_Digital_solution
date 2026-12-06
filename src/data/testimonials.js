@@ -2,16 +2,17 @@ import av1 from '@/assets/avatars/avatar-1.svg';
 import av2 from '@/assets/avatars/avatar-2.svg';
 import av3 from '@/assets/avatars/avatar-3.svg';
 import av4 from '@/assets/avatars/avatar-4.svg';
+
 export const TESTIMONIALS = [
     {
         id: 'test-1',
-        name: 'Dr. J. Balasubramanian',
-        role: 'Managing Director',
+        name: 'Suganya Sailesh',
+        role: 'Co-founder',
         company: 'JB Healthcare',
-        quote: '11 11 Digital Solutions transformed our hospital presence online. Patient inquiries through our website grew over 300% in the first two months.',
+        quote: 'We had a truly wonderful experience working with him on our hospital website. To be honest, we were not always prompt in providing the required documents, content and other details. But he was incredibly patient throughout the process. He followed up consistently, guided us at every step and kept pushing us in the right direction to ensure that everything was completed on time. His commitment, dedication and attention to detail made a huge difference. He took care of everything we needed, coordinated the process so smoothly and delivered a website that turned out beautifully. What impressed us most was his patience, professionalism and determination to get things done right. Even when delays happened from our side, he never lost focus and made sure the project moved forward. The overall experience was excellent, and we are genuinely happy with the final outcome. I would wholeheartedly recommend him to anyone looking for a reliable, patient and dedicated website development professional. You can trust him to guide you through the process and deliver quality work. Thank you for making our hospital website such a great experience!',
         rating: 5,
         avatar: av1,
-        isPlaceholder: true,
+        isPlaceholder: false,
     },
     {
         id: 'test-2',

@@ -62,7 +62,7 @@ export const Navbar = () => {
     <>
       <header
         className={cn(
-          'fixed top-0 left-0 right-0 z-[60] w-full bg-[#162230]/92 backdrop-blur-xl border-b border-[#C8D9E6]/15 shadow-[0_8px_32px_rgba(0,0,0,0.45)] transition-all duration-300 ease-out',
+          'fixed top-0 left-0 right-0 z-[60] w-full bg-[#162230]/95 backdrop-blur-xl border-b border-[#C8D9E6]/15 shadow-[0_8px_32px_rgba(0,0,0,0.45)] transition-all duration-300 ease-out',
           isVisible ? 'translate-y-0 opacity-100' : '-translate-y-full opacity-0 pointer-events-none'
         )}
       >
@@ -119,7 +119,7 @@ export const Navbar = () => {
                           !servicesOpen && 'opacity-0 -translate-y-2 pointer-events-none'
                         )}
                       >
-                        <div className="relative rounded-2xl bg-[#1B2736]/98 backdrop-blur-2xl border border-[#C8D9E6]/20 p-2 shadow-[0_20px_50px_rgba(15,24,36,0.45)] overflow-hidden">
+                        <div className="relative rounded-2xl bg-[#162230] border border-[#C8D9E6]/25 p-2.5 shadow-[0_24px_60px_rgba(10,18,28,0.9)] overflow-hidden">
                           {/* Ambient Teal top line */}
                           <div className="pointer-events-none absolute top-0 left-4 right-4 h-[1.5px] bg-gradient-to-r from-transparent via-[#567C8D] to-transparent" />
 
