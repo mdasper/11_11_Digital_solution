@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { Menu, X, ArrowRight, ArrowUpRight, Globe, TrendingUp, Smartphone, Film, Phone, Mail, ChevronDown } from 'lucide-react'
 import { MAIN_NAV_ITEMS, SERVICES_MEGA_MENU, CONTACT_INFO } from '@/data/navigation'
-import logoImg from '@/assets/logo-clean.png'
+import logoImg from '@/assets/logo-dark-bg.png'
 import { Button } from '@/components/ui/Button'
 import { cn } from '@/lib/utils'
 
@@ -62,7 +62,7 @@ export const Navbar = () => {
     <>
       <header
         className={cn(
-          'fixed top-0 left-0 right-0 z-[60] w-full bg-[#F5EFEB]/95 backdrop-blur-xl border-b border-[#2F4156]/10 shadow-[0_8px_30px_rgba(47,65,86,0.08)] transition-all duration-300 ease-out',
+          'fixed top-0 left-0 right-0 z-[60] w-full bg-[#162230]/92 backdrop-blur-xl border-b border-[#C8D9E6]/15 shadow-[0_8px_32px_rgba(0,0,0,0.45)] transition-all duration-300 ease-out',
           isVisible ? 'translate-y-0 opacity-100' : '-translate-y-full opacity-0 pointer-events-none'
         )}
       >
@@ -74,12 +74,12 @@ export const Navbar = () => {
           {/* LEFT: High-Fidelity Transparent Brand Logo */}
           <Link
             to="/"
-            className="flex items-center group relative z-20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#567C8D] rounded-xl py-0.5"
+            className="flex items-center group relative z-20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8D9E6] rounded-xl py-0.5"
           >
             <img
               src={logoImg}
               alt="11 11 Digital Solutions"
-              className="h-10 sm:h-12 lg:h-14 xl:h-16 w-auto object-contain transition-transform duration-300 group-hover:scale-105 drop-shadow-[0_2px_10px_rgba(47,65,86,0.18)]"
+              className="h-10 sm:h-12 lg:h-14 xl:h-16 w-auto object-contain transition-transform duration-300 group-hover:scale-105 drop-shadow-[0_2px_14px_rgba(200,217,230,0.25)]"
             />
           </Link>
 
@@ -101,10 +101,10 @@ export const Navbar = () => {
                       <Link
                         to={item.href}
                         className={cn(
-                          'px-4 py-2 rounded-full text-sm font-semibold tracking-wide transition-all duration-200 flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#567C8D]',
+                          'px-4 py-2 rounded-full text-sm font-semibold tracking-wide transition-all duration-200 flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8D9E6]',
                           location.pathname.startsWith('/services')
-                            ? 'text-[#2F4156] font-bold bg-[#C8D9E6]/65 border border-[#567C8D]/30'
-                            : 'text-[#2F4156]/80 hover:text-[#2F4156] hover:bg-[#C8D9E6]/35'
+                            ? 'text-[#C8D9E6] font-bold bg-[#567C8D]/25 border border-[#C8D9E6]/35'
+                            : 'text-white/85 hover:text-white hover:bg-white/[0.08]'
                         )}
                       >
                         <span>{item.label}</span>
@@ -154,15 +154,15 @@ export const Navbar = () => {
                     key={item.label}
                     to={item.href}
                     className={cn(
-                      'relative px-4 py-2 rounded-full text-sm font-semibold tracking-wide transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#567C8D]',
+                      'relative px-4 py-2 rounded-full text-sm font-semibold tracking-wide transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8D9E6]',
                       isActive
-                        ? 'text-[#2F4156] font-bold bg-[#C8D9E6]/65 border border-[#567C8D]/30'
-                        : 'text-[#2F4156]/80 hover:text-[#2F4156] hover:bg-[#C8D9E6]/35'
+                        ? 'text-[#C8D9E6] font-bold bg-[#567C8D]/25 border border-[#C8D9E6]/35'
+                        : 'text-white/85 hover:text-white hover:bg-white/[0.08]'
                     )}
                   >
                     {item.label}
                     {isActive && (
-                      <span className="absolute bottom-1 left-4 right-4 h-0.5 bg-[#567C8D] rounded-full" />
+                      <span className="absolute bottom-1 left-4 right-4 h-0.5 bg-[#C8D9E6] rounded-full" />
                     )}
                   </Link>
                 )
@@ -172,7 +172,7 @@ export const Navbar = () => {
             {/* Right Action: CTA Button */}
             <div className="flex items-center gap-3">
               <Link to="/contact">
-                <Button variant="primary" size="md" className="text-xs font-bold uppercase tracking-wider shadow-crimson-glow">
+                <Button variant="primary" size="md" className="text-xs font-bold uppercase tracking-wider shadow-crimson-glow border border-[#C8D9E6]/25">
                   <span>Get a Free Quote</span>
                   <ArrowRight className="w-3.5 h-3.5 ml-1.5" />
                 </Button>
@@ -184,7 +184,7 @@ export const Navbar = () => {
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 rounded-full text-[#2F4156] hover:text-[#567C8D] hover:bg-[#C8D9E6]/40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#567C8D]"
+            className="md:hidden p-2 rounded-full text-white hover:text-[#C8D9E6] hover:bg-white/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8D9E6]"
             aria-label={mobileMenuOpen ? 'Close Menu' : 'Open Menu'}
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
