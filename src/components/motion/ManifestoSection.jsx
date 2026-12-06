@@ -1,6 +1,6 @@
 import React from 'react'
 import { Code2, Film, TrendingUp } from 'lucide-react'
-import logoImg from '@/assets/logo-clean.png'
+import logoImg from '@/assets/logo-dark-bg.png'
 import { WordStream } from '@/components/motion/WordStream'
 
 export const ManifestoSection = () => {
@@ -72,25 +72,25 @@ export const ManifestoSection = () => {
             </WordStream>
           </div>
 
-          {/* Right Column: Official 11 11 Brand Emblem Showcase */}
+          {/* Right Column: Official 11 11 Brand Emblem Showcase (Dark Navy Stage) */}
           <div className="lg:col-span-5 xl:col-span-5 flex justify-center lg:justify-end">
-            <div className="relative w-full max-w-[440px] rounded-[36px] overflow-hidden bg-gradient-to-br from-[#2F4156] via-[#3A506B] to-[#1B2736] border border-[#C8D9E6]/30 p-3 sm:p-4 shadow-[0_24px_60px_rgba(47,65,86,0.22)] group hover:shadow-[0_32px_75px_rgba(47,65,86,0.3)] transition-all duration-500">
-              <div className="relative w-full aspect-[4/3] rounded-[28px] overflow-hidden bg-gradient-to-br from-[#F5EFEB] via-[#FFFFFF] to-[#C8D9E6]/65 flex items-center justify-center p-8">
+            <div className="relative w-full max-w-[440px] rounded-[36px] overflow-hidden bg-gradient-to-br from-[#F5EFEB] via-[#FFFFFF] to-[#C8D9E6]/50 border border-[#2F4156]/15 p-3 sm:p-4 shadow-[0_24px_60px_rgba(47,65,86,0.16)] group hover:shadow-[0_32px_75px_rgba(47,65,86,0.25)] transition-all duration-500">
+              <div className="relative w-full aspect-[4/3] rounded-[28px] overflow-hidden bg-gradient-to-br from-[#162230] via-[#1B2736] to-[#101924] flex items-center justify-center p-8">
                 {/* Ambient Center Glow behind Logo */}
-                <div className="absolute w-56 h-56 rounded-full bg-[#C8D9E6]/45 blur-[55px] pointer-events-none group-hover:bg-[#567C8D]/25 transition-all duration-500" />
-                <div className="absolute -top-12 -right-12 w-36 h-36 rounded-full bg-[#567C8D]/15 blur-[45px] pointer-events-none" />
+                <div className="absolute w-56 h-56 rounded-full bg-[#567C8D]/25 blur-[55px] pointer-events-none group-hover:bg-[#C8D9E6]/25 transition-all duration-500" />
+                <div className="absolute -top-12 -right-12 w-36 h-36 rounded-full bg-[#C8D9E6]/15 blur-[45px] pointer-events-none" />
 
                 {/* 11 11 Official Brand Logo */}
                 <img
                   src={logoImg}
                   alt="11 11 Digital Solutions Official Logo"
-                  className="relative z-10 w-full max-w-[280px] h-auto object-contain drop-shadow-[0_10px_25px_rgba(47,65,86,0.2)] group-hover:scale-105 transition-transform duration-500"
+                  className="relative z-10 w-full max-w-[280px] h-auto object-contain drop-shadow-[0_0_28px_rgba(200,217,230,0.3)] group-hover:scale-105 transition-transform duration-500"
                 />
 
-                <div className="absolute inset-0 bg-gradient-to-t from-[#2F4156]/10 via-transparent to-transparent pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent pointer-events-none" />
 
                 {/* Floating Glass Label */}
-                <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between px-3.5 py-2 rounded-2xl bg-[#2F4156]/95 backdrop-blur-md border border-[#C8D9E6]/25 z-20 shadow-md">
+                <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between px-3.5 py-2 rounded-2xl bg-[#101924]/80 backdrop-blur-md border border-[#C8D9E6]/20 z-20 shadow-md">
                   <div className="flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-[#C8D9E6] animate-pulse" />
                     <span className="text-[11px] font-mono font-bold tracking-widest text-white uppercase">
