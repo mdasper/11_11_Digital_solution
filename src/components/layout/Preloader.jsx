@@ -44,11 +44,11 @@ export const Preloader = ({ onComplete }) => {
             y: '-100%',
             transition: { duration: 0.6, ease: [0.77, 0, 0.175, 1] },
           }}
-          className="fixed inset-0 z-[10000] bg-[#F5EFEB] flex items-center justify-center select-none overflow-hidden text-[#2F4156]"
+          className="fixed inset-0 z-[10000] bg-[#101924] flex items-center justify-center select-none overflow-hidden text-white"
         >
-          {/* Volumetric Radial Ambient Sky Blue Glowing Nebula */}
+          {/* Volumetric Radial Ambient Sky Blue & Teal Glowing Nebula */}
           <div
-            className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] rounded-full bg-[#C8D9E6]/55 blur-[160px]"
+            className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] rounded-full bg-[#567C8D]/20 blur-[170px]"
             aria-hidden="true"
           />
 
@@ -70,7 +70,7 @@ export const Preloader = ({ onComplete }) => {
               <img
                 src={logoImg}
                 alt="11 11 Digital Solutions"
-                className="w-auto h-20 sm:h-24 md:h-28 object-contain drop-shadow-[0_10px_30px_rgba(47,65,86,0.22)]"
+                className="w-auto h-20 sm:h-24 md:h-28 object-contain drop-shadow-[0_0_35px_rgba(200,217,230,0.45)]"
               />
             </motion.div>
 
@@ -87,8 +87,8 @@ export const Preloader = ({ onComplete }) => {
               }}
               className="absolute left-[-15%] right-[-15%] top-1/2 -translate-y-1/2 h-[2.5px] z-20 pointer-events-none"
               style={{
-                background: 'linear-gradient(90deg, transparent, #C8D9E6, #2F4156, #567C8D, transparent)',
-                boxShadow: '0 0 18px #567C8D, 0 0 35px #2F4156',
+                background: 'linear-gradient(90deg, transparent, #FFFFFF, #C8D9E6, #567C8D, transparent)',
+                boxShadow: '0 0 18px #C8D9E6, 0 0 35px #567C8D',
               }}
             />
           </div>
