@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUp, ArrowUpRight } from 'lucide-react';
-import logoImg from '@/assets/logo-clean.png';
+import logoImg from '@/assets/logo-dark-bg.png';
 import { MAIN_NAV_ITEMS, SERVICES_MEGA_MENU } from '@/data/navigation';
 
 const WhatsAppIcon = ({ className = "w-5 h-5" }) => (
@@ -40,11 +40,11 @@ export const Footer = () => {
 
                     {/* Left: Logo + One-liner */}
                     <div className="lg:col-span-4 flex flex-col items-start">
-                        <Link to="/" className="inline-block mb-5 group px-4 py-2.5 rounded-2xl bg-[#F5EFEB] border border-[#C8D9E6]/40 shadow-[0_8px_25px_rgba(0,0,0,0.25)]">
+                        <Link to="/" className="inline-block mb-5 group">
                             <img
                                 src={logoImg}
                                 alt="11 11 Digital Solutions"
-                                className="h-10 sm:h-11 lg:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                                className="h-11 sm:h-12 lg:h-14 w-auto object-contain transition-transform duration-300 group-hover:scale-105 drop-shadow-[0_4px_18px_rgba(200,217,230,0.2)]"
                             />
                         </Link>
                         <p className="text-[#C8D9E6]/75 text-sm leading-relaxed max-w-sm">

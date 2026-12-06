@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import logoImg from '@/assets/logo-clean.png';
+import logoImg from '@/assets/logo-dark-bg.png';
 
 export const Preloader = ({ onComplete }) => {
   const [isFinished, setIsFinished] = useState(false);
