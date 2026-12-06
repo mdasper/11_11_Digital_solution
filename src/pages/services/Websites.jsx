@@ -366,7 +366,7 @@ const Websites = () => {
 
                   {/* Code / Architecture Terminal Display */}
                   <div className="rounded-xl bg-black/60 border border-white/10 p-4 font-mono text-xs text-white/85 leading-relaxed overflow-x-auto mb-5">
-                    <pre className="text-[11.5px] text-[#FFB3C7] font-mono whitespace-pre-wrap">
+                    <pre className="text-[11.5px] text-[#C8D9E6] font-mono whitespace-pre-wrap">
                       {activeStep.codeSnippet}
                     </pre>
                   </div>

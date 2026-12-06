@@ -269,7 +269,7 @@ const Services = () => {
         </section>
 
         {/* 5. BOTTOM CTA (High-Impact Velvet Dark Rose Stage) */}
-        <section className="py-24 sm:py-32 px-6 sm:px-8 bg-gradient-to-br from-[#1C0813] via-[#280B1B] to-[#12050D] text-white relative overflow-hidden text-center border-t border-crimson/25">
+        <section className="py-24 sm:py-32 px-6 sm:px-8 bg-gradient-to-br from-[#1C0813] via-[#2F4156] to-[#12050D] text-white relative overflow-hidden text-center border-t border-crimson/25">
           <div className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-crimson/20 blur-[130px] rounded-full" />
 
           <StreamReveal>

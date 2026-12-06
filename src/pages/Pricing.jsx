@@ -208,7 +208,7 @@ const Pricing = () => {
         </section>
 
         {/* 5. BESPOKE ENTERPRISE BANNER (High-Impact Velvet Dark Rose Stage) */}
-        <section className="py-20 px-6 sm:px-8 bg-gradient-to-br from-[#1C0813] via-[#280B1B] to-[#12050D] text-white border-t border-crimson/25 relative overflow-hidden">
+        <section className="py-20 px-6 sm:px-8 bg-gradient-to-br from-[#1C0813] via-[#2F4156] to-[#12050D] text-white border-t border-crimson/25 relative overflow-hidden">
           <StreamReveal>
             <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
             <div className="max-w-xl">

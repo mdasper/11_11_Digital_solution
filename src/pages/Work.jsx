@@ -232,7 +232,7 @@ const Work = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-60px' }}
               transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-24 sm:mt-32 rounded-[32px] p-8 sm:p-14 bg-gradient-to-br from-[#1C0813] via-[#280B1B] to-[#12050D] text-white border border-crimson/30 relative overflow-hidden shadow-[0_24px_70px_rgba(47,65,86,0.5)]"
+              className="mt-24 sm:mt-32 rounded-[32px] p-8 sm:p-14 bg-gradient-to-br from-[#1C0813] via-[#2F4156] to-[#12050D] text-white border border-crimson/30 relative overflow-hidden shadow-[0_24px_70px_rgba(47,65,86,0.5)]"
             >
               <div className="pointer-events-none absolute top-0 right-0 w-80 h-80 bg-crimson/20 rounded-full blur-[100px]"/>
 

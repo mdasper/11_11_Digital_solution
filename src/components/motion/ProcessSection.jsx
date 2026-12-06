@@ -141,7 +141,7 @@ export const ProcessSection = () => {
 
                 {/* Bottom Deliverable Bar */}
                 <div className="pt-6 border-t border-white/10">
-                  <span className="text-[11px] font-mono font-bold text-[#FF80A0] uppercase tracking-wider block mb-1">
+                  <span className="text-[11px] font-mono font-bold text-[#8FB3C9] uppercase tracking-wider block mb-1">
                     Deliverable
                   </span>
                   <p className="text-xs font-bold text-white">

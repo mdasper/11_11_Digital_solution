@@ -4,20 +4,31 @@
 
 :root {
   /* Luxury Navy, Teal, Sky Blue, Beige & White Palette */
-  --ink: #FFFFFF;             /* Pure White */
-  --blush: #F5EFEB;           /* Warm Luxury Beige */
-  --rose-tint: #EDF3F7;       /* Delicate Sky Blue Tint */
-  --charcoal: #1E2C3C;        /* Deep Navy Surface */
-  --graphite: #C8D9E6;        /* Sky Blue Border Tint */
-  --crimson: #567C8D;         /* Primary Teal Accent */
-  --magenta: #2F4156;         /* Primary Deep Navy */
-  --burgundy: #1B2736;        /* Deepest Navy Shade */
+  --ink: #FFFFFF;
+  /* Pure White */
+  --blush: #F5EFEB;
+  /* Warm Luxury Beige */
+  --rose-tint: #EDF3F7;
+  /* Delicate Sky Blue Tint */
+  --charcoal: #1E2C3C;
+  /* Deep Navy Surface */
+  --graphite: #C8D9E6;
+  /* Sky Blue Border Tint */
+  --crimson: #567C8D;
+  /* Primary Teal Accent */
+  --magenta: #2F4156;
+  /* Primary Deep Navy */
+  --burgundy: #1B2736;
+  /* Deepest Navy Shade */
   --offwhite: #FFFFFF;
-  --text-dark: #2F4156;       /* Primary text: Deep crisp Navy */
-  --text-dark-muted: #567C8D; /* Secondary text: Refined Teal */
+  --text-dark: #2F4156;
+  /* Primary text: Deep crisp Navy */
+  --text-dark-muted: #567C8D;
+  /* Secondary text: Refined Teal */
   --text-light: #2F4156;
   --text-light-muted: #567C8D;
-  --line-dark: rgba(47, 65, 86, 0.1); /* Subtle hairline borders */
+  --line-dark: rgba(47, 65, 86, 0.1);
+  /* Subtle hairline borders */
   --line-light: rgba(47, 65, 86, 0.08);
   --grad: linear-gradient(135deg, #567C8D 0%, #2F4156 100%);
   --grad-hover: linear-gradient(135deg, #648EA0 0%, #3A506B 100%);
@@ -65,7 +76,8 @@ html {
   font-family: var(--font-body);
   background-color: #FFFFFF;
   color: var(--text-dark);
-  scroll-behavior: auto !important; /* Managed by Lenis */
+  scroll-behavior: auto !important;
+  /* Managed by Lenis */
   overflow-x: hidden;
 }
 
@@ -79,7 +91,12 @@ body {
 }
 
 /* Headings */
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: var(--font-display);
   letter-spacing: -0.035em;
   font-weight: 700;
@@ -96,7 +113,8 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* Gradient text utility */
-.text-gradient-crimson, .text-gradient {
+.text-gradient-crimson,
+.text-gradient {
   background: var(--grad);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -120,13 +138,16 @@ h1, h2, h3, h4, h5, h6 {
 ::-webkit-scrollbar {
   width: 6px;
 }
+
 ::-webkit-scrollbar-track {
   background: var(--ink);
 }
+
 ::-webkit-scrollbar-thumb {
   background: rgba(86, 124, 141, 0.35);
   border-radius: var(--r-pill);
 }
+
 ::-webkit-scrollbar-thumb:hover {
   background: var(--crimson);
 }
