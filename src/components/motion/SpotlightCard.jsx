@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { cn } from '@/lib/utils';
-export const SpotlightCard = ({ children, className, tilt = true, spotlightColor = 'rgba(248, 17, 90, 0.08)', ...props }) => {
+export const SpotlightCard = ({ children, className, tilt = true, spotlightColor = 'rgba(86, 124, 141, 0.08)', ...props }) => {
     const cardRef = useRef(null);
     const [coords, setCoords] = useState({ x: 0, y: 0 });
     const [isHovered, setIsHovered] = useState(false);
@@ -31,7 +31,7 @@ export const SpotlightCard = ({ children, className, tilt = true, spotlightColor
     return (<div ref={cardRef} onMouseMove={handleMouseMove} onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave} style={{
             transform: isHovered ? transform : undefined,
             transition: isHovered ? 'transform 0.1s ease-out' : 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)',
-        }} className={cn('group relative rounded-[28px] bg-white border border-black/[0.08] shadow-[0_10px_30px_rgba(18,14,17,0.05)] p-6 sm:p-8 overflow-hidden transition-all duration-300', className)} {...props}>
+        }} className={cn('group relative rounded-[28px] bg-white border border-black/[0.08] shadow-[0_10px_30px_rgba(47,65,86,0.05)] p-6 sm:p-8 overflow-hidden transition-all duration-300', className)} {...props}>
       {/* Radial spotlight effect */}
       <div className="pointer-events-none absolute -inset-px rounded-[28px] opacity-0 transition-opacity duration-300 group-hover:opacity-100" style={{
             background: `radial-gradient(550px circle at ${coords.x}px ${coords.y}px, ${spotlightColor}, transparent 45%)`,
@@ -39,7 +39,7 @@ export const SpotlightCard = ({ children, className, tilt = true, spotlightColor
 
       {/* Dynamic border specular shine */}
       <div className="pointer-events-none absolute -inset-px rounded-[28px] opacity-0 transition-opacity duration-300 group-hover:opacity-100 z-10" style={{
-            border: '1px solid rgba(248, 17, 90, 0.4)',
+            border: '1px solid rgba(86, 124, 141, 0.4)',
             maskImage: `radial-gradient(280px circle at ${coords.x}px ${coords.y}px, black, transparent)`,
             WebkitMaskImage: `radial-gradient(280px circle at ${coords.x}px ${coords.y}px, black, transparent)`,
         }} aria-hidden="true"/>

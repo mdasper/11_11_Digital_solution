@@ -44,7 +44,7 @@ const ROADMAP_STEPS = [
     ],
     visualBadge: 'DESIGN CRAFT',
     visualMetrics: { primary: 'Bespoke UI System', secondary: 'Zero Generic Templates' },
-    codeSnippet: '// Day 02: Design Tokens & Palette\nconst tokens = {\n  palette: ["#0D0A0C", "#FF2D6C", "#FAF5F8"],\n  typography: ["Syne Display", "Plus Jakarta Sans"],\n  aesthetic: "Velvet Obsidian Luxury"\n};'
+    codeSnippet: '// Day 02: Design Tokens & Palette\nconst tokens = {\n  palette: ["#182433", "#7BA3B8", "#F5EFEB"],\n  typography: ["Syne Display", "Plus Jakarta Sans"],\n  aesthetic: "Velvet Obsidian Luxury"\n};'
   },
   {
     day: 'Day 03',
@@ -158,7 +158,7 @@ const Websites = () => {
 
       <div ref={containerRef} className="min-h-screen">
         {/* 1. Hero: Signature Dark Obsidian Velvet Stage */}
-        <section className="pt-36 sm:pt-44 pb-20 sm:pb-28 px-6 sm:px-8 lg:px-12 bg-[#0A0709] text-white border-b border-white/[0.08] relative overflow-hidden">
+        <section className="pt-36 sm:pt-44 pb-20 sm:pb-28 px-6 sm:px-8 lg:px-12 bg-[#141E2B] text-white border-b border-white/[0.08] relative overflow-hidden">
           {/* Ambient Crimson Radial Glow Lights */}
           <div className="pointer-events-none absolute -top-40 left-1/4 w-[700px] h-[350px] bg-crimson/20 blur-[150px] rounded-full" />
           <div className="pointer-events-none absolute bottom-0 right-10 w-[500px] h-[300px] bg-crimson/10 blur-[130px] rounded-full" />
@@ -168,7 +168,7 @@ const Websites = () => {
               {/* Left Column: Headline & Action */}
               <div className="lg:col-span-7">
                 <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-crimson/20 border border-crimson/35 shadow-sm mb-6">
-                  <span className="font-mono text-xs font-bold text-[#FFA3BD] tracking-widest uppercase">
+                  <span className="font-mono text-xs font-bold text-[#C8D9E6] tracking-widest uppercase">
                     || Core Capability 01 · Websites
                   </span>
                   <span className="w-1.5 h-1.5 rounded-full bg-crimson animate-pulse"/>
@@ -179,7 +179,7 @@ const Websites = () => {
                   className="text-4xl sm:text-6xl md:text-7xl font-display font-extrabold tracking-tight leading-[1.05] mb-6 text-white"
                 >
                   Fast, beautiful websites that turn visitors into{' '}
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-crimson via-[#FF5E8E] to-crimson">
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-crimson via-[#C8D9E6] to-crimson">
                     customers
                   </span>.
                 </WordStream>
@@ -204,9 +204,9 @@ const Websites = () => {
 
               {/* Right Column: Hero Visual Asset */}
               <div className="lg:col-span-5">
-                <div className="relative rounded-3xl overflow-hidden aspect-[4/3] bg-black/60 border border-white/12 shadow-[0_25px_70px_rgba(0,0,0,0.85),0_0_35px_rgba(255,45,108,0.18)] group">
+                <div className="relative rounded-3xl overflow-hidden aspect-[4/3] bg-black/60 border border-white/12 shadow-[0_25px_70px_rgba(0,0,0,0.85),0_0_35px_rgba(200,217,230,0.18)] group">
                   <img src={heroWebsitesImg} alt="11 11 High performance web development" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0A0709] via-transparent to-transparent opacity-60" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#141E2B] via-transparent to-transparent opacity-60" />
                   <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs font-mono text-white/90 bg-black/60 backdrop-blur-md px-3.5 py-2 rounded-xl border border-white/10">
                     <span className="flex items-center gap-2">
                       <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
@@ -230,8 +230,8 @@ const Websites = () => {
                 || Rapid Deployment Protocol
               </span>
             </div>
-            <h2 className="text-3xl sm:text-5xl font-display font-extrabold tracking-tight text-[#120E11] mb-4">
-              From concept to live website in <span className="text-transparent bg-clip-text bg-gradient-to-r from-crimson via-[#FF5E8E] to-crimson">5 days</span>.
+            <h2 className="text-3xl sm:text-5xl font-display font-extrabold tracking-tight text-[#2F4156] mb-4">
+              From concept to live website in <span className="text-transparent bg-clip-text bg-gradient-to-r from-crimson via-[#C8D9E6] to-crimson">5 days</span>.
             </h2>
             <p className="text-text-dark-muted text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
               No months of agency runarounds or stalled timelines. We operate with surgical agility to design, engineer, and deploy your flagship web asset in 120 hours.
@@ -251,8 +251,8 @@ const Websites = () => {
                     onClick={() => setActiveDayIndex(idx)}
                     className={`group relative p-3 sm:p-4 rounded-xl transition-all duration-300 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crimson ${
                       isActive
-                        ? 'bg-[#120811] text-white shadow-lg shadow-black/20 border border-crimson/30'
-                        : 'bg-transparent hover:bg-black/[0.04] text-[#120E11]'
+                        ? 'bg-[#1D2A3A] text-white shadow-lg shadow-black/20 border border-crimson/30'
+                        : 'bg-transparent hover:bg-black/[0.04] text-[#2F4156]'
                     }`}
                   >
                     <div className="flex items-center justify-between mb-1">
@@ -279,7 +279,7 @@ const Websites = () => {
           </div>
 
           {/* Active Day Spotlight Card */}
-          <div className="max-w-5xl mx-auto rounded-[32px] sm:rounded-[36px] bg-white border border-black/[0.08] p-6 sm:p-10 lg:p-12 shadow-[0_25px_70px_rgba(18,14,17,0.06)] relative overflow-hidden">
+          <div className="max-w-5xl mx-auto rounded-[32px] sm:rounded-[36px] bg-white border border-black/[0.08] p-6 sm:p-10 lg:p-12 shadow-[0_25px_70px_rgba(47,65,86,0.06)] relative overflow-hidden">
             {/* Top Crimson Accent line */}
             <div className="pointer-events-none absolute top-0 left-12 right-12 h-[2px] bg-gradient-to-r from-transparent via-crimson to-transparent" />
 
@@ -287,14 +287,14 @@ const Websites = () => {
               {/* Left Column: Day Milestones & Deliverables */}
               <div className="lg:col-span-6 space-y-6">
                 <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-2xl bg-[#120811] text-crimson flex items-center justify-center font-display font-extrabold text-xl shadow-md border border-crimson/30">
+                  <div className="w-12 h-12 rounded-2xl bg-[#1D2A3A] text-crimson flex items-center justify-center font-display font-extrabold text-xl shadow-md border border-crimson/30">
                     {activeStep.dayNumber}
                   </div>
                   <div>
                     <span className="text-[11px] font-mono uppercase tracking-widest text-crimson font-bold block">
                       || {activeStep.timeline}
                     </span>
-                    <h3 className="text-xl sm:text-2xl font-display font-extrabold text-[#120E11] leading-tight">
+                    <h3 className="text-xl sm:text-2xl font-display font-extrabold text-[#2F4156] leading-tight">
                       {activeStep.title}
                     </h3>
                   </div>
@@ -306,7 +306,7 @@ const Websites = () => {
 
                 {/* Deliverables Checklist */}
                 <div className="space-y-2.5 pt-2">
-                  <span className="text-xs font-mono font-bold text-[#120E11] uppercase tracking-wider block">
+                  <span className="text-xs font-mono font-bold text-[#2F4156] uppercase tracking-wider block">
                     Day {activeStep.dayNumber} Output Deliverables:
                   </span>
                   {activeStep.deliverables.map((item, dIdx) => (
@@ -322,7 +322,7 @@ const Websites = () => {
                   <button
                     type="button"
                     onClick={() => setActiveDayIndex((prev) => (prev > 0 ? prev - 1 : ROADMAP_STEPS.length - 1))}
-                    className="p-2.5 rounded-xl border border-black/10 hover:border-black/20 text-[#120E11] hover:bg-black/[0.04] transition-all cursor-pointer"
+                    className="p-2.5 rounded-xl border border-black/10 hover:border-black/20 text-[#2F4156] hover:bg-black/[0.04] transition-all cursor-pointer"
                     aria-label="Previous day"
                   >
                     <ArrowLeft className="w-4 h-4" />
@@ -330,7 +330,7 @@ const Websites = () => {
                   <button
                     type="button"
                     onClick={() => setActiveDayIndex((prev) => (prev < ROADMAP_STEPS.length - 1 ? prev + 1 : 0))}
-                    className="flex-1 flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#120811] hover:bg-crimson text-white text-xs font-bold transition-all shadow-md cursor-pointer group/next"
+                    className="flex-1 flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#1D2A3A] hover:bg-crimson text-white text-xs font-bold transition-all shadow-md cursor-pointer group/next"
                   >
                     <span>Proceed to Day {activeDayIndex < 4 ? `0${activeDayIndex + 2}` : '01'}</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover/next:translate-x-1 transition-transform" />
@@ -340,7 +340,7 @@ const Websites = () => {
 
               {/* Right Column: Visual Console & Live Simulation */}
               <div className="lg:col-span-6">
-                <div className="rounded-[28px] bg-[#0E0B0D] text-white p-6 sm:p-7 border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.8)] relative overflow-hidden">
+                <div className="rounded-[28px] bg-[#1B2736] text-white p-6 sm:p-7 border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.8)] relative overflow-hidden">
                   <div className="pointer-events-none absolute -top-16 -right-16 w-40 h-40 bg-crimson/20 rounded-full blur-[50px]" />
                   
                   {/* Console Header */}
@@ -351,7 +351,7 @@ const Websites = () => {
                         {activeStep.visualBadge}
                       </span>
                     </div>
-                    <span className="text-[10px] font-mono text-[#FF9BB5]">
+                    <span className="text-[10px] font-mono text-[#C8D9E6]">
                       Sprint Progress: {activeStep.progress}%
                     </span>
                   </div>
@@ -359,7 +359,7 @@ const Websites = () => {
                   {/* Progress Bar */}
                   <div className="w-full h-1.5 bg-white/10 rounded-full overflow-hidden mb-5">
                     <div
-                      className="h-full bg-gradient-to-r from-crimson to-[#FFA3BD] transition-all duration-500 rounded-full"
+                      className="h-full bg-gradient-to-r from-crimson to-[#C8D9E6] transition-all duration-500 rounded-full"
                       style={{ width: `${activeStep.progress}%` }}
                     />
                   </div>
@@ -379,7 +379,7 @@ const Websites = () => {
                     </div>
                     <div className="p-2.5 rounded-xl bg-white/[0.04] border border-white/[0.08]">
                       <span className="text-[10px] font-mono text-white/50 block">Architecture</span>
-                      <span className="text-xs font-bold text-[#FFA3BD] mt-0.5 block">{activeStep.visualMetrics.secondary}</span>
+                      <span className="text-xs font-bold text-[#C8D9E6] mt-0.5 block">{activeStep.visualMetrics.secondary}</span>
                     </div>
                   </div>
                 </div>
@@ -401,17 +401,17 @@ const Websites = () => {
         </section>
 
         {/* 3. Website Types Grid: Dark Obsidian Stage */}
-        <section className="py-28 sm:py-36 px-6 sm:px-8 bg-[#0D0A0C] text-white border-b border-white/[0.08] relative overflow-hidden">
+        <section className="py-28 sm:py-36 px-6 sm:px-8 bg-[#182433] text-white border-b border-white/[0.08] relative overflow-hidden">
           <div className="pointer-events-none absolute -top-40 right-10 w-[500px] h-[500px] rounded-full bg-crimson/15 blur-[140px]" />
           
           <div className="max-w-7xl mx-auto relative z-10">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
               <div>
-                <span className="text-xs font-mono uppercase tracking-widest text-[#FFA3BD] font-bold block mb-3">
+                <span className="text-xs font-mono uppercase tracking-widest text-[#C8D9E6] font-bold block mb-3">
                   || Industry Solutions
                 </span>
                 <h2 className="text-3xl sm:text-5xl font-display font-extrabold tracking-tight text-white">
-                  Tailored for your <span className="text-transparent bg-clip-text bg-gradient-to-r from-crimson to-[#FFA3BD]">business model</span>.
+                  Tailored for your <span className="text-transparent bg-clip-text bg-gradient-to-r from-crimson to-[#C8D9E6]">business model</span>.
                 </h2>
               </div>
               <p className="text-white/70 text-sm max-w-sm leading-relaxed">
@@ -423,7 +423,7 @@ const Websites = () => {
               {websiteTypes.map((type, idx) => (
                 <SpotlightCard key={idx} className="p-8 flex flex-col justify-between bg-[#160B14]/90 border border-white/10 hover:border-crimson/40 text-white shadow-xl rounded-2xl group transition-all">
                   <div>
-                    <span className="text-[10px] font-mono uppercase px-2.5 py-1 rounded bg-crimson/20 border border-crimson/30 text-[#FFA3BD] font-bold mb-4 inline-block">
+                    <span className="text-[10px] font-mono uppercase px-2.5 py-1 rounded bg-crimson/20 border border-crimson/30 text-[#C8D9E6] font-bold mb-4 inline-block">
                       {type.tag}
                     </span>
                     <h3 className="text-xl font-display font-bold text-white mb-2 group-hover:text-crimson transition-colors">
@@ -447,13 +447,13 @@ const Websites = () => {
         </section>
 
         {/* 4. Tech Highlights */}
-        <section className="py-24 px-6 sm:px-8 bg-[#F8F5F7]/60 border-b border-black/[0.06]">
+        <section className="py-24 px-6 sm:px-8 bg-[#F5EFEB]/60 border-b border-black/[0.06]">
           <div className="max-w-7xl mx-auto">
             <div className="text-center max-w-2xl mx-auto mb-16">
               <span className="text-xs font-mono uppercase tracking-widest text-crimson block mb-3">
                 || Modern Tech Stack
               </span>
-              <h2 className="text-3xl sm:text-5xl font-display font-bold tracking-tight text-[#120E11]">
+              <h2 className="text-3xl sm:text-5xl font-display font-bold tracking-tight text-[#2F4156]">
                 Engineered for <span className="font-accent italic text-crimson font-normal">performance</span>.
               </h2>
             </div>
@@ -466,7 +466,7 @@ const Websites = () => {
             { icon: <Shield className="w-8 h-8 text-crimson mx-auto mb-3"/>, label: 'Bank-Grade Security', sub: 'Free SSL & Cloud Hosting' },
         ].map((tech, i) => (<div key={i} className="p-6 rounded-2xl bg-white border border-black/[0.08] shadow-sm">
                   {tech.icon}
-                  <h4 className="text-lg font-bold text-[#120E11] mb-1">{tech.label}</h4>
+                  <h4 className="text-lg font-bold text-[#2F4156] mb-1">{tech.label}</h4>
                   <p className="text-xs text-text-dark-muted">{tech.sub}</p>
                 </div>))}
             </div>
@@ -479,7 +479,7 @@ const Websites = () => {
             <span className="text-xs font-mono uppercase tracking-widest text-crimson block mb-3">
               || Transparent Pricing
             </span>
-            <h2 className="text-3xl sm:text-5xl font-display font-bold tracking-tight mb-4 text-[#120E11]">
+            <h2 className="text-3xl sm:text-5xl font-display font-bold tracking-tight mb-4 text-[#2F4156]">
               Website development <span className="font-accent italic text-crimson font-normal">packages</span>.
             </h2>
             <p className="text-text-dark-muted text-sm sm:text-base">
@@ -489,25 +489,25 @@ const Websites = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
             {PRICING_PACKAGES.websites.map((pkg) => (<div key={pkg.id} className={`rounded-[28px] p-8 flex flex-col justify-between transition-all duration-300 relative ${pkg.isPopular
-                ? 'bg-white border-2 border-crimson shadow-[0_16px_40px_rgba(248,17,90,0.15)]'
+                ? 'bg-white border-2 border-crimson shadow-[0_16px_40px_rgba(86,124,141,0.15)]'
                 : 'bg-white border border-black/[0.08] shadow-sm hover:border-crimson/40'}`}>
                 {pkg.isPopular && (<div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-crimson text-white font-mono text-[10px] font-bold uppercase tracking-wider shadow-sm">
                     Most Popular Choice
                   </div>)}
 
                 <div>
-                  <h3 className="text-2xl font-display font-bold text-[#120E11] mb-2">{pkg.name}</h3>
+                  <h3 className="text-2xl font-display font-bold text-[#2F4156] mb-2">{pkg.name}</h3>
                   <p className="text-xs text-text-dark-muted mb-6 leading-relaxed">{pkg.tagline}</p>
 
                   <div className="flex items-baseline gap-2 mb-8 pb-6 border-b border-black/[0.08]">
-                    <span className="text-4xl sm:text-5xl font-display font-extrabold text-[#120E11]">
+                    <span className="text-4xl sm:text-5xl font-display font-extrabold text-[#2F4156]">
                       {formatINR(pkg.priceINR)}
                     </span>
                     <span className="text-xs text-text-dark-muted font-mono">{pkg.period}</span>
                   </div>
 
                   <ul className="space-y-3 mb-8">
-                    {pkg.features.map((feat, i) => (<li key={i} className="flex items-center gap-3 text-xs sm:text-sm text-[#120E11]">
+                    {pkg.features.map((feat, i) => (<li key={i} className="flex items-center gap-3 text-xs sm:text-sm text-[#2F4156]">
                         <CheckCircle2 className="w-4 h-4 text-crimson shrink-0"/>
                         <span>{feat}</span>
                       </li>))}
@@ -523,7 +523,7 @@ const Websites = () => {
 
         {/* 6. Bottom CTA */}
         <section className="py-28 px-6 sm:px-8 max-w-7xl mx-auto text-center">
-          <h2 className="text-3xl sm:text-5xl font-display font-black tracking-tight text-[#120E11] mb-6">
+          <h2 className="text-3xl sm:text-5xl font-display font-black tracking-tight text-[#2F4156] mb-6">
             Ready to upgrade your website into a <span className="font-accent italic text-crimson font-normal">revenue machine</span>?
           </h2>
           <p className="text-text-dark-muted max-w-xl mx-auto text-base sm:text-lg mb-8">

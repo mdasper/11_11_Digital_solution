@@ -29,7 +29,7 @@ const Pricing = () => {
       <div className="min-h-screen">
         
         {/* 1. HERO SECTION & CATEGORY TABS (Obsidian Dark Stage) */}
-        <section className="pt-36 sm:pt-44 pb-16 px-6 sm:px-8 bg-[#0A0709] text-white border-b border-white/[0.08] relative overflow-hidden">
+        <section className="pt-36 sm:pt-44 pb-16 px-6 sm:px-8 bg-[#141E2B] text-white border-b border-white/[0.08] relative overflow-hidden">
           {/* Ambient Crimson Glow */}
           <div className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[900px] h-[500px] bg-crimson/20 blur-[160px] rounded-full" />
 
@@ -37,7 +37,7 @@ const Pricing = () => {
             <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-crimson/20 border border-crimson/35 shadow-sm mb-6">
                 <Sparkles className="w-3.5 h-3.5 text-crimson animate-pulse" />
-                <span className="font-mono text-xs font-bold text-[#FFA3BD] tracking-widest uppercase">
+                <span className="font-mono text-xs font-bold text-[#C8D9E6] tracking-widest uppercase">
                   TRANSPARENT INVESTMENT
                 </span>
               </div>
@@ -46,7 +46,7 @@ const Pricing = () => {
                 as="h1"
                 className="text-4xl sm:text-6xl lg:text-7xl font-display font-extrabold tracking-tight text-white mb-6 leading-[1.08]"
               >
-                Predictable pricing. Zero <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF2D6C] via-[#FF5E8E] to-[#FF2D6C]">surprises</span>.
+                Predictable pricing. Zero <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#7BA3B8] via-[#C8D9E6] to-[#7BA3B8]">surprises</span>.
               </WordStream>
 
               <WordStream
@@ -88,7 +88,7 @@ const Pricing = () => {
         </section>
 
         {/* 2. PRICING CARDS GRID (Blush Luxury Stage + Velvet Dark Rose Cards) */}
-        <section className="bg-gradient-to-b from-[#FAF5F8] via-[#FFF0F5] to-white py-16 sm:py-24 border-b border-black/[0.06]">
+        <section className="bg-gradient-to-b from-[#F5EFEB] via-[#EDF3F7] to-white py-16 sm:py-24 border-b border-black/[0.06]">
           <div className="max-w-7xl mx-auto px-6 sm:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
               <AnimatePresence mode="wait">
@@ -102,10 +102,10 @@ const Pricing = () => {
                       exit={{ opacity: 0, scale: 0.97 }} 
                       transition={{ duration: 0.4, delay: idx * 0.08 }} 
                       className={cn(
-                        'relative rounded-[32px] p-8 sm:p-10 flex flex-col justify-between transition-all duration-300 bg-gradient-to-br from-[#200A15] via-[#2A0D1B] to-[#15060E] border text-white',
+                        'relative rounded-[32px] p-8 sm:p-10 flex flex-col justify-between transition-all duration-300 bg-gradient-to-br from-[#243447] via-[#2F4156] to-[#1A2635] border text-white',
                         isPopular
-                          ? 'border-2 border-crimson shadow-[0_20px_60px_rgba(248,17,90,0.35)] lg:-translate-y-3'
-                          : 'border-crimson/25 shadow-[0_20px_50px_rgba(32,10,21,0.35)] hover:border-crimson/50'
+                          ? 'border-2 border-crimson shadow-[0_20px_60px_rgba(86,124,141,0.35)] lg:-translate-y-3'
+                          : 'border-crimson/25 shadow-[0_20px_50px_rgba(47,65,86,0.35)] hover:border-crimson/50'
                       )}
                     >
                       {/* Popular Flag Badge */}
@@ -145,7 +145,7 @@ const Pricing = () => {
 
                         {/* Feature Bullets */}
                         <div className="space-y-3.5 mb-8">
-                          <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#FF9BB5] block">
+                          <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#C8D9E6] block">
                             Included Deliverables
                           </span>
                           {tier.features.map((feature, fIdx) => (
@@ -181,7 +181,7 @@ const Pricing = () => {
         </section>
 
         {/* 3. FAQ SECTION (Blush Stage) */}
-        <section className="py-24 sm:py-32 px-6 sm:px-8 bg-gradient-to-b from-[#FAF5F8] via-white to-[#FAF5F8] border-b border-black/[0.06]">
+        <section className="py-24 sm:py-32 px-6 sm:px-8 bg-gradient-to-b from-[#F5EFEB] via-white to-[#F5EFEB] border-b border-black/[0.06]">
           <StreamReveal>
             <div className="max-w-4xl mx-auto">
             <div className="text-center mb-12">
@@ -190,13 +190,13 @@ const Pricing = () => {
               </span>
               <WordStream
                 as="h2"
-                className="text-3xl sm:text-5xl font-display font-extrabold text-[#120E11] mb-4"
+                className="text-3xl sm:text-5xl font-display font-extrabold text-[#2F4156] mb-4"
               >
                 Got questions? We have answers.
               </WordStream>
               <WordStream
                 as="p"
-                className="text-sm sm:text-base text-[#665D63]"
+                className="text-sm sm:text-base text-[#567C8D]"
               >
                 Everything you need to know about our engagement terms, milestones, and deliverables.
               </WordStream>
@@ -212,7 +212,7 @@ const Pricing = () => {
           <StreamReveal>
             <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
             <div className="max-w-xl">
-              <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#FFA3BD] block mb-2">
+              <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#C8D9E6] block mb-2">
                 BESPOKE &amp; ENTERPRISE
               </span>
               <WordStream

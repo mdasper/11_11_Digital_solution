@@ -95,7 +95,7 @@ export const ServicesBento = () => {
   return (
     <section
       id="section-services"
-      className="py-20 sm:py-28 bg-gradient-to-b from-[#FAF5F8] via-[#FFF0F5] to-white relative border-b border-black/[0.06] overflow-hidden"
+      className="py-20 sm:py-28 bg-gradient-to-b from-[#F5EFEB] via-[#EDF3F7] to-white relative border-b border-black/[0.06] overflow-hidden"
     >
       {/* Background Soft Ambient Light */}
       <div className="pointer-events-none absolute -top-40 -right-40 w-[600px] h-[600px] rounded-full bg-crimson/[0.05] blur-[140px]" />
@@ -113,14 +113,14 @@ export const ServicesBento = () => {
             </div>
             <WordStream
               as="h2"
-              className="text-3xl sm:text-5xl font-display font-extrabold tracking-tight text-[#120E11]"
+              className="text-3xl sm:text-5xl font-display font-extrabold tracking-tight text-[#2F4156]"
             >
-              Four crafts. One <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF2D6C] via-[#FF5E8E] to-[#FF2D6C] font-display font-extrabold">flagship</span> standard.
+              Four crafts. One <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#7BA3B8] via-[#C8D9E6] to-[#7BA3B8] font-display font-extrabold">flagship</span> standard.
             </WordStream>
           </div>
           <WordStream
             as="p"
-            className="text-[#5C5259] max-w-md text-sm sm:text-base leading-relaxed"
+            className="text-[#4A6678] max-w-md text-sm sm:text-base leading-relaxed"
           >
             Everything your business needs to establish authority, generate high-ticket inquiries, and dominate digital platforms.
           </WordStream>
@@ -131,7 +131,7 @@ export const ServicesBento = () => {
           {CRAFTS.map((craft) => (
             <div key={craft.id} className="h-full">
               <Link to={craft.href} className="block h-full group">
-                <div className="h-full flex flex-col justify-between rounded-[28px] bg-gradient-to-br from-[#200A15] via-[#2A0D1B] to-[#15060E] border border-crimson/25 p-6 sm:p-8 shadow-[0_20px_50px_rgba(32,10,21,0.35)] hover:shadow-[0_24px_60px_rgba(248,17,90,0.25)] hover:border-crimson/50 hover:scale-[1.01] transition-all duration-300 relative overflow-hidden">
+                <div className="h-full flex flex-col justify-between rounded-[28px] bg-gradient-to-br from-[#243447] via-[#2F4156] to-[#1A2635] border border-crimson/25 p-6 sm:p-8 shadow-[0_20px_50px_rgba(47,65,86,0.35)] hover:shadow-[0_24px_60px_rgba(86,124,141,0.25)] hover:border-crimson/50 hover:scale-[1.01] transition-all duration-300 relative overflow-hidden">
                   {/* Ambient Crimson Top Glow */}
                   <div className="pointer-events-none absolute -top-16 -right-16 w-40 h-40 rounded-full bg-crimson/[0.12] blur-[60px]" />
 
@@ -146,7 +146,7 @@ export const ServicesBento = () => {
                           {craft.icon}
                         </div>
                         <div>
-                          <span className="font-mono text-xs text-[#FF9BB5] font-extrabold tracking-widest block">
+                          <span className="font-mono text-xs text-[#C8D9E6] font-extrabold tracking-widest block">
                             CRAFT {craft.number}
                           </span>
                           <span className="text-[11px] font-semibold text-white/50">
@@ -169,7 +169,7 @@ export const ServicesBento = () => {
                     </WordStream>
                     <WordStream
                       as="p"
-                      className="text-xs sm:text-sm text-[#FF9BB5] font-medium mb-3"
+                      className="text-xs sm:text-sm text-[#C8D9E6] font-medium mb-3"
                     >
                       {craft.tagline}
                     </WordStream>
@@ -194,7 +194,7 @@ export const ServicesBento = () => {
                   </div>
 
                   {/* 3D Visual Asset Container (Without the bottom floating pill bar) */}
-                  <div className="relative rounded-2xl overflow-hidden aspect-[16/9] max-h-[220px] w-full border border-white/10 bg-[#120E11] mt-auto group-hover:border-white/20 transition-all">
+                  <div className="relative rounded-2xl overflow-hidden aspect-[16/9] max-h-[220px] w-full border border-white/10 bg-[#2F4156] mt-auto group-hover:border-white/20 transition-all">
                     <img
                       src={craft.image}
                       alt={craft.title}

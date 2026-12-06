@@ -45,7 +45,7 @@ export const TwinBarRail = ({ currentSectionNumber = '01', currentSectionLabel =
         {/* Vertical Section Indicator Label */}
         <div className="flex flex-col items-center gap-2">
           <div className="w-px h-6 bg-black/10"/>
-          <span className="text-[10px] font-mono uppercase tracking-[0.25em] text-[#665D63] whitespace-nowrap" style={{
+          <span className="text-[10px] font-mono uppercase tracking-[0.25em] text-[#567C8D] whitespace-nowrap" style={{
             writingMode: 'vertical-rl',
             transform: 'rotate(180deg)',
         }}>

@@ -27,10 +27,10 @@ export const Footer = () => {
     const instagramUrl = 'https://www.instagram.com/1111digitalsolutions';
 
     return (
-        <footer className="relative bg-[#0A0709] text-white border-t border-white/[0.06] overflow-hidden">
+        <footer className="relative bg-[#1B2736] text-white border-t border-[#C8D9E6]/15 overflow-hidden">
 
-            {/* Subtle top crimson line */}
-            <div className="h-[1px] bg-gradient-to-r from-transparent via-crimson/40 to-transparent" />
+            {/* Subtle top sky-blue & teal line */}
+            <div className="h-[2px] bg-gradient-to-r from-transparent via-[#567C8D] to-transparent" />
 
             {/* Main Content: Full-Width Edge-to-Edge with Generous Side Padding */}
             <div className="w-full px-6 sm:px-10 lg:px-16 xl:px-20">
@@ -40,14 +40,14 @@ export const Footer = () => {
 
                     {/* Left: Logo + One-liner */}
                     <div className="lg:col-span-4 flex flex-col items-start">
-                        <Link to="/" className="inline-block mb-4 group">
+                        <Link to="/" className="inline-block mb-5 group px-4 py-2.5 rounded-2xl bg-[#F5EFEB] border border-[#C8D9E6]/40 shadow-[0_8px_25px_rgba(0,0,0,0.25)]">
                             <img
                                 src={logoImg}
                                 alt="11 11 Digital Solutions"
-                                className="h-11 sm:h-12 lg:h-14 w-auto object-contain transition-transform duration-300 group-hover:scale-105 drop-shadow-[0_4px_16px_rgba(248,17,90,0.25)]"
+                                className="h-10 sm:h-11 lg:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
                             />
                         </Link>
-                        <p className="text-white/50 text-sm leading-relaxed max-w-sm">
+                        <p className="text-[#C8D9E6]/75 text-sm leading-relaxed max-w-sm">
                             Custom websites, marketing funnels, and cinema-grade reels for businesses that want to stand out.
                         </p>
 
@@ -67,9 +67,9 @@ export const Footer = () => {
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 aria-label="Follow on Instagram"
-                                className="group w-11 h-11 rounded-full bg-white/[0.08] hover:bg-gradient-to-tr hover:from-amber-500 hover:to-pink-500 border border-white/15 hover:border-pink-500 flex items-center justify-center transition-all duration-300 shadow-sm"
+                                className="group w-11 h-11 rounded-full bg-white/[0.08] hover:bg-[#567C8D] border border-white/15 hover:border-[#C8D9E6] flex items-center justify-center transition-all duration-300 shadow-sm"
                             >
-                                <InstagramIcon className="w-5 h-5 text-pink-400 group-hover:text-white transition-colors" />
+                                <InstagramIcon className="w-5 h-5 text-[#C8D9E6] group-hover:text-white transition-colors" />
                             </a>
                         </div>
                     </div>

@@ -53,7 +53,7 @@ export const PROJECTS = [
         mockupImage: jbMockup,
         featuredImage: jbMockup,
         galleryImages: [jbMockup, jbDetail, highlandMockup],
-        accentColor: '#FF1A63',
+        accentColor: '#567C8D',
     },
     {
         id: 'highland-origin',
@@ -96,7 +96,7 @@ export const PROJECTS = [
         mockupImage: highlandMockup,
         featuredImage: highlandMockup,
         galleryImages: [highlandMockup, highlandDetail, jbMockup],
-        accentColor: '#C2104A',
+        accentColor: '#3E5C6E',
     },
     {
         id: 'fazil-garments',
@@ -139,7 +139,7 @@ export const PROJECTS = [
         mockupImage: fazilMockup,
         featuredImage: fazilMockup,
         galleryImages: [fazilMockup, fazilDetail, snapitMockup],
-        accentColor: '#7A0A2E',
+        accentColor: '#2F4156',
     },
     {
         id: 'snapit-studio',
@@ -182,6 +182,6 @@ export const PROJECTS = [
         mockupImage: snapitMockup,
         featuredImage: snapitMockup,
         galleryImages: [snapitMockup, snapitDetail, jbMockup],
-        accentColor: '#FF1A63',
+        accentColor: '#567C8D',
     },
 ];

@@ -89,9 +89,9 @@ const Editing = () => {
         <meta name="description" content="Clean cuts, sharp colour, smooth storytelling. DaVinci Resolve color grading, kinetic typography, and YouTube/Reels video editing."/>
       </Helmet>
 
-      <div className="bg-[#FAF7F9] min-h-screen text-[#120E11]">
+      <div className="bg-[#F5EFEB] min-h-screen text-[#2F4156]">
         {/* 1. Full-Width Deep Obsidian Dark Velvet Hero Stage */}
-        <section className="relative w-full pt-36 sm:pt-44 pb-20 sm:pb-28 bg-[#0A0709] text-white border-b border-white/[0.08] overflow-hidden">
+        <section className="relative w-full pt-36 sm:pt-44 pb-20 sm:pb-28 bg-[#141E2B] text-white border-b border-white/[0.08] overflow-hidden">
           {/* Ambient Crimson Glows */}
           <div className="absolute top-0 right-1/4 w-96 h-96 bg-crimson/15 rounded-full blur-[140px] pointer-events-none" />
           <div className="absolute bottom-0 left-10 w-80 h-80 bg-crimson/10 rounded-full blur-[120px] pointer-events-none" />
@@ -123,7 +123,7 @@ const Editing = () => {
                 </WordStream>
 
                 <div className="flex flex-wrap items-center gap-4 mb-10">
-                  <Button to="/contact?service=editing" variant="primary" size="lg" className="shadow-[0_0_30px_rgba(248,17,90,0.4)]">
+                  <Button to="/contact?service=editing" variant="primary" size="lg" className="shadow-[0_0_30px_rgba(86,124,141,0.4)]">
                     Submit Footage for Edit
                   </Button>
                   <Button to="/pricing" variant="secondary" size="lg" className="border-white/20 text-white hover:bg-white/10">
@@ -156,7 +156,7 @@ const Editing = () => {
                     alt="DaVinci Resolve Editing Studio"
                     className="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-700"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0A0709] via-transparent to-transparent opacity-80" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#141E2B] via-transparent to-transparent opacity-80" />
                   
                   <div className="absolute bottom-5 left-5 right-5 p-4 rounded-xl bg-black/60 border border-white/10 backdrop-blur-md flex items-center justify-between">
                     <div>
@@ -174,7 +174,7 @@ const Editing = () => {
         </section>
 
         {/* 2. 3-Stage Post-Production Master Pipeline (Brand New, Relatable & Understandable) */}
-        <section className="py-24 sm:py-32 w-full bg-[#0D0A0C] text-white border-b border-white/[0.08]">
+        <section className="py-24 sm:py-32 w-full bg-[#182433] text-white border-b border-white/[0.08]">
           <div className="w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
             <div className="text-center max-w-2xl mx-auto mb-16 sm:mb-20">
               <span className="text-xs font-mono uppercase tracking-widest text-crimson block mb-3 font-bold">
@@ -227,7 +227,7 @@ const Editing = () => {
             <span className="text-xs font-mono uppercase tracking-widest text-crimson block mb-3 font-bold">
               || Post-Production Disciplines
             </span>
-            <h2 className="text-3xl sm:text-5xl font-display font-bold tracking-tight mb-4 text-[#120E11]">
+            <h2 className="text-3xl sm:text-5xl font-display font-bold tracking-tight mb-4 text-[#2F4156]">
               Every cut serves the <span className="font-accent italic text-crimson font-normal">narrative</span>.
             </h2>
             <p className="text-black/60 text-sm sm:text-base">
@@ -240,7 +240,7 @@ const Editing = () => {
               <SpotlightCard key={idx} className="p-8 flex flex-col justify-between bg-white border border-black/[0.08] shadow-sm">
                 <div>
                   {srv.icon}
-                  <h3 className="text-xl font-display font-bold text-[#120E11] mb-2">{srv.title}</h3>
+                  <h3 className="text-xl font-display font-bold text-[#2F4156] mb-2">{srv.title}</h3>
                   <p className="text-xs sm:text-sm text-black/70 leading-relaxed">{srv.desc}</p>
                 </div>
                 <div className="pt-4 mt-6 border-t border-black/[0.06] font-mono text-[10px] text-crimson font-bold">
@@ -252,7 +252,7 @@ const Editing = () => {
         </section>
 
         {/* 4. Real Before/After Color Grading Comparison Slider */}
-        <section className="py-28 sm:py-36 w-full bg-[#0D0A0C] text-white border-b border-white/[0.08]">
+        <section className="py-28 sm:py-36 w-full bg-[#182433] text-white border-b border-white/[0.08]">
           <div className="w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
             <div className="text-center max-w-2xl mx-auto mb-16">
               <span className="text-xs font-mono uppercase tracking-widest text-crimson block mb-3 font-bold">
@@ -327,7 +327,7 @@ const Editing = () => {
                 className="absolute top-0 bottom-0 w-1 bg-white shadow-[0_0_20px_rgba(255,255,255,0.9)] z-30"
                 style={{ left: `${sliderPos}%` }}
               >
-                <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-11 h-11 rounded-full bg-crimson border-2 border-white flex items-center justify-center text-white shadow-[0_0_20px_rgba(248,17,90,0.8)]">
+                <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-11 h-11 rounded-full bg-crimson border-2 border-white flex items-center justify-center text-white shadow-[0_0_20px_rgba(86,124,141,0.8)]">
                   <span className="text-xs font-black select-none tracking-tighter">&lt; &gt;</span>
                 </div>
               </div>
@@ -340,21 +340,21 @@ const Editing = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
             <div className="p-8 rounded-[28px] bg-white border border-black/[0.08] shadow-sm">
               <Clock className="w-10 h-10 text-crimson mx-auto mb-4" />
-              <h4 className="text-xl font-bold text-[#120E11] mb-2 font-display">48-Hour Turnaround</h4>
+              <h4 className="text-xl font-bold text-[#2F4156] mb-2 font-display">48-Hour Turnaround</h4>
               <p className="text-xs sm:text-sm text-black/60">
                 First cut delivered within 48 business hours of footage upload via Google Drive or Frame.io.
               </p>
             </div>
             <div className="p-8 rounded-[28px] bg-white border border-black/[0.08] shadow-sm">
               <RotateCcw className="w-10 h-10 text-crimson mx-auto mb-4" />
-              <h4 className="text-xl font-bold text-[#120E11] mb-2 font-display">Fast Revisions</h4>
+              <h4 className="text-xl font-bold text-[#2F4156] mb-2 font-display">Fast Revisions</h4>
               <p className="text-xs sm:text-sm text-black/60">
                 Timecode-annotated feedback implemented within 24 hours until complete client sign-off.
               </p>
             </div>
             <div className="p-8 rounded-[28px] bg-white border border-black/[0.08] shadow-sm">
               <CheckCircle2 className="w-10 h-10 text-crimson mx-auto mb-4" />
-              <h4 className="text-xl font-bold text-[#120E11] mb-2 font-display">4K Master Exports</h4>
+              <h4 className="text-xl font-bold text-[#2F4156] mb-2 font-display">4K Master Exports</h4>
               <p className="text-xs sm:text-sm text-black/60">
                 Pristine master renders formatted for Instagram Reels, YouTube 4K, and Commercial Broadcast.
               </p>
@@ -364,7 +364,7 @@ const Editing = () => {
 
         {/* 6. Bottom CTA */}
         <section className="py-28 px-6 sm:px-10 lg:px-16 w-full max-w-[1440px] mx-auto text-center">
-          <h2 className="text-3xl sm:text-5xl font-display font-black tracking-tight text-[#120E11] mb-6">
+          <h2 className="text-3xl sm:text-5xl font-display font-black tracking-tight text-[#2F4156] mb-6">
             Ready to give your footage the <span className="font-accent italic text-crimson font-normal">cinema treatment</span>?
           </h2>
           <p className="text-black/60 max-w-xl mx-auto text-base sm:text-lg mb-8">

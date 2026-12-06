@@ -17,7 +17,7 @@ const Contact = lazy(() => import('@/pages/Contact'));
 const NotFound = lazy(() => import('@/pages/NotFound'));
 // Clean Luxury Loading fallback for code splitting (instant zero-flash dark placeholder)
 const PageLoader = () => (
-  <div className="min-h-screen bg-[#070406]" />
+  <div className="min-h-screen bg-[#101924]" />
 );
 export const App = () => {
     return (<HelmetProvider>

@@ -20,7 +20,7 @@ export const DualMarquee = () => {
       <div className="flex w-max mt-4 animate-[marquee-reverse_28s_linear_infinite] hover:[animation-play-state:paused]">
         {[...Array(4)].map((_, i) => (<div key={i} className="flex items-center gap-8 px-4">
             {items.map((item, idx) => (<div key={idx} className="flex items-center gap-8">
-                <span className="font-display text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-[#120E11]/40 hover:text-[#120E11] transition-colors duration-300">
+                <span className="font-display text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-[#2F4156]/40 hover:text-[#2F4156] transition-colors duration-300">
                   {item}
                 </span>
                 <span className="font-mono text-sm text-crimson font-bold">11:11</span>

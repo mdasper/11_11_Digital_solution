@@ -53,7 +53,7 @@ export const StatsBand = () => {
   return (
     <section
       ref={containerRef}
-      className="py-24 sm:py-28 bg-[#0D0A0C] border-y border-white/10 relative overflow-hidden shadow-2xl"
+      className="py-24 sm:py-28 bg-[#182433] border-y border-white/10 relative overflow-hidden shadow-2xl"
     >
       {/* Background Volumetric Neon Crimson & Magenta Lighting */}
       <div
@@ -70,7 +70,7 @@ export const StatsBand = () => {
         <div className="flex justify-center mb-12">
           <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-md shadow-sm">
             <span className="w-2 h-2 rounded-full bg-crimson animate-pulse" />
-            <span className="text-xs font-mono font-bold tracking-[0.2em] text-[#FF9BB5] uppercase">
+            <span className="text-xs font-mono font-bold tracking-[0.2em] text-[#C8D9E6] uppercase">
               VERIFIED IMPACT · MEASURABLE OUTCOMES
             </span>
           </div>
@@ -81,7 +81,7 @@ export const StatsBand = () => {
           {STATS.map((stat, idx) => (
             <div
               key={idx}
-              className="flex flex-col items-center text-center p-7 sm:p-9 rounded-[28px] bg-gradient-to-br from-[#200A15] via-[#2A0D1B] to-[#15060E] border border-crimson/25 shadow-[0_20px_50px_rgba(32,10,21,0.35)] hover:border-crimson/50 hover:scale-[1.02] transition-all duration-300 group relative overflow-hidden"
+              className="flex flex-col items-center text-center p-7 sm:p-9 rounded-[28px] bg-gradient-to-br from-[#243447] via-[#2F4156] to-[#1A2635] border border-crimson/25 shadow-[0_20px_50px_rgba(47,65,86,0.35)] hover:border-crimson/50 hover:scale-[1.02] transition-all duration-300 group relative overflow-hidden"
             >
               {/* Internal Subtle Ambient Crimson Hover Glow */}
               <div className="pointer-events-none absolute -top-16 -right-16 w-36 h-36 rounded-full bg-crimson/15 blur-[60px]" />

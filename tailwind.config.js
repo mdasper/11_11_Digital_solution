@@ -15,6 +15,10 @@ export default {
         burgundy: 'var(--burgundy)',
         offwhite: 'var(--offwhite)',
         blush: 'var(--blush)',
+        navy: '#2F4156',
+        teal: '#567C8D',
+        skyblue: '#C8D9E6',
+        beige: '#F5EFEB',
         'text-dark': 'var(--text-dark)',
         'text-dark-muted': 'var(--text-dark-muted)',
         'text-light': 'var(--text-light)',
@@ -30,7 +34,7 @@ export default {
       },
       boxShadow: {
         'crimson-glow': 'var(--glow)',
-        'crimson-glow-lg': '0 20px 60px rgba(248, 17, 90, 0.45)',
+        'crimson-glow-lg': '0 20px 60px rgba(47, 65, 86, 0.35)',
       },
       borderRadius: {
         'sm': 'var(--r-sm)',

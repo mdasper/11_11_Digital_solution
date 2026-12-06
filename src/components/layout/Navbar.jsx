@@ -52,17 +52,17 @@ export const Navbar = () => {
   }, [location.pathname])
 
   const iconMap = {
-    Globe: <Globe className="w-4 h-4 text-crimson group-hover:text-white transition-colors duration-200" />,
-    TrendingUp: <TrendingUp className="w-4 h-4 text-crimson group-hover:text-white transition-colors duration-200" />,
-    Smartphone: <Smartphone className="w-4 h-4 text-crimson group-hover:text-white transition-colors duration-200" />,
-    Film: <Film className="w-4 h-4 text-crimson group-hover:text-white transition-colors duration-200" />,
+    Globe: <Globe className="w-4 h-4 text-[#C8D9E6] group-hover:text-white transition-colors duration-200" />,
+    TrendingUp: <TrendingUp className="w-4 h-4 text-[#C8D9E6] group-hover:text-white transition-colors duration-200" />,
+    Smartphone: <Smartphone className="w-4 h-4 text-[#C8D9E6] group-hover:text-white transition-colors duration-200" />,
+    Film: <Film className="w-4 h-4 text-[#C8D9E6] group-hover:text-white transition-colors duration-200" />,
   }
 
   return (
     <>
       <header
         className={cn(
-          'fixed top-0 left-0 right-0 z-[60] w-full bg-[#0D0A0C]/85 backdrop-blur-xl border-b border-white/[0.08] shadow-[0_8px_32px_rgba(0,0,0,0.5)] transition-all duration-300 ease-out',
+          'fixed top-0 left-0 right-0 z-[60] w-full bg-[#F5EFEB]/95 backdrop-blur-xl border-b border-[#2F4156]/10 shadow-[0_8px_30px_rgba(47,65,86,0.08)] transition-all duration-300 ease-out',
           isVisible ? 'translate-y-0 opacity-100' : '-translate-y-full opacity-0 pointer-events-none'
         )}
       >
@@ -74,12 +74,12 @@ export const Navbar = () => {
           {/* LEFT: High-Fidelity Transparent Brand Logo */}
           <Link
             to="/"
-            className="flex items-center group relative z-20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crimson rounded-xl py-0.5"
+            className="flex items-center group relative z-20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#567C8D] rounded-xl py-0.5"
           >
             <img
               src={logoImg}
               alt="11 11 Digital Solutions"
-              className="h-10 sm:h-12 lg:h-14 xl:h-16 w-auto object-contain transition-transform duration-300 group-hover:scale-105 drop-shadow-[0_2px_14px_rgba(248,17,90,0.3)]"
+              className="h-10 sm:h-12 lg:h-14 xl:h-16 w-auto object-contain transition-transform duration-300 group-hover:scale-105 drop-shadow-[0_2px_10px_rgba(47,65,86,0.18)]"
             />
           </Link>
 
@@ -101,17 +101,17 @@ export const Navbar = () => {
                       <Link
                         to={item.href}
                         className={cn(
-                          'px-4 py-2 rounded-full text-sm font-semibold tracking-wide transition-all duration-200 flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crimson',
+                          'px-4 py-2 rounded-full text-sm font-semibold tracking-wide transition-all duration-200 flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#567C8D]',
                           location.pathname.startsWith('/services')
-                            ? 'text-crimson font-bold bg-crimson/15 border border-crimson/30'
-                            : 'text-white/80 hover:text-white hover:bg-white/[0.06]'
+                            ? 'text-[#2F4156] font-bold bg-[#C8D9E6]/65 border border-[#567C8D]/30'
+                            : 'text-[#2F4156]/80 hover:text-[#2F4156] hover:bg-[#C8D9E6]/35'
                         )}
                       >
                         <span>{item.label}</span>
                         <span className="text-[10px] opacity-60">▾</span>
                       </Link>
 
-                      {/* Compact Sleek Vertical Dropdown (One by One) */}
+                      {/* Compact Sleek Vertical Dropdown (Deep Navy Glassmorphism) */}
                       <div
                         className={cn(
                           'absolute top-full left-1/2 -translate-x-1/2 pt-2.5 w-[260px] transition-all duration-200 ease-out z-50',
@@ -119,9 +119,9 @@ export const Navbar = () => {
                           !servicesOpen && 'opacity-0 -translate-y-2 pointer-events-none'
                         )}
                       >
-                        <div className="relative rounded-2xl bg-[#120811]/95 backdrop-blur-2xl border border-white/12 p-2 shadow-[0_20px_50px_rgba(0,0,0,0.9),0_0_25px_rgba(255,45,108,0.15)] overflow-hidden">
-                          {/* Ambient Crimson top line */}
-                          <div className="pointer-events-none absolute top-0 left-4 right-4 h-[1.5px] bg-gradient-to-r from-transparent via-crimson to-transparent" />
+                        <div className="relative rounded-2xl bg-[#1B2736]/98 backdrop-blur-2xl border border-[#C8D9E6]/20 p-2 shadow-[0_20px_50px_rgba(15,24,36,0.45)] overflow-hidden">
+                          {/* Ambient Teal top line */}
+                          <div className="pointer-events-none absolute top-0 left-4 right-4 h-[1.5px] bg-gradient-to-r from-transparent via-[#567C8D] to-transparent" />
 
                           {/* 4 Points - One by One Vertical Stack */}
                           <div className="flex flex-col gap-1">
@@ -129,17 +129,17 @@ export const Navbar = () => {
                               <Link
                                 key={service.href}
                                 to={service.href}
-                                className="group flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-white/[0.08] border border-transparent hover:border-white/10 transition-all duration-200"
+                                className="group flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-white/[0.08] border border-transparent hover:border-[#C8D9E6]/25 transition-all duration-200"
                               >
                                 <div className="flex items-center gap-3">
-                                  <div className="w-8 h-8 rounded-lg bg-[#200A1A] border border-crimson/30 flex items-center justify-center shrink-0 group-hover:bg-crimson group-hover:border-crimson transition-all duration-200 shadow-sm">
+                                  <div className="w-8 h-8 rounded-lg bg-[#2F4156] border border-[#C8D9E6]/25 flex items-center justify-center shrink-0 group-hover:bg-[#567C8D] group-hover:border-[#C8D9E6]/50 transition-all duration-200 shadow-sm">
                                     {iconMap[service.icon]}
                                   </div>
                                   <span className="text-sm font-semibold text-white/90 group-hover:text-white transition-colors">
                                     {service.title}
                                   </span>
                                 </div>
-                                <ArrowRight className="w-3.5 h-3.5 text-crimson opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 shrink-0" />
+                                <ArrowRight className="w-3.5 h-3.5 text-[#C8D9E6] opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 shrink-0" />
                               </Link>
                             ))}
                           </div>
@@ -154,15 +154,15 @@ export const Navbar = () => {
                     key={item.label}
                     to={item.href}
                     className={cn(
-                      'relative px-4 py-2 rounded-full text-sm font-semibold tracking-wide transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crimson',
+                      'relative px-4 py-2 rounded-full text-sm font-semibold tracking-wide transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#567C8D]',
                       isActive
-                        ? 'text-crimson font-bold bg-crimson/15 border border-crimson/30'
-                        : 'text-white/80 hover:text-white hover:bg-white/[0.06]'
+                        ? 'text-[#2F4156] font-bold bg-[#C8D9E6]/65 border border-[#567C8D]/30'
+                        : 'text-[#2F4156]/80 hover:text-[#2F4156] hover:bg-[#C8D9E6]/35'
                     )}
                   >
                     {item.label}
                     {isActive && (
-                      <span className="absolute bottom-1 left-4 right-4 h-0.5 bg-crimson rounded-full" />
+                      <span className="absolute bottom-1 left-4 right-4 h-0.5 bg-[#567C8D] rounded-full" />
                     )}
                   </Link>
                 )
@@ -184,7 +184,7 @@ export const Navbar = () => {
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 rounded-full text-white hover:text-crimson hover:bg-white/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crimson"
+            className="md:hidden p-2 rounded-full text-[#2F4156] hover:text-[#567C8D] hover:bg-[#C8D9E6]/40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#567C8D]"
             aria-label={mobileMenuOpen ? 'Close Menu' : 'Open Menu'}
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -194,7 +194,7 @@ export const Navbar = () => {
 
       {/* Mobile Full-Screen Navigation Overlay (Neat, Luxurious, and Uncluttered) */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-[55] bg-[#0A0709] text-white flex flex-col justify-between pt-24 pb-10 px-6 sm:px-8 md:hidden animate-in fade-in duration-200 overflow-y-auto">
+        <div className="fixed inset-0 z-[55] bg-[#141E2B] text-white flex flex-col justify-between pt-24 pb-10 px-6 sm:px-8 md:hidden animate-in fade-in duration-200 overflow-y-auto">
           {/* Subtle Ambient Crimson Glow */}
           <div className="pointer-events-none absolute -top-24 right-0 w-80 h-80 bg-crimson/15 blur-[120px] rounded-full" />
           <div className="pointer-events-none absolute bottom-10 -left-10 w-72 h-72 bg-magenta/10 blur-[100px] rounded-full" />
@@ -253,7 +253,7 @@ export const Navbar = () => {
                         className="p-3 rounded-xl bg-white/[0.03] border border-white/10 hover:border-crimson/40 text-xs font-semibold text-white/90 hover:text-white hover:bg-white/[0.06] transition-all flex items-center justify-between group"
                       >
                         <div className="flex items-center gap-3">
-                          <span className="w-7 h-7 rounded-lg bg-[#200A1A] border border-crimson/30 flex items-center justify-center text-crimson group-hover:bg-crimson group-hover:text-white transition-colors">
+                          <span className="w-7 h-7 rounded-lg bg-[#2A3B4F] border border-crimson/30 flex items-center justify-center text-crimson group-hover:bg-crimson group-hover:text-white transition-colors">
                             {iconMap[service.icon]}
                           </span>
                           <span className="text-sm font-medium">{service.title}</span>

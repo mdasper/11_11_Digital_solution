@@ -61,13 +61,13 @@ const AuroraShaderMaterial = {
       float n2 = snoise(uv * 3.0 - vec2(time * 0.2, time * 0.4));
       float combined = n1 * 0.6 + n2 * 0.4;
 
-      // Luxury Light Palette: Clean Offwhite (#FAF7F9), Blush (#FFE8EE), Soft Crimson (#F8115A)
-      vec3 colorBase = vec3(0.98, 0.97, 0.98);
-      vec3 colorBlush = vec3(1.0, 0.91, 0.93);
-      vec3 colorCrimson = vec3(0.972, 0.067, 0.353);
+      // Luxury Palette: Beige (#F5EFEB), Sky Blue (#C8D9E6), Teal (#567C8D)
+      vec3 colorBase = vec3(0.961, 0.937, 0.922);
+      vec3 colorSky = vec3(0.784, 0.851, 0.902);
+      vec3 colorTeal = vec3(0.337, 0.486, 0.553);
 
-      vec3 finalColor = mix(colorBase, colorBlush, clamp(combined * 0.7 + 0.3, 0.0, 1.0));
-      finalColor = mix(finalColor, colorCrimson, clamp(combined * combined * 0.22, 0.0, 1.0));
+      vec3 finalColor = mix(colorBase, colorSky, clamp(combined * 0.7 + 0.3, 0.0, 1.0));
+      finalColor = mix(finalColor, colorTeal, clamp(combined * combined * 0.18, 0.0, 1.0));
 
       gl_FragColor = vec4(finalColor, 0.7);
     }
@@ -116,7 +116,7 @@ export const HeroAuroraCanvas = () => {
     // CSS Fallback for mobile/tablet/low-power
     return (
       <div
-        className="absolute inset-0 bg-gradient-to-br from-[#FAF7F9] via-[#FFF0F4] to-[#FFE8EE]/60 opacity-80 pointer-events-none"
+        className="absolute inset-0 bg-gradient-to-br from-[#F5EFEB] via-[#FFF0F4] to-[#C8D9E6]/60 opacity-80 pointer-events-none"
         aria-hidden="true"
       />
     )

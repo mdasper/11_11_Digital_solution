@@ -11,8 +11,8 @@ export const Button = ({ variant = 'primary', size = 'md', to, href, icon = true
     };
     const baseClasses = cn('group relative inline-flex items-center justify-center gap-2 rounded-full font-body transition-all duration-300 ease-out select-none overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crimson focus-visible:ring-offset-2 active:scale-[0.97]', sizeClasses[size], variant === 'primary' &&
         'bg-crimson-grad text-white shadow-crimson-glow hover:shadow-crimson-glow-lg hover:-translate-y-0.5', variant === 'secondary' &&
-        'bg-white/80 border border-black/15 text-[#120E11] hover:border-crimson hover:text-crimson hover:bg-crimson/[0.04] shadow-sm backdrop-blur-sm', variant === 'ghost' &&
-        'bg-transparent text-[#120E11] hover:text-crimson hover:bg-black/5', className);
+        'bg-white/80 border border-black/15 text-[#2F4156] hover:border-crimson hover:text-crimson hover:bg-crimson/[0.04] shadow-sm backdrop-blur-sm', variant === 'ghost' &&
+        'bg-transparent text-[#2F4156] hover:text-crimson hover:bg-black/5', className);
     const content = (<>
       {/* Primary Shine Sweep on hover */}
       {variant === 'primary' && (<span className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-in-out bg-gradient-to-r from-transparent via-white/30 to-transparent pointer-events-none" aria-hidden="true"/>)}

@@ -29,7 +29,7 @@ export const WhyUsSection = () => {
   return (
     <section
       id="section-why"
-      className="py-24 sm:py-36 bg-gradient-to-b from-white via-[#FFF0F5]/50 to-[#FAF5F8] relative border-b border-black/[0.06] overflow-hidden"
+      className="py-24 sm:py-36 bg-gradient-to-b from-white via-[#EDF3F7]/50 to-[#F5EFEB] relative border-b border-black/[0.06] overflow-hidden"
     >
       {/* Subtle Ambient Radial Glows */}
       <div className="pointer-events-none absolute -top-40 right-10 w-[600px] h-[600px] rounded-full bg-crimson/[0.04] blur-[150px]" />
@@ -47,17 +47,17 @@ export const WhyUsSection = () => {
 
           <WordStream
             as="h2"
-            className="text-3xl sm:text-5xl md:text-6xl font-display font-extrabold tracking-tight mb-5 text-[#120E11] leading-[1.12]"
+            className="text-3xl sm:text-5xl md:text-6xl font-display font-extrabold tracking-tight mb-5 text-[#2F4156] leading-[1.12]"
           >
             Built for brands that want to{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF2D6C] via-[#FF5E8E] to-[#FF2D6C] font-display font-extrabold">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#7BA3B8] via-[#C8D9E6] to-[#7BA3B8] font-display font-extrabold">
               stand out
             </span>
             .
           </WordStream>
           <WordStream
             as="p"
-            className="text-[#5C5259] text-base sm:text-lg leading-relaxed max-w-2xl mx-auto"
+            className="text-[#4A6678] text-base sm:text-lg leading-relaxed max-w-2xl mx-auto"
           >
             We operate as your dedicated digital growth partner, combining high-end design with disciplined engineering.
           </WordStream>
@@ -68,7 +68,7 @@ export const WhyUsSection = () => {
           {pillars.map((item, idx) => (
             <div
               key={idx}
-              className="p-8 sm:p-9 rounded-[28px] bg-gradient-to-br from-[#200A15] via-[#2A0D1B] to-[#15060E] border border-crimson/25 shadow-[0_20px_50px_rgba(32,10,21,0.35)] hover:border-crimson/50 hover:shadow-[0_24px_60px_rgba(248,17,90,0.25)] hover:scale-[1.02] transition-all duration-300 relative overflow-hidden group flex flex-col justify-start"
+              className="p-8 sm:p-9 rounded-[28px] bg-gradient-to-br from-[#243447] via-[#2F4156] to-[#1A2635] border border-crimson/25 shadow-[0_20px_50px_rgba(47,65,86,0.35)] hover:border-crimson/50 hover:shadow-[0_24px_60px_rgba(86,124,141,0.25)] hover:scale-[1.02] transition-all duration-300 relative overflow-hidden group flex flex-col justify-start"
             >
               {/* Internal Ambient Crimson Hover Glow */}
               <div className="pointer-events-none absolute -top-16 -right-16 w-36 h-36 rounded-full bg-crimson/[0.12] blur-[60px]" />

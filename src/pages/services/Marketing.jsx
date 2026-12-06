@@ -61,9 +61,9 @@ const Marketing = () => {
         />
       </Helmet>
 
-      <div className="bg-[#FAF7F9] min-h-screen text-[#120E11]">
+      <div className="bg-[#F5EFEB] min-h-screen text-[#2F4156]">
         {/* 1. Full-Width Deep Obsidian Dark Velvet Hero Stage */}
-        <section className="relative w-full pt-36 sm:pt-44 pb-20 sm:pb-28 bg-[#0A0709] text-white border-b border-white/[0.08] overflow-hidden">
+        <section className="relative w-full pt-36 sm:pt-44 pb-20 sm:pb-28 bg-[#141E2B] text-white border-b border-white/[0.08] overflow-hidden">
           {/* Ambient Crimson Glows */}
           <div className="absolute top-0 right-1/4 w-96 h-96 bg-crimson/15 rounded-full blur-[140px] pointer-events-none" />
           <div className="absolute bottom-0 left-10 w-80 h-80 bg-crimson/10 rounded-full blur-[120px] pointer-events-none" />
@@ -99,7 +99,7 @@ const Marketing = () => {
                     to="/contact?service=marketing"
                     variant="primary"
                     size="lg"
-                    className="shadow-[0_0_30px_rgba(248,17,90,0.4)]"
+                    className="shadow-[0_0_30px_rgba(86,124,141,0.4)]"
                   >
                     Scale Your Marketing
                   </Button>
@@ -144,7 +144,7 @@ const Marketing = () => {
                     alt="Digital Marketing Campaign Command Center"
                     className="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-700"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0A0709] via-transparent to-transparent opacity-80" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#141E2B] via-transparent to-transparent opacity-80" />
 
                   {/* Floating Analytics Tag */}
                   <div className="absolute bottom-5 left-5 right-5 p-4 rounded-xl bg-black/60 border border-white/10 backdrop-blur-md flex items-center justify-between">
@@ -167,7 +167,7 @@ const Marketing = () => {
         </section>
 
         {/* 2. Layman-Friendly Customer Acquisition Protocol (Clear, Simple, Understandable) */}
-        <section className="py-24 sm:py-32 w-full bg-[#0D0A0C] text-white border-b border-white/[0.08]">
+        <section className="py-24 sm:py-32 w-full bg-[#182433] text-white border-b border-white/[0.08]">
           <div className="w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
             <div className="text-center max-w-3xl mx-auto mb-16 sm:mb-20">
               <span className="font-mono text-xs text-crimson font-bold uppercase tracking-widest block mb-2">
@@ -250,7 +250,7 @@ const Marketing = () => {
                   ORGANIC SEARCH &amp; INTENT
                 </span>
               </div>
-              <h3 className="text-3xl sm:text-4xl font-display font-bold text-[#120E11] mb-4">
+              <h3 className="text-3xl sm:text-4xl font-display font-bold text-[#2F4156] mb-4">
                 Technical &amp; Local SEO Domination
               </h3>
               <p className="text-base text-black/70 leading-relaxed mb-6">
@@ -264,7 +264,7 @@ const Marketing = () => {
                   'Full schema markup for 5-star review ratings in search results',
                   'Mobile speed optimization for instant sub-second loading',
                 ].map((b, i) => (
-                  <div key={i} className="flex items-center gap-3 text-sm text-[#120E11]">
+                  <div key={i} className="flex items-center gap-3 text-sm text-[#2F4156]">
                     <CheckCircle2 className="w-4 h-4 text-crimson shrink-0" />
                     <span>{b}</span>
                   </div>
@@ -281,7 +281,7 @@ const Marketing = () => {
 
             {/* Visual Card 1: Realistic Google Search #1 Ranking UI */}
             <div className="lg:col-span-6">
-              <div className="rounded-[28px] bg-[#0E0B0D] border border-white/10 p-6 sm:p-8 shadow-[0_20px_50px_rgba(0,0,0,0.5)] text-white">
+              <div className="rounded-[28px] bg-[#1B2736] border border-white/10 p-6 sm:p-8 shadow-[0_20px_50px_rgba(0,0,0,0.5)] text-white">
                 {/* Mini Browser Bar */}
                 <div className="flex items-center gap-2 pb-4 mb-5 border-b border-white/10">
                   <div className="flex gap-1.5">
@@ -306,7 +306,7 @@ const Marketing = () => {
                     </span>
                   </div>
 
-                  <h4 className="text-lg sm:text-xl font-display font-bold text-[#FFA3BD] hover:underline cursor-pointer mb-1">
+                  <h4 className="text-lg sm:text-xl font-display font-bold text-[#C8D9E6] hover:underline cursor-pointer mb-1">
                     Your Business Name — Verified Official Flagship
                   </h4>
                   <p className="text-xs font-mono text-white/50 mb-2">
@@ -349,7 +349,7 @@ const Marketing = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             {/* Mockup Column */}
             <div className="lg:col-span-6 lg:order-1">
-              <div className="rounded-[28px] bg-[#0E0B0D] border border-white/10 p-6 sm:p-8 shadow-[0_20px_50px_rgba(0,0,0,0.5)] text-white">
+              <div className="rounded-[28px] bg-[#1B2736] border border-white/10 p-6 sm:p-8 shadow-[0_20px_50px_rgba(0,0,0,0.5)] text-white">
                 {/* Meta Ad Header */}
                 <div className="flex items-center justify-between mb-4 pb-3 border-b border-white/10">
                   <div className="flex items-center gap-3">
@@ -408,7 +408,7 @@ const Marketing = () => {
                   PAID PERFORMANCE ADVERTISING
                 </span>
               </div>
-              <h3 className="text-3xl sm:text-4xl font-display font-bold text-[#120E11] mb-4">
+              <h3 className="text-3xl sm:text-4xl font-display font-bold text-[#2F4156] mb-4">
                 Meta &amp; Google Ads Engine
               </h3>
               <p className="text-base text-black/70 leading-relaxed mb-6">
@@ -422,7 +422,7 @@ const Marketing = () => {
                   'Continuous A/B headline & thumbnail testing',
                   'Real-time conversion tracking with zero wasted ad clicks',
                 ].map((b, i) => (
-                  <div key={i} className="flex items-center gap-3 text-sm text-[#120E11]">
+                  <div key={i} className="flex items-center gap-3 text-sm text-[#2F4156]">
                     <CheckCircle2 className="w-4 h-4 text-crimson shrink-0" />
                     <span>{b}</span>
                   </div>
@@ -447,7 +447,7 @@ const Marketing = () => {
                   SOCIAL REPUTATION &amp; PRESENCE
                 </span>
               </div>
-              <h3 className="text-3xl sm:text-4xl font-display font-bold text-[#120E11] mb-4">
+              <h3 className="text-3xl sm:text-4xl font-display font-bold text-[#2F4156] mb-4">
                 Social Media Strategy &amp; Viral Content
               </h3>
               <p className="text-base text-black/70 leading-relaxed mb-6">
@@ -461,7 +461,7 @@ const Marketing = () => {
                   'Interactive story polls and question funnels for instant engagement',
                   'Direct message conversion scripts that close sales on Instagram',
                 ].map((b, i) => (
-                  <div key={i} className="flex items-center gap-3 text-sm text-[#120E11]">
+                  <div key={i} className="flex items-center gap-3 text-sm text-[#2F4156]">
                     <CheckCircle2 className="w-4 h-4 text-crimson shrink-0" />
                     <span>{b}</span>
                   </div>
@@ -478,7 +478,7 @@ const Marketing = () => {
 
             {/* Visual Card 3: Authentic Instagram Feed & Engagement Mockup */}
             <div className="lg:col-span-6">
-              <div className="rounded-[28px] bg-[#0E0B0D] border border-white/10 p-6 sm:p-8 shadow-[0_20px_50px_rgba(0,0,0,0.5)] text-white">
+              <div className="rounded-[28px] bg-[#1B2736] border border-white/10 p-6 sm:p-8 shadow-[0_20px_50px_rgba(0,0,0,0.5)] text-white">
                 {/* Profile Header */}
                 <div className="flex items-center justify-between mb-5">
                   <div className="flex items-center gap-3">
@@ -502,7 +502,7 @@ const Marketing = () => {
                 </div>
 
                 {/* Viral Post Card */}
-                <div className="rounded-2xl bg-gradient-to-br from-[#1C1418] via-[#2A1821] to-[#120B0F] border border-crimson/30 p-6 mb-4">
+                <div className="rounded-2xl bg-gradient-to-br from-[#243345] via-[#2F4156] to-[#192534] border border-crimson/30 p-6 mb-4">
                   <span className="text-[10px] font-mono text-crimson font-bold uppercase tracking-wider block mb-2">
                     VIRAL CAROUSEL POST 01/05
                   </span>
@@ -540,7 +540,7 @@ const Marketing = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             {/* Visual Card 4: WhatsApp Instant Booking & Conversion Mockup */}
             <div className="lg:col-span-6 lg:order-1">
-              <div className="rounded-[28px] bg-[#0E0B0D] border border-white/10 p-6 sm:p-8 shadow-[0_20px_50px_rgba(0,0,0,0.5)] text-white">
+              <div className="rounded-[28px] bg-[#1B2736] border border-white/10 p-6 sm:p-8 shadow-[0_20px_50px_rgba(0,0,0,0.5)] text-white">
                 {/* WhatsApp Chat Header */}
                 <div className="flex items-center justify-between pb-4 mb-5 border-b border-white/10 bg-emerald-950/30 p-3 rounded-2xl border border-emerald-500/20">
                   <div className="flex items-center gap-3">
@@ -592,7 +592,7 @@ const Marketing = () => {
                   CONVERSION ARCHITECTURE
                 </span>
               </div>
-              <h3 className="text-3xl sm:text-4xl font-display font-bold text-[#120E11] mb-4">
+              <h3 className="text-3xl sm:text-4xl font-display font-bold text-[#2F4156] mb-4">
                 CRO &amp; Frictionless Sales Funnels
               </h3>
               <p className="text-base text-black/70 leading-relaxed mb-6">
@@ -606,7 +606,7 @@ const Marketing = () => {
                   'Simplified mobile checkout & lead inquiry forms',
                   'Heatmap analysis to eliminate drop-off friction points',
                 ].map((b, i) => (
-                  <div key={i} className="flex items-center gap-3 text-sm text-[#120E11]">
+                  <div key={i} className="flex items-center gap-3 text-sm text-[#2F4156]">
                     <CheckCircle2 className="w-4 h-4 text-crimson shrink-0" />
                     <span>{b}</span>
                   </div>
@@ -624,7 +624,7 @@ const Marketing = () => {
         </section>
 
         {/* 4. Monthly Retainers (Dark Mixed Cards) */}
-        <section className="py-28 sm:py-36 w-full bg-[#0D0A0C] text-white border-y border-white/[0.08]">
+        <section className="py-28 sm:py-36 w-full bg-[#182433] text-white border-y border-white/[0.08]">
           <div className="w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
             <div className="text-center max-w-2xl mx-auto mb-20">
               <span className="text-xs font-mono uppercase tracking-widest text-crimson block mb-3 font-bold">
@@ -644,7 +644,7 @@ const Marketing = () => {
                   key={pkg.id}
                   className={`rounded-[28px] p-8 flex flex-col justify-between transition-all duration-300 relative ${
                     pkg.isPopular
-                      ? 'bg-white/[0.05] border-2 border-crimson shadow-[0_0_50px_rgba(248,17,90,0.2)]'
+                      ? 'bg-white/[0.05] border-2 border-crimson shadow-[0_0_50px_rgba(86,124,141,0.2)]'
                       : 'bg-white/[0.02] border border-white/10 hover:border-white/20'
                   }`}
                 >
@@ -691,7 +691,7 @@ const Marketing = () => {
 
         {/* 5. Bottom Call to Action */}
         <section className="py-28 px-6 sm:px-10 lg:px-16 w-full max-w-[1440px] mx-auto text-center">
-          <h2 className="text-3xl sm:text-5xl font-display font-black tracking-tight text-[#120E11] mb-6">
+          <h2 className="text-3xl sm:text-5xl font-display font-black tracking-tight text-[#2F4156] mb-6">
             Ready to stop wasting ad spend and start <span className="font-accent italic text-crimson font-normal">scaling</span>?
           </h2>
           <p className="text-black/60 max-w-xl mx-auto text-base sm:text-lg mb-8">

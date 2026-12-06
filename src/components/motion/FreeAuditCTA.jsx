@@ -19,7 +19,7 @@ export const FreeAuditCTA = () => {
         window.open(`https://wa.me/${CONTACT_INFO.phoneRaw}?text=${message}`, '_blank');
         setSubmitted(true);
     };
-    return (<section className="relative py-28 sm:py-36 bg-gradient-to-br from-[#FFF0F5] via-white to-[#FAF5F8] overflow-hidden border-t border-black/[0.08]">
+    return (<section className="relative py-28 sm:py-36 bg-gradient-to-br from-[#EDF3F7] via-white to-[#F5EFEB] overflow-hidden border-t border-black/[0.08]">
       {/* Background Soft Ambient Light */}
       <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-crimson/5 rounded-full blur-[120px] pointer-events-none"/>
 
@@ -30,7 +30,7 @@ export const FreeAuditCTA = () => {
             <span className="text-xs font-mono uppercase tracking-widest text-crimson block mb-4">
               || Zero Obligation
             </span>
-            <h2 className="text-3xl sm:text-5xl md:text-6xl font-display font-extrabold tracking-tight text-[#120E11] leading-tight mb-6">
+            <h2 className="text-3xl sm:text-5xl md:text-6xl font-display font-extrabold tracking-tight text-[#2F4156] leading-tight mb-6">
               Get a free website mockup for your business.{' '}
               <span className="text-gradient font-display font-extrabold">No cost.</span> No pressure.
             </h2>
@@ -41,8 +41,8 @@ export const FreeAuditCTA = () => {
 
           {/* Right Lead Capture Card */}
           <div className="lg:col-span-5">
-            <div className="rounded-[28px] bg-white border border-black/[0.08] p-8 sm:p-10 shadow-[0_20px_50px_rgba(18,14,17,0.08)]">
-              <h3 className="text-xl font-display font-bold text-[#120E11] mb-2">
+            <div className="rounded-[28px] bg-white border border-black/[0.08] p-8 sm:p-10 shadow-[0_20px_50px_rgba(47,65,86,0.08)]">
+              <h3 className="text-xl font-display font-bold text-[#2F4156] mb-2">
                 Claim Your Free Mockup
               </h3>
               <p className="text-xs text-text-dark-muted mb-6">
@@ -54,24 +54,24 @@ export const FreeAuditCTA = () => {
                   <label className="block text-xs font-mono uppercase tracking-wider text-text-dark-muted mb-1.5">
                     Your Name *
                   </label>
-                  <input type="text" required value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} placeholder="e.g. John Doe" className="w-full px-4 py-3 rounded-xl bg-[#FAF7F9] border border-black/[0.1] text-[#120E11] placeholder:text-text-dark-muted/50 focus:outline-none focus:border-crimson focus:bg-white text-sm transition-colors"/>
+                  <input type="text" required value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} placeholder="e.g. John Doe" className="w-full px-4 py-3 rounded-xl bg-[#F5EFEB] border border-black/[0.1] text-[#2F4156] placeholder:text-text-dark-muted/50 focus:outline-none focus:border-crimson focus:bg-white text-sm transition-colors"/>
                 </div>
 
                 <div>
                   <label className="block text-xs font-mono uppercase tracking-wider text-text-dark-muted mb-1.5">
                     WhatsApp Phone Number *
                   </label>
-                  <input type="tel" required value={formData.phone} onChange={(e) => setFormData({ ...formData, phone: e.target.value })} placeholder="+91 95664 98072" className="w-full px-4 py-3 rounded-xl bg-[#FAF7F9] border border-black/[0.1] text-[#120E11] placeholder:text-text-dark-muted/50 focus:outline-none focus:border-crimson focus:bg-white text-sm transition-colors"/>
+                  <input type="tel" required value={formData.phone} onChange={(e) => setFormData({ ...formData, phone: e.target.value })} placeholder="+91 95664 98072" className="w-full px-4 py-3 rounded-xl bg-[#F5EFEB] border border-black/[0.1] text-[#2F4156] placeholder:text-text-dark-muted/50 focus:outline-none focus:border-crimson focus:bg-white text-sm transition-colors"/>
                 </div>
 
                 <div>
                   <label className="block text-xs font-mono uppercase tracking-wider text-text-dark-muted mb-1.5">
                     Business Name / Industry
                   </label>
-                  <input type="text" value={formData.business} onChange={(e) => setFormData({ ...formData, business: e.target.value })} placeholder="e.g. Specialty Export / Clinic" className="w-full px-4 py-3 rounded-xl bg-[#FAF7F9] border border-black/[0.1] text-[#120E11] placeholder:text-text-dark-muted/50 focus:outline-none focus:border-crimson focus:bg-white text-sm transition-colors"/>
+                  <input type="text" value={formData.business} onChange={(e) => setFormData({ ...formData, business: e.target.value })} placeholder="e.g. Specialty Export / Clinic" className="w-full px-4 py-3 rounded-xl bg-[#F5EFEB] border border-black/[0.1] text-[#2F4156] placeholder:text-text-dark-muted/50 focus:outline-none focus:border-crimson focus:bg-white text-sm transition-colors"/>
                 </div>
 
-                <Button type="submit" variant="primary" size="lg" className="w-full justify-center mt-4 text-xs uppercase tracking-widest font-black shadow-[0_8px_25px_rgba(248,17,90,0.3)]">
+                <Button type="submit" variant="primary" size="lg" className="w-full justify-center mt-4 text-xs uppercase tracking-widest font-black shadow-[0_8px_25px_rgba(86,124,141,0.3)]">
                   {submitted ? (<span className="flex items-center gap-2 text-white">
                       <CheckCircle2 className="w-4 h-4 text-white"/> Request Sent!
                     </span>) : (<span className="flex items-center gap-2">

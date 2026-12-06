@@ -57,7 +57,7 @@ export const StackedWorkDeck = () => {
   return (
     <section
       ref={containerRef}
-      className="py-28 sm:py-36 bg-gradient-to-b from-[#FAF5F8] via-[#FFF5F8] to-white relative border-b border-black/[0.06]"
+      className="py-28 sm:py-36 bg-gradient-to-b from-[#F5EFEB] via-[#FFFFFF] to-white relative border-b border-black/[0.06]"
     >
       <div className="w-full max-w-[1720px] mx-auto px-6 sm:px-10 lg:px-16">
         {/* Section Header */}
@@ -66,13 +66,13 @@ export const StackedWorkDeck = () => {
             <span className="text-xs font-mono font-bold tracking-[0.2em] text-crimson uppercase block mb-4">
               // FEATURED PORTFOLIO
             </span>
-            <h2 className="text-3xl sm:text-5xl font-display font-extrabold tracking-tight text-[#120E11]">
+            <h2 className="text-3xl sm:text-5xl font-display font-extrabold tracking-tight text-[#2F4156]">
               Selected <span className="text-gradient font-display font-extrabold">work</span> that converts.
             </h2>
           </div>
           <Link
             to="/work"
-            className="group inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white border border-black/10 text-sm font-extrabold text-[#120E11] hover:border-crimson hover:text-crimson transition-all shadow-sm"
+            className="group inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white border border-black/10 text-sm font-extrabold text-[#2F4156] hover:border-crimson hover:text-crimson transition-all shadow-sm"
           >
             <span>View All Projects</span>
             <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -87,7 +87,7 @@ export const StackedWorkDeck = () => {
             return (
               <div
                 key={project.id}
-                className="deck-card sticky top-24 rounded-[32px] bg-white border border-black/[0.08] p-8 sm:p-12 lg:p-14 shadow-[0_20px_50px_rgba(18,14,17,0.06)] overflow-hidden transition-all duration-300"
+                className="deck-card sticky top-24 rounded-[32px] bg-white border border-black/[0.08] p-8 sm:p-12 lg:p-14 shadow-[0_20px_50px_rgba(47,65,86,0.06)] overflow-hidden transition-all duration-300"
               >
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
                   {/* Left Column: Clean Editorial Narrative */}
@@ -99,12 +99,12 @@ export const StackedWorkDeck = () => {
                       </span>
 
                       {/* Title */}
-                      <h3 className="text-3xl sm:text-4xl lg:text-5xl font-display font-extrabold text-[#120E11] mb-4">
+                      <h3 className="text-3xl sm:text-4xl lg:text-5xl font-display font-extrabold text-[#2F4156] mb-4">
                         {project.title}
                       </h3>
 
                       {/* Concise Description */}
-                      <p className="text-base text-[#5C5259] leading-relaxed mb-8">
+                      <p className="text-base text-[#4A6678] leading-relaxed mb-8">
                         {project.description}
                       </p>
 
@@ -113,7 +113,7 @@ export const StackedWorkDeck = () => {
                         <span className="text-xs font-mono font-bold uppercase text-crimson tracking-wider block mb-1">
                           Verified Result
                         </span>
-                        <p className="text-xl sm:text-2xl font-display font-extrabold text-[#120E11]">
+                        <p className="text-xl sm:text-2xl font-display font-extrabold text-[#2F4156]">
                           {info.highlight}
                         </p>
                       </div>

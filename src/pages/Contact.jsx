@@ -120,7 +120,7 @@ const Contact = () => {
 
       <div className="min-h-screen">
         {/* 1. HERO SECTION (Obsidian Dark Stage) */}
-        <section className="pt-36 sm:pt-44 pb-20 px-6 sm:px-8 bg-[#0A0709] text-white border-b border-white/[0.08] relative overflow-hidden">
+        <section className="pt-36 sm:pt-44 pb-20 px-6 sm:px-8 bg-[#141E2B] text-white border-b border-white/[0.08] relative overflow-hidden">
           {/* Ambient Crimson Glow */}
           <div className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[900px] h-[500px] bg-crimson/20 blur-[160px] rounded-full" />
 
@@ -128,7 +128,7 @@ const Contact = () => {
             <div className="max-w-3xl">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-crimson/20 border border-crimson/35 shadow-sm mb-6">
                 <Sparkles className="w-3.5 h-3.5 text-crimson animate-pulse" />
-                <span className="font-mono text-xs font-bold text-[#FFA3BD] tracking-widest uppercase">
+                <span className="font-mono text-xs font-bold text-[#C8D9E6] tracking-widest uppercase">
                   START A PROJECT
                 </span>
               </div>
@@ -137,7 +137,7 @@ const Contact = () => {
                 as="h1"
                 className="text-4xl sm:text-6xl lg:text-7xl font-display font-extrabold tracking-tight text-white mb-6 leading-[1.08]"
               >
-                Let’s build something <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF2D6C] via-[#FF5E8E] to-[#FF2D6C]">flagship</span> together.
+                Let’s build something <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#7BA3B8] via-[#C8D9E6] to-[#7BA3B8]">flagship</span> together.
               </WordStream>
 
               <WordStream
@@ -151,7 +151,7 @@ const Contact = () => {
         </section>
 
         {/* 2. DIRECT CONNECT & FULL-WIDTH PROJECT INQUIRY FORM */}
-        <section className="bg-gradient-to-b from-[#FAF5F8] via-[#FFF0F5] to-white py-16 sm:py-24 border-b border-black/[0.06]">
+        <section className="bg-gradient-to-b from-[#F5EFEB] via-[#EDF3F7] to-white py-16 sm:py-24 border-b border-black/[0.06]">
           <div className="w-full max-w-6xl mx-auto px-5 sm:px-8">
             
             {/* Top Full-Width Contact Channels Bar */}
@@ -159,16 +159,16 @@ const Contact = () => {
               {/* Direct Call */}
               <a
                 href="tel:+919566498072"
-                className="flex items-center gap-4 p-5 rounded-2xl bg-gradient-to-br from-[#200A15] via-[#2A0D1B] to-[#15060E] border border-crimson/25 hover:border-crimson/50 text-white shadow-sm hover:shadow-crimson-glow hover:scale-[1.01] transition-all duration-300 group"
+                className="flex items-center gap-4 p-5 rounded-2xl bg-gradient-to-br from-[#243447] via-[#2F4156] to-[#1A2635] border border-crimson/25 hover:border-crimson/50 text-white shadow-sm hover:shadow-crimson-glow hover:scale-[1.01] transition-all duration-300 group"
               >
-                <div className="w-12 h-12 rounded-2xl bg-crimson/20 border border-crimson/30 flex items-center justify-center shrink-0 group-hover:bg-crimson group-hover:text-white transition-colors text-[#FFA3BD]">
+                <div className="w-12 h-12 rounded-2xl bg-crimson/20 border border-crimson/30 flex items-center justify-center shrink-0 group-hover:bg-crimson group-hover:text-white transition-colors text-[#C8D9E6]">
                   <Phone className="w-5 h-5"/>
                 </div>
                 <div>
                   <span className="block text-[11px] uppercase tracking-wider text-white/50 font-mono font-bold">
                     Direct Phone / Call
                   </span>
-                  <span className="text-base font-bold text-white group-hover:text-[#FFA3BD] transition-colors">
+                  <span className="text-base font-bold text-white group-hover:text-[#C8D9E6] transition-colors">
                     +91 95664 98072
                   </span>
                 </div>
@@ -179,7 +179,7 @@ const Contact = () => {
                 href="https://wa.me/919566498072?text=Hi%20Mohamed%20Asper%2C%20I%20would%20like%20to%20discuss%20a%20new%20project%20with%2011%2011%20Digital%20Solutions."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-4 p-5 rounded-2xl bg-gradient-to-br from-[#200A15] via-[#2A0D1B] to-[#15060E] border border-crimson/25 hover:border-[#25D366]/50 text-white shadow-sm hover:shadow-[0_0_25px_rgba(37,211,102,0.25)] hover:scale-[1.01] transition-all duration-300 group"
+                className="flex items-center gap-4 p-5 rounded-2xl bg-gradient-to-br from-[#243447] via-[#2F4156] to-[#1A2635] border border-crimson/25 hover:border-[#25D366]/50 text-white shadow-sm hover:shadow-[0_0_25px_rgba(37,211,102,0.25)] hover:scale-[1.01] transition-all duration-300 group"
               >
                 <div className="w-12 h-12 rounded-2xl bg-[#25D366]/20 border border-[#25D366]/40 flex items-center justify-center shrink-0 group-hover:bg-[#25D366] group-hover:text-white transition-colors text-[#25D366]">
                   <MessageCircle className="w-5 h-5"/>
@@ -197,16 +197,16 @@ const Contact = () => {
               {/* Email Inquiry */}
               <a
                 href="mailto:asper.mohamed22@gmail.com"
-                className="flex items-center gap-4 p-5 rounded-2xl bg-gradient-to-br from-[#200A15] via-[#2A0D1B] to-[#15060E] border border-crimson/25 hover:border-crimson/50 text-white shadow-sm hover:shadow-crimson-glow hover:scale-[1.01] transition-all duration-300 group"
+                className="flex items-center gap-4 p-5 rounded-2xl bg-gradient-to-br from-[#243447] via-[#2F4156] to-[#1A2635] border border-crimson/25 hover:border-crimson/50 text-white shadow-sm hover:shadow-crimson-glow hover:scale-[1.01] transition-all duration-300 group"
               >
-                <div className="w-12 h-12 rounded-2xl bg-crimson/20 border border-crimson/30 flex items-center justify-center shrink-0 group-hover:bg-crimson group-hover:text-white transition-colors text-[#FFA3BD]">
+                <div className="w-12 h-12 rounded-2xl bg-crimson/20 border border-crimson/30 flex items-center justify-center shrink-0 group-hover:bg-crimson group-hover:text-white transition-colors text-[#C8D9E6]">
                   <Mail className="w-5 h-5"/>
                 </div>
                 <div>
                   <span className="block text-[11px] uppercase tracking-wider text-white/50 font-mono font-bold">
                     Email Inquiry
                   </span>
-                  <span className="text-base font-bold text-white group-hover:text-[#FFA3BD] transition-colors truncate block">
+                  <span className="text-base font-bold text-white group-hover:text-[#C8D9E6] transition-colors truncate block">
                     asper.mohamed22@gmail.com
                   </span>
                 </div>
@@ -214,7 +214,7 @@ const Contact = () => {
             </div>
 
             {/* Full-Width Project Brief Form Card */}
-            <div className="w-full rounded-[36px] bg-gradient-to-br from-[#1E0817] via-[#2A0D20] to-[#14050F] border border-crimson/30 p-8 sm:p-14 lg:p-16 text-white shadow-[0_24px_70px_rgba(32,10,21,0.45)] relative overflow-hidden">
+            <div className="w-full rounded-[36px] bg-gradient-to-br from-[#1E0817] via-[#2A0D20] to-[#14050F] border border-crimson/30 p-8 sm:p-14 lg:p-16 text-white shadow-[0_24px_70px_rgba(47,65,86,0.45)] relative overflow-hidden">
               {/* Ambient radial lights */}
               <div className="pointer-events-none absolute -top-24 -right-24 w-80 h-80 bg-crimson/20 rounded-full blur-[100px]" />
               <div className="pointer-events-none absolute -bottom-24 -left-24 w-80 h-80 bg-magenta/15 rounded-full blur-[100px]" />
@@ -223,7 +223,7 @@ const Contact = () => {
                 {/* Header inside Form Card */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-8 mb-10 border-b border-white/10 gap-4">
                   <div>
-                    <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#FFA3BD] block mb-2">
+                    <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#C8D9E6] block mb-2">
                       || DIRECT INQUIRY BRIEF
                     </span>
                     <h2 className="text-2xl sm:text-4xl font-display font-extrabold text-white">
@@ -245,10 +245,10 @@ const Contact = () => {
                       <Sparkles className="w-4 h-4 text-crimson shrink-0 animate-pulse"/>
                       <span>
                         Selected Package:{' '}
-                        <strong className="text-[#FFA3BD]">{prefilledPackage.name}</strong> (₹{prefilledPackage.priceINR.toLocaleString('en-IN')})
+                        <strong className="text-[#C8D9E6]">{prefilledPackage.name}</strong> (₹{prefilledPackage.priceINR.toLocaleString('en-IN')})
                       </span>
                     </div>
-                    <Link to="/contact" className="text-xs text-crimson hover:text-[#FFA3BD] underline shrink-0 font-bold">
+                    <Link to="/contact" className="text-xs text-crimson hover:text-[#C8D9E6] underline shrink-0 font-bold">
                       Clear
                     </Link>
                   </div>
@@ -263,7 +263,7 @@ const Contact = () => {
                       exit={{ opacity: 0 }}
                       className="text-center py-12 space-y-6"
                     >
-                      <div className="w-16 h-16 rounded-full bg-crimson/20 border border-crimson text-crimson flex items-center justify-center mx-auto shadow-[0_0_30px_rgba(248,17,90,0.5)]">
+                      <div className="w-16 h-16 rounded-full bg-crimson/20 border border-crimson text-crimson flex items-center justify-center mx-auto shadow-[0_0_30px_rgba(86,124,141,0.5)]">
                         <CheckCircle2 className="w-8 h-8 text-white"/>
                       </div>
 

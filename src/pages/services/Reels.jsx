@@ -16,28 +16,28 @@ const reelTiles = [
         views: '1.4M Views',
         client: 'SNAPIT Studio Showcase',
         category: 'Commercial Video',
-        gradient: 'from-[#FF1A63] to-[#0D0A0C]',
+        gradient: 'from-[#567C8D] to-[#182433]',
     },
     {
         title: 'Highland Terroir Unveiled',
         views: '890K Views',
         client: 'Highland Origin',
         category: 'Artisanal Story',
-        gradient: 'from-[#C2104A] to-[#1B1619]',
+        gradient: 'from-[#3E5C6E] to-[#26374A]',
     },
     {
         title: 'Zero-Template Web Physics',
         views: '650K Views',
         client: '11 11 Digital',
         category: 'Agency Behind-Scenes',
-        gradient: 'from-[#7A0A2E] to-[#0D0A0C]',
+        gradient: 'from-[#2F4156] to-[#182433]',
     },
     {
         title: '500,000 Pcs Export Factory Tour',
         views: '420K Views',
         client: 'Fazil Garments',
         category: 'Industrial B2B',
-        gradient: 'from-[#FF1A63] to-[#2B1B24]',
+        gradient: 'from-[#567C8D] to-[#334A61]',
     },
 ];
 
@@ -80,9 +80,9 @@ const Reels = () => {
         <meta name="description" content="Short videos that stop the scroll. Hook-driven vertical short-form production for Instagram Reels, YouTube Shorts, and TikTok."/>
       </Helmet>
 
-      <div className="bg-[#FAF7F9] min-h-screen text-[#120E11]">
+      <div className="bg-[#F5EFEB] min-h-screen text-[#2F4156]">
         {/* 1. Full-Width Deep Obsidian Dark Velvet Hero Stage */}
-        <section className="relative w-full pt-36 sm:pt-44 pb-20 sm:pb-28 bg-[#0A0709] text-white border-b border-white/[0.08] overflow-hidden">
+        <section className="relative w-full pt-36 sm:pt-44 pb-20 sm:pb-28 bg-[#141E2B] text-white border-b border-white/[0.08] overflow-hidden">
           {/* Ambient Crimson Glows */}
           <div className="absolute top-0 right-1/4 w-96 h-96 bg-crimson/15 rounded-full blur-[140px] pointer-events-none" />
           <div className="absolute bottom-0 left-10 w-80 h-80 bg-crimson/10 rounded-full blur-[120px] pointer-events-none" />
@@ -114,7 +114,7 @@ const Reels = () => {
                 </WordStream>
 
                 <div className="flex flex-wrap items-center gap-4 mb-10">
-                  <Button to="/contact?service=reels" variant="primary" size="lg" className="shadow-[0_0_30px_rgba(248,17,90,0.4)]">
+                  <Button to="/contact?service=reels" variant="primary" size="lg" className="shadow-[0_0_30px_rgba(86,124,141,0.4)]">
                     Book a Reels Production
                   </Button>
                   <Button to="/pricing" variant="secondary" size="lg" className="border-white/20 text-white hover:bg-white/10">
@@ -147,7 +147,7 @@ const Reels = () => {
                     alt="11 11 Reels Production Studio"
                     className="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-700"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0A0709] via-transparent to-transparent opacity-80" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#141E2B] via-transparent to-transparent opacity-80" />
                   
                   <div className="absolute bottom-5 left-5 right-5 p-4 rounded-xl bg-black/60 border border-white/10 backdrop-blur-md flex items-center justify-between">
                     <div>
@@ -171,7 +171,7 @@ const Reels = () => {
               <span className="text-xs font-mono uppercase tracking-widest text-crimson block mb-3 font-bold">
                 || Viral Showcase
               </span>
-              <h2 className="text-3xl sm:text-5xl font-display font-bold tracking-tight text-[#120E11]">
+              <h2 className="text-3xl sm:text-5xl font-display font-bold tracking-tight text-[#2F4156]">
                 9:16 High-retention <span className="font-accent italic text-crimson font-normal">formats</span>.
               </h2>
             </div>
@@ -188,7 +188,7 @@ const Reels = () => {
                   key={idx}
                   onMouseEnter={() => setActiveTile(idx)}
                   onMouseLeave={() => setActiveTile(null)}
-                  className="group relative rounded-[28px] overflow-hidden aspect-[9/16] bg-[#0E0B0D] border border-black/[0.08] shadow-xl hover:shadow-2xl transition-all duration-500 hover:scale-[1.02] hover:border-crimson cursor-pointer"
+                  className="group relative rounded-[28px] overflow-hidden aspect-[9/16] bg-[#1B2736] border border-black/[0.08] shadow-xl hover:shadow-2xl transition-all duration-500 hover:scale-[1.02] hover:border-crimson cursor-pointer"
                   data-cursor="Play"
                 >
                   {/* Background Gradient & Graphic */}
@@ -232,7 +232,7 @@ const Reels = () => {
         </section>
 
         {/* 3. 3-Pillar Production Studio Suite (Clear, Understandable, and Relatable) */}
-        <section className="py-24 sm:py-32 w-full bg-[#0D0A0C] text-white border-b border-white/[0.08]">
+        <section className="py-24 sm:py-32 w-full bg-[#182433] text-white border-b border-white/[0.08]">
           <div className="w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
             <div className="text-center max-w-2xl mx-auto mb-16 sm:mb-20">
               <span className="text-xs font-mono uppercase tracking-widest text-crimson block mb-3 font-bold">
@@ -303,7 +303,7 @@ const Reels = () => {
             <span className="text-xs font-mono uppercase tracking-widest text-crimson block mb-3 font-bold">
               || The Viral Protocol
             </span>
-            <h2 className="text-3xl sm:text-5xl font-display font-bold tracking-tight mb-4 text-[#120E11]">
+            <h2 className="text-3xl sm:text-5xl font-display font-bold tracking-tight mb-4 text-[#2F4156]">
               4 steps to high <span className="font-accent italic text-crimson font-normal">retention</span>.
             </h2>
           </div>
@@ -321,7 +321,7 @@ const Reels = () => {
                   <span className="font-mono text-xs text-crimson font-bold tracking-widest block mb-2">
                     PHASE {p.step}
                   </span>
-                  <h3 className="text-xl font-display font-bold text-[#120E11] mb-2">{p.title}</h3>
+                  <h3 className="text-xl font-display font-bold text-[#2F4156] mb-2">{p.title}</h3>
                   <p className="text-xs sm:text-sm text-black/70 leading-relaxed">{p.desc}</p>
                 </div>
               </div>
@@ -330,7 +330,7 @@ const Reels = () => {
         </section>
 
         {/* 5. 3 Reels Packages */}
-        <section className="py-28 sm:py-36 w-full bg-[#0D0A0C] text-white border-y border-white/[0.08]">
+        <section className="py-28 sm:py-36 w-full bg-[#182433] text-white border-y border-white/[0.08]">
           <div className="w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
             <div className="text-center max-w-2xl mx-auto mb-20">
               <span className="text-xs font-mono uppercase tracking-widest text-crimson block mb-3 font-bold">
@@ -347,7 +347,7 @@ const Reels = () => {
                   key={pkg.id}
                   className={`rounded-[28px] p-8 flex flex-col justify-between transition-all duration-300 relative ${
                     pkg.isPopular
-                      ? 'bg-white/[0.05] border-2 border-crimson shadow-[0_0_50px_rgba(248,17,90,0.2)]'
+                      ? 'bg-white/[0.05] border-2 border-crimson shadow-[0_0_50px_rgba(86,124,141,0.2)]'
                       : 'bg-white/[0.02] border border-white/10 hover:border-white/20'
                   }`}
                 >
@@ -394,7 +394,7 @@ const Reels = () => {
 
         {/* 6. Bottom CTA */}
         <section className="py-28 px-6 sm:px-10 lg:px-16 w-full max-w-[1440px] mx-auto text-center">
-          <h2 className="text-3xl sm:text-5xl font-display font-black tracking-tight text-[#120E11] mb-6">
+          <h2 className="text-3xl sm:text-5xl font-display font-black tracking-tight text-[#2F4156] mb-6">
             Ready to make your brand go <span className="font-accent italic text-crimson font-normal">viral</span>?
           </h2>
           <p className="text-black/60 max-w-xl mx-auto text-base sm:text-lg mb-8">

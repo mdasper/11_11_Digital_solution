@@ -34,7 +34,7 @@ export const ManifestoSection = () => {
   return (
     <section
       id="section-manifesto"
-      className="py-24 sm:py-32 relative overflow-hidden border-b border-black/[0.06] bg-gradient-to-b from-[#FAF5F8] via-[#FFF0F5] to-white"
+      className="py-24 sm:py-32 relative overflow-hidden border-b border-black/[0.06] bg-gradient-to-b from-[#F5EFEB] via-[#EDF3F7] to-white"
     >
       {/* Subtle Ambient Radial Lights */}
       <div className="pointer-events-none absolute -top-40 right-10 w-[600px] h-[600px] rounded-full bg-crimson/[0.04] blur-[150px]" />
@@ -56,17 +56,17 @@ export const ManifestoSection = () => {
             {/* Crisp, High-Contrast Statement */}
             <WordStream
               as="h2"
-              className="text-3xl sm:text-5xl md:text-6xl font-display font-extrabold text-[#120E11] leading-[1.12] tracking-[-0.03em] mb-6"
+              className="text-3xl sm:text-5xl md:text-6xl font-display font-extrabold text-[#2F4156] leading-[1.12] tracking-[-0.03em] mb-6"
             >
               We don't just build websites. We engineer digital flagships that make people stop, look, and{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF2D6C] via-[#FF5E8E] to-[#FF2D6C] font-display font-extrabold inline">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#7BA3B8] via-[#C8D9E6] to-[#7BA3B8] font-display font-extrabold inline">
                 remember your brand.
               </span>
             </WordStream>
 
             <WordStream
               as="p"
-              className="text-base sm:text-xl md:text-2xl text-[#5C5259] leading-relaxed max-w-2xl font-normal"
+              className="text-base sm:text-xl md:text-2xl text-[#4A6678] leading-relaxed max-w-2xl font-normal"
             >
               Every pixel has an intentional purpose. Every second of motion earns attention, commands authority, and turns visitors into high-value clients.
             </WordStream>
@@ -74,30 +74,30 @@ export const ManifestoSection = () => {
 
           {/* Right Column: Official 11 11 Brand Emblem Showcase */}
           <div className="lg:col-span-5 xl:col-span-5 flex justify-center lg:justify-end">
-            <div className="relative w-full max-w-[440px] rounded-[36px] overflow-hidden bg-gradient-to-br from-white via-[#FFF5F8] to-[#FFE8EF] border border-crimson/20 p-3 sm:p-4 shadow-[0_24px_60px_rgba(248,17,90,0.12)] group hover:shadow-[0_32px_75px_rgba(248,17,90,0.2)] transition-all duration-500">
-              <div className="relative w-full aspect-[4/3] rounded-[28px] overflow-hidden bg-gradient-to-br from-[#14050E] via-[#1B0715] to-[#0A0207] flex items-center justify-center p-8">
+            <div className="relative w-full max-w-[440px] rounded-[36px] overflow-hidden bg-gradient-to-br from-[#2F4156] via-[#3A506B] to-[#1B2736] border border-[#C8D9E6]/30 p-3 sm:p-4 shadow-[0_24px_60px_rgba(47,65,86,0.22)] group hover:shadow-[0_32px_75px_rgba(47,65,86,0.3)] transition-all duration-500">
+              <div className="relative w-full aspect-[4/3] rounded-[28px] overflow-hidden bg-gradient-to-br from-[#F5EFEB] via-[#FFFFFF] to-[#C8D9E6]/65 flex items-center justify-center p-8">
                 {/* Ambient Center Glow behind Logo */}
-                <div className="absolute w-56 h-56 rounded-full bg-crimson/25 blur-[55px] pointer-events-none group-hover:bg-crimson/35 transition-all duration-500" />
-                <div className="absolute -top-12 -right-12 w-36 h-36 rounded-full bg-magenta/20 blur-[45px] pointer-events-none" />
+                <div className="absolute w-56 h-56 rounded-full bg-[#C8D9E6]/45 blur-[55px] pointer-events-none group-hover:bg-[#567C8D]/25 transition-all duration-500" />
+                <div className="absolute -top-12 -right-12 w-36 h-36 rounded-full bg-[#567C8D]/15 blur-[45px] pointer-events-none" />
 
                 {/* 11 11 Official Brand Logo */}
                 <img
                   src={logoImg}
                   alt="11 11 Digital Solutions Official Logo"
-                  className="relative z-10 w-full max-w-[280px] h-auto object-contain drop-shadow-[0_0_30px_rgba(248,17,90,0.45)] group-hover:scale-105 transition-transform duration-500"
+                  className="relative z-10 w-full max-w-[280px] h-auto object-contain drop-shadow-[0_10px_25px_rgba(47,65,86,0.2)] group-hover:scale-105 transition-transform duration-500"
                 />
 
-                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#2F4156]/10 via-transparent to-transparent pointer-events-none" />
 
                 {/* Floating Glass Label */}
-                <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between px-3.5 py-2 rounded-2xl bg-black/60 backdrop-blur-md border border-white/15 z-20">
+                <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between px-3.5 py-2 rounded-2xl bg-[#2F4156]/95 backdrop-blur-md border border-[#C8D9E6]/25 z-20 shadow-md">
                   <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-crimson animate-pulse" />
+                    <span className="w-2 h-2 rounded-full bg-[#C8D9E6] animate-pulse" />
                     <span className="text-[11px] font-mono font-bold tracking-widest text-white uppercase">
                       11 11 DIGITAL SOLUTIONS
                     </span>
                   </div>
-                  <span className="text-[10px] font-mono font-bold text-[#FF9BB5] uppercase">
+                  <span className="text-[10px] font-mono font-bold text-[#C8D9E6] uppercase">
                     EST. 2026
                   </span>
                 </div>
@@ -111,7 +111,7 @@ export const ManifestoSection = () => {
           {PILLARS.map((pillar) => (
             <div
               key={pillar.number}
-              className="group relative rounded-[28px] bg-gradient-to-br from-[#200A15] via-[#2A0D1B] to-[#15060E] border border-crimson/25 p-8 sm:p-9 shadow-[0_20px_50px_rgba(32,10,21,0.35)] hover:shadow-[0_24px_60px_rgba(248,17,90,0.25)] hover:border-crimson/50 hover:scale-[1.01] transition-all duration-300 flex flex-col justify-between overflow-hidden"
+              className="group relative rounded-[28px] bg-gradient-to-br from-[#243447] via-[#2F4156] to-[#1A2635] border border-crimson/25 p-8 sm:p-9 shadow-[0_20px_50px_rgba(47,65,86,0.35)] hover:shadow-[0_24px_60px_rgba(86,124,141,0.25)] hover:border-crimson/50 hover:scale-[1.01] transition-all duration-300 flex flex-col justify-between overflow-hidden"
             >
               {/* Ambient Crimson Top Glow */}
               <div className="pointer-events-none absolute -top-16 -right-16 w-36 h-36 rounded-full bg-crimson/[0.12] blur-[60px]" />

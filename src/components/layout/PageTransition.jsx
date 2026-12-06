@@ -18,7 +18,7 @@ export const PageTransition = ({ children }) => {
       <motion.div key={location.pathname} className="relative min-h-screen">
         {/* Curtains Entry & Exit Overlay */}
         <div className="fixed inset-0 pointer-events-none z-[9990] flex">
-          {columns.map((index) => (<motion.div key={index} className="flex-1 bg-gradient-to-b from-[#FF1A63] via-[#C2104A] to-[#7A0A2E]" initial={{ scaleY: 0, originY: 1 }} animate={{
+          {columns.map((index) => (<motion.div key={index} className="flex-1 bg-gradient-to-b from-[#567C8D] via-[#3E5C6E] to-[#2F4156]" initial={{ scaleY: 0, originY: 1 }} animate={{
                 scaleY: [0, 1, 1, 0],
                 originY: [1, 1, 0, 0],
             }} transition={{
@@ -37,7 +37,7 @@ export const PageTransition = ({ children }) => {
             times: [0, 0.3, 0.7, 1],
             delay: 0.3,
         }}>
-            <span className="font-display text-4xl sm:text-6xl font-extrabold text-white tracking-widest drop-shadow-[0_10px_30px_rgba(248,17,90,0.8)]">
+            <span className="font-display text-4xl sm:text-6xl font-extrabold text-white tracking-widest drop-shadow-[0_10px_30px_rgba(86,124,141,0.8)]">
               11:11
             </span>
           </motion.div>

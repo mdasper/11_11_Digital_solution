@@ -79,7 +79,7 @@ const About = () => {
       <div ref={containerRef} className="min-h-screen">
         
         {/* 1. STUDIO HERO (Obsidian Dark Stage) */}
-        <section className="pt-36 sm:pt-44 pb-24 sm:pb-32 px-6 sm:px-8 bg-[#0A0709] text-white border-b border-white/[0.08] relative overflow-hidden">
+        <section className="pt-36 sm:pt-44 pb-24 sm:pb-32 px-6 sm:px-8 bg-[#141E2B] text-white border-b border-white/[0.08] relative overflow-hidden">
           {/* Ambient Crimson Radial Lights */}
           <div className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-crimson/20 blur-[150px] rounded-full" />
           <div className="pointer-events-none absolute bottom-0 right-0 w-[500px] h-[300px] bg-crimson/10 blur-[130px] rounded-full" />
@@ -90,7 +90,7 @@ const About = () => {
               <div className="lg:col-span-6">
                 <div className="about-hero-fade inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-crimson/20 border border-crimson/35 shadow-sm backdrop-blur-md mb-6">
                   <Sparkles className="w-3.5 h-3.5 text-crimson animate-pulse" />
-                  <span className="font-mono text-xs font-bold text-[#FFA3BD] tracking-widest uppercase">
+                  <span className="font-mono text-xs font-bold text-[#C8D9E6] tracking-widest uppercase">
                     {ABOUT_DATA.hero.eyebrow}
                   </span>
                 </div>
@@ -100,7 +100,7 @@ const About = () => {
                   className="about-hero-fade text-4xl sm:text-5xl md:text-5xl lg:text-6xl font-display font-extrabold tracking-tight leading-[1.1] mb-6 text-white"
                 >
                   We build digital assets that{' '}
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF2D6C] via-[#FF5E8E] to-[#FF2D6C]">
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#7BA3B8] via-[#C8D9E6] to-[#7BA3B8]">
                     {ABOUT_DATA.hero.accentWord}
                   </span>{' '}
                   trends.
@@ -126,7 +126,7 @@ const About = () => {
 
               {/* Right Column: Founder Introduction Video Showcase (Increased Ratio) */}
               <div className="lg:col-span-6 about-hero-fade">
-                <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden aspect-video bg-black shadow-[0_25px_70px_rgba(0,0,0,0.9),0_0_35px_rgba(255,45,108,0.18)] border border-white/12 group">
+                <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden aspect-video bg-black shadow-[0_25px_70px_rgba(0,0,0,0.9),0_0_35px_rgba(200,217,230,0.18)] border border-white/12 group">
                   {/* Ambient Crimson Rim Glow behind the video */}
                   <div className="pointer-events-none absolute -top-12 -right-12 w-56 h-56 bg-crimson/25 rounded-full blur-[60px]" />
                   <div className="pointer-events-none absolute top-0 left-6 right-6 h-[1.5px] bg-gradient-to-r from-transparent via-crimson to-transparent z-10" />
@@ -164,7 +164,7 @@ const About = () => {
                       <button
                         type="button"
                         onClick={hasEnded ? handleReplay : handlePlayPause}
-                        className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-crimson hover:bg-[#E01453] text-white flex items-center justify-center shadow-[0_0_40px_rgba(255,45,108,0.7)] hover:scale-110 active:scale-95 transition-all duration-200 cursor-pointer group/btn"
+                        className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-crimson hover:bg-[#486B7B] text-white flex items-center justify-center shadow-[0_0_40px_rgba(200,217,230,0.7)] hover:scale-110 active:scale-95 transition-all duration-200 cursor-pointer group/btn"
                         aria-label={hasEnded ? 'Replay founder video' : 'Play founder video'}
                       >
                         {hasEnded ? (
@@ -205,7 +205,7 @@ const About = () => {
         </section>
 
         {/* 2. A MESSAGE FROM THE FOUNDER (Executive Obsidian Stage + Founder Spotlight) */}
-        <section className="py-16 sm:py-20 lg:py-24 px-6 sm:px-8 bg-gradient-to-b from-[#0A0709] via-[#120811] to-[#0D0A0C] text-white border-b border-white/[0.08] relative overflow-hidden">
+        <section className="py-16 sm:py-20 lg:py-24 px-6 sm:px-8 bg-gradient-to-b from-[#141E2B] via-[#1D2A3A] to-[#182433] text-white border-b border-white/[0.08] relative overflow-hidden">
           {/* Ambient Crimson Glow Lights */}
           <div className="pointer-events-none absolute -top-32 right-1/4 w-[600px] h-[350px] bg-crimson/15 blur-[160px] rounded-full" />
           <div className="pointer-events-none absolute -bottom-32 left-10 w-[450px] h-[300px] bg-crimson/10 blur-[140px] rounded-full" />
@@ -216,7 +216,7 @@ const About = () => {
                 
                 {/* Left Column: Founder Square Portrait & Direct Contacts */}
                 <div className="lg:col-span-5 flex flex-col items-center">
-                  <div className="w-full max-w-[440px] relative rounded-[32px] p-3 sm:p-3.5 bg-gradient-to-br from-[#200A18] via-[#180814] to-[#0D0A0C] border border-white/12 shadow-[0_30px_90px_rgba(0,0,0,0.9),0_0_35px_rgba(255,45,108,0.15)] group overflow-hidden">
+                  <div className="w-full max-w-[440px] relative rounded-[32px] p-3 sm:p-3.5 bg-gradient-to-br from-[#200A18] via-[#180814] to-[#182433] border border-white/12 shadow-[0_30px_90px_rgba(0,0,0,0.9),0_0_35px_rgba(200,217,230,0.15)] group overflow-hidden">
                     {/* Top ambient glow line */}
                     <div className="pointer-events-none absolute top-0 left-8 right-8 h-[1.5px] bg-gradient-to-r from-transparent via-crimson to-transparent" />
 
@@ -227,11 +227,11 @@ const About = () => {
                         alt={ABOUT_DATA.founder.name}
                         className="w-full h-full object-cover object-[center_18%] group-hover:scale-[1.03] transition-transform duration-700 ease-out"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#0D0A0C]/90 via-[#0D0A0C]/30 to-transparent" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#182433]/90 via-[#182433]/30 to-transparent" />
 
                       {/* Bottom Info Overlay */}
                       <div className="absolute bottom-3.5 left-4 right-4">
-                        <div className="inline-block px-2 py-0.5 rounded-md bg-crimson/25 border border-crimson/40 text-[9.5px] font-mono font-bold uppercase tracking-widest text-[#FFA3BD] mb-1">
+                        <div className="inline-block px-2 py-0.5 rounded-md bg-crimson/25 border border-crimson/40 text-[9.5px] font-mono font-bold uppercase tracking-widest text-[#C8D9E6] mb-1">
                           {ABOUT_DATA.founder.badge}
                         </div>
                         <h3 className="text-xl sm:text-2xl font-display font-extrabold text-white leading-tight">
@@ -249,7 +249,7 @@ const About = () => {
                         href={`https://wa.me/${CONTACT_INFO.phoneRaw}?text=Hi%20Mohamed%20Asper,%20I'd%20like%20to%20discuss%20a%20project%20with%2011%2011%20Digital%20Solutions`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex-1 flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-crimson hover:bg-[#E01453] text-white text-xs font-bold transition-all shadow-[0_4px_14px_rgba(255,45,108,0.3)] hover:shadow-crimson-glow"
+                        className="flex-1 flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-crimson hover:bg-[#486B7B] text-white text-xs font-bold transition-all shadow-[0_4px_14px_rgba(200,217,230,0.3)] hover:shadow-crimson-glow"
                       >
                         <MessageCircle className="w-3.5 h-3.5" />
                         <span>Chat on WhatsApp</span>
@@ -276,7 +276,7 @@ const About = () => {
                 <div className="lg:col-span-7 flex flex-col justify-center">
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-crimson/20 border border-crimson/35 shadow-sm backdrop-blur-md mb-3 self-start">
                     <Sparkles className="w-3.5 h-3.5 text-crimson animate-pulse" />
-                    <span className="font-mono text-[11px] font-bold text-[#FFA3BD] tracking-widest uppercase">
+                    <span className="font-mono text-[11px] font-bold text-[#C8D9E6] tracking-widest uppercase">
                       || A Message From The Founder
                     </span>
                   </div>
@@ -285,11 +285,11 @@ const About = () => {
                     as="h2"
                     className="text-2xl sm:text-3xl lg:text-4xl font-display font-extrabold tracking-tight mb-4 text-white leading-tight"
                   >
-                    Every digital touchpoint should demand <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF2D6C] via-[#FF5E8E] to-[#FF2D6C]">attention</span> and command <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF2D6C] via-[#FF5E8E] to-[#FF2D6C]">trust</span>.
+                    Every digital touchpoint should demand <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#7BA3B8] via-[#C8D9E6] to-[#7BA3B8]">attention</span> and command <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#7BA3B8] via-[#C8D9E6] to-[#7BA3B8]">trust</span>.
                   </WordStream>
 
                   {/* Founder's Pull Quote */}
-                  <blockquote className="text-sm sm:text-base font-display italic text-[#FF9BB5] border-l-2 border-crimson pl-3.5 py-1 mb-5 leading-relaxed bg-white/[0.02] rounded-r-xl">
+                  <blockquote className="text-sm sm:text-base font-display italic text-[#C8D9E6] border-l-2 border-crimson pl-3.5 py-1 mb-5 leading-relaxed bg-white/[0.02] rounded-r-xl">
                     "{ABOUT_DATA.founder.quote}"
                   </blockquote>
 
@@ -302,7 +302,7 @@ const About = () => {
 
                   {/* 3 Core Founder Commitments */}
                   <div className="space-y-2.5 pt-4 border-t border-white/10 mb-6">
-                    <span className="text-[11px] font-mono uppercase tracking-widest text-[#FFA3BD] block mb-2 font-bold">
+                    <span className="text-[11px] font-mono uppercase tracking-widest text-[#C8D9E6] block mb-2 font-bold">
                       || The 11 11 Standard · Personal Commitments
                     </span>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -336,7 +336,7 @@ const About = () => {
         </section>
 
         {/* 3. CORE PRINCIPLES (Obsidian Dark Stage + Velvet Luxury Tiles) */}
-        <section className="py-24 sm:py-32 px-6 sm:px-8 bg-[#0D0A0C] text-white border-b border-white/[0.08] relative overflow-hidden">
+        <section className="py-24 sm:py-32 px-6 sm:px-8 bg-[#182433] text-white border-b border-white/[0.08] relative overflow-hidden">
           <div className="pointer-events-none absolute -top-40 right-10 w-[500px] h-[500px] rounded-full bg-crimson/15 blur-[140px]" />
 
           <StreamReveal>
@@ -349,7 +349,7 @@ const About = () => {
                 as="h2"
                 className="text-3xl sm:text-5xl font-display font-extrabold tracking-tight mb-4 text-white"
               >
-                What drives every <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF2D6C] to-magenta">decision</span>.
+                What drives every <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#7BA3B8] to-magenta">decision</span>.
               </WordStream>
               <WordStream
                 as="p"
@@ -363,7 +363,7 @@ const About = () => {
               {ABOUT_DATA.values.map((val) => (
                 <div 
                   key={val.number} 
-                  className="rounded-[28px] p-8 sm:p-10 bg-gradient-to-br from-[#200A15] via-[#2A0D1B] to-[#15060E] border border-crimson/25 shadow-[0_20px_50px_rgba(32,10,21,0.35)] hover:shadow-[0_24px_60px_rgba(248,17,90,0.25)] hover:border-crimson/50 transition-all duration-300 flex flex-col justify-between group"
+                  className="rounded-[28px] p-8 sm:p-10 bg-gradient-to-br from-[#243447] via-[#2F4156] to-[#1A2635] border border-crimson/25 shadow-[0_20px_50px_rgba(47,65,86,0.35)] hover:shadow-[0_24px_60px_rgba(86,124,141,0.25)] hover:border-crimson/50 transition-all duration-300 flex flex-col justify-between group"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-6">
@@ -374,7 +374,7 @@ const About = () => {
                         {val.tagline}
                       </span>
                     </div>
-                    <h3 className="text-2xl sm:text-3xl font-display font-bold text-white mb-3 group-hover:text-[#FFA3BD] transition-colors">
+                    <h3 className="text-2xl sm:text-3xl font-display font-bold text-white mb-3 group-hover:text-[#C8D9E6] transition-colors">
                       {val.title}
                     </h3>
                     <p className="text-sm sm:text-base text-white/70 leading-relaxed font-normal">
@@ -389,7 +389,7 @@ const About = () => {
         </section>
 
         {/* 4. THE 11:11 RITUAL (Blush Stage) */}
-        <section className="py-24 px-6 sm:px-8 bg-gradient-to-b from-[#FFF0F5] to-[#FAF5F8] border-b border-crimson/15">
+        <section className="py-24 px-6 sm:px-8 bg-gradient-to-b from-[#EDF3F7] to-[#F5EFEB] border-b border-crimson/15">
           <StreamReveal>
             <div className="max-w-4xl mx-auto text-center">
             <span className="text-xs font-mono uppercase tracking-widest text-crimson font-bold block mb-4">
@@ -397,17 +397,17 @@ const About = () => {
             </span>
             <WordStream
               as="h2"
-              className="text-3xl sm:text-5xl font-display font-extrabold text-[#120E11] mb-6"
+              className="text-3xl sm:text-5xl font-display font-extrabold text-[#2F4156] mb-6"
             >
-              Why <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF2D6C] to-magenta">11 11</span>?
+              Why <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#7BA3B8] to-magenta">11 11</span>?
             </WordStream>
             <WordStream
               as="p"
-              className="text-base sm:text-lg text-[#5C5259] leading-relaxed mb-8"
+              className="text-base sm:text-lg text-[#4A6678] leading-relaxed mb-8"
             >
               In numerology and modern culture, 11:11 signifies alignment, synchronization, and an auspicious moment to take decisive action. For our studio, the twin parallel marks represent code and design moving in lockstep — engineering precision paired with artistic passion.
             </WordStream>
-            <div className="inline-flex flex-wrap justify-center items-center gap-2.5 sm:gap-6 px-4 sm:px-6 py-2.5 sm:py-3.5 rounded-full bg-white border border-black/[0.08] text-xs font-mono text-[#120E11] shadow-sm max-w-full">
+            <div className="inline-flex flex-wrap justify-center items-center gap-2.5 sm:gap-6 px-4 sm:px-6 py-2.5 sm:py-3.5 rounded-full bg-white border border-black/[0.08] text-xs font-mono text-[#2F4156] shadow-sm max-w-full">
               <span className="font-bold">00:00 · PREPARATION</span>
               <span className="text-crimson font-bold">&rarr;</span>
               <span className="text-crimson font-bold">11:11 · ALIGNMENT</span>
@@ -429,7 +429,7 @@ const About = () => {
                   as="h2"
                   className="text-3xl sm:text-5xl font-display font-extrabold tracking-tight text-white"
                 >
-                  Our <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF2D6C] to-magenta">founding year</span> milestones.
+                  Our <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#7BA3B8] to-magenta">founding year</span> milestones.
                 </WordStream>
               </div>
               <WordStream
@@ -444,14 +444,14 @@ const About = () => {
               {ABOUT_DATA.timeline.map((item, idx) => (
                 <div
                   key={item.year + item.title}
-                  className="p-6 rounded-2xl bg-gradient-to-br from-[#200A15] via-[#2A0D1B] to-[#15060E] border border-crimson/25 shadow-sm flex flex-col justify-between hover:border-crimson/50 hover:scale-[1.02] transition-all duration-300"
+                  className="p-6 rounded-2xl bg-gradient-to-br from-[#243447] via-[#2F4156] to-[#1A2635] border border-crimson/25 shadow-sm flex flex-col justify-between hover:border-crimson/50 hover:scale-[1.02] transition-all duration-300"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-4">
-                      <span className="font-display text-3xl font-black text-transparent bg-clip-text bg-gradient-to-b from-white to-[#FFA3BD] font-mono">
+                      <span className="font-display text-3xl font-black text-transparent bg-clip-text bg-gradient-to-b from-white to-[#C8D9E6] font-mono">
                         {item.year}
                       </span>
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-crimson/20 text-[#FF9BB5] uppercase font-bold border border-crimson/30">
+                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-crimson/20 text-[#C8D9E6] uppercase font-bold border border-crimson/30">
                         {item.tag}
                       </span>
                     </div>
@@ -478,7 +478,7 @@ const About = () => {
 
           <div className="max-w-4xl mx-auto relative z-10">
             <h2 className="text-3xl sm:text-5xl md:text-6xl font-display font-extrabold tracking-tight text-white mb-6">
-              Ready to create something <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF2D6C] to-magenta">unforgettable</span>?
+              Ready to create something <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#7BA3B8] to-magenta">unforgettable</span>?
             </h2>
             <p className="text-white/75 max-w-xl mx-auto text-base sm:text-lg mb-8 leading-relaxed font-normal">
               Tell us about your brand vision. Direct WhatsApp consultation with Mohamed Asper.

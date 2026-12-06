@@ -7,7 +7,7 @@ export const TestimonialsCarousel = () => {
   return (
     <section
       id="section-testimonials"
-      className="py-24 sm:py-32 bg-gradient-to-b from-[#FAF5F8] via-[#FFF0F5]/60 to-white relative border-b border-black/[0.06] overflow-hidden"
+      className="py-24 sm:py-32 bg-gradient-to-b from-[#F5EFEB] via-[#EDF3F7]/60 to-white relative border-b border-black/[0.06] overflow-hidden"
     >
       {/* Subtle Ambient Radial Lighting */}
       <div className="pointer-events-none absolute -top-40 right-10 w-[600px] h-[600px] rounded-full bg-crimson/[0.04] blur-[150px]" />
@@ -25,17 +25,17 @@ export const TestimonialsCarousel = () => {
 
           <WordStream
             as="h2"
-            className="text-3xl sm:text-5xl font-display font-extrabold tracking-tight text-[#120E11] mb-4"
+            className="text-3xl sm:text-5xl font-display font-extrabold tracking-tight text-[#2F4156] mb-4"
           >
             Trusted by leaders who{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF2D6C] via-[#FF5E8E] to-[#FF2D6C] font-display font-extrabold">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#7BA3B8] via-[#C8D9E6] to-[#7BA3B8] font-display font-extrabold">
               demand the best
             </span>
             .
           </WordStream>
           <WordStream
             as="p"
-            className="text-[#5C5259] text-base sm:text-lg leading-relaxed max-w-2xl mx-auto"
+            className="text-[#4A6678] text-base sm:text-lg leading-relaxed max-w-2xl mx-auto"
           >
             Direct feedback from founders and executives who partnered with 11 11 for flagship digital execution.
           </WordStream>
@@ -46,13 +46,13 @@ export const TestimonialsCarousel = () => {
           {TESTIMONIALS.map((t) => (
             <div
               key={t.id}
-              className="p-7 sm:p-8 rounded-[28px] bg-gradient-to-br from-[#200A15] via-[#2A0D1B] to-[#15060E] border border-crimson/25 shadow-[0_20px_50px_rgba(32,10,21,0.35)] hover:shadow-[0_24px_60px_rgba(248,17,90,0.22)] hover:border-crimson/50 hover:scale-[1.02] transition-all duration-300 flex flex-col justify-between relative overflow-hidden group"
+              className="p-7 sm:p-8 rounded-[28px] bg-gradient-to-br from-[#243447] via-[#2F4156] to-[#1A2635] border border-crimson/25 shadow-[0_20px_50px_rgba(47,65,86,0.35)] hover:shadow-[0_24px_60px_rgba(86,124,141,0.22)] hover:border-crimson/50 hover:scale-[1.02] transition-all duration-300 flex flex-col justify-between relative overflow-hidden group"
             >
               {/* Internal Ambient Crimson Hover Glow */}
               <div className="pointer-events-none absolute -top-16 -right-16 w-36 h-36 rounded-full bg-crimson/[0.15] blur-[60px]" />
 
               {/* Top Accent Strip on Hover */}
-              <div className="absolute top-0 left-8 right-8 h-[2px] bg-gradient-to-r from-[#FF2D6C] via-[#FF5E8E] to-[#FF2D6C] opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-full" />
+              <div className="absolute top-0 left-8 right-8 h-[2px] bg-gradient-to-r from-[#7BA3B8] via-[#C8D9E6] to-[#7BA3B8] opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-full" />
 
               <div>
                 {/* Top Row: 5 Stars + Subtle Quote Icon */}
@@ -80,7 +80,7 @@ export const TestimonialsCarousel = () => {
                   <h4 className="text-sm font-bold text-white tracking-tight leading-tight">
                     {t.name}
                   </h4>
-                  <p className="text-xs text-[#FF9BB5] font-medium mt-0.5">
+                  <p className="text-xs text-[#C8D9E6] font-medium mt-0.5">
                     {t.role} · <span className="text-white/60">{t.company}</span>
                   </p>
                 </div>

@@ -31,7 +31,7 @@ const Work = () => {
       <div className="min-h-screen">
         
         {/* 1. HERO SECTION (Obsidian Dark Stage - Full Width) */}
-        <section className="pt-36 sm:pt-44 pb-20 px-6 sm:px-10 lg:px-16 xl:px-20 bg-[#0A0709] text-white border-b border-white/[0.08] relative overflow-hidden">
+        <section className="pt-36 sm:pt-44 pb-20 px-6 sm:px-10 lg:px-16 xl:px-20 bg-[#141E2B] text-white border-b border-white/[0.08] relative overflow-hidden">
           {/* Ambient Crimson Glow */}
           <div className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[850px] h-[450px] bg-crimson/20 blur-[150px] rounded-full" />
 
@@ -39,7 +39,7 @@ const Work = () => {
             <div className="max-w-4xl">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-crimson/20 border border-crimson/35 shadow-sm mb-6">
                 <Sparkles className="w-3.5 h-3.5 text-crimson animate-pulse" />
-                <span className="font-mono text-xs font-bold text-[#FFA3BD] tracking-widest uppercase">
+                <span className="font-mono text-xs font-bold text-[#C8D9E6] tracking-widest uppercase">
                   PROOF OF CRAFT
                 </span>
               </div>
@@ -48,7 +48,7 @@ const Work = () => {
                 as="h1"
                 className="text-4xl sm:text-6xl lg:text-7xl font-display font-extrabold tracking-tight text-white mb-6 leading-[1.08]"
               >
-                Engineered for <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF2D6C] via-[#FF5E8E] to-[#FF2D6C]">impact</span> &amp; scale.
+                Engineered for <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#7BA3B8] via-[#C8D9E6] to-[#7BA3B8]">impact</span> &amp; scale.
               </WordStream>
 
               <WordStream
@@ -62,7 +62,7 @@ const Work = () => {
         </section>
 
         {/* 2. FILTER + PROJECTS LIST (Full-Width Blush Luxury Stage + Centered Filter Pills) */}
-        <section className="bg-gradient-to-b from-[#FAF5F8] via-[#FFF0F5] to-white py-16 sm:py-24 border-b border-black/[0.06]">
+        <section className="bg-gradient-to-b from-[#F5EFEB] via-[#EDF3F7] to-white py-16 sm:py-24 border-b border-black/[0.06]">
           <div className="w-full px-6 sm:px-10 lg:px-16 xl:px-20">
             
             {/* Filter Pills Centered */}
@@ -75,7 +75,7 @@ const Work = () => {
                     onClick={() => setActiveFilter(filter.value)} 
                     className={cn(
                       'relative px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-colors duration-200 select-none flex items-center gap-2',
-                      isActive ? 'text-white' : 'text-[#665D63] hover:text-[#120E11] bg-white border border-black/[0.08] shadow-sm'
+                      isActive ? 'text-white' : 'text-[#567C8D] hover:text-[#2F4156] bg-white border border-black/[0.08] shadow-sm'
                     )}
                   >
                     {isActive && (
@@ -86,7 +86,7 @@ const Work = () => {
                       />
                     )}
                     <span className="relative z-10">{filter.label}</span>
-                    <span className={cn('relative z-10 px-1.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider', isActive ? 'bg-black/30 text-white' : 'bg-black/[0.05] text-[#665D63]')}>
+                    <span className={cn('relative z-10 px-1.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider', isActive ? 'bg-black/30 text-white' : 'bg-black/[0.05] text-[#567C8D]')}>
                       {filter.count}
                     </span>
                   </button>
@@ -105,7 +105,7 @@ const Work = () => {
                     animate={{ opacity: 1, y: 0 }} 
                     exit={{ opacity: 0, scale: 0.96 }} 
                     transition={{ duration: 0.5, delay: idx * 0.08 }} 
-                    className="group relative rounded-[28px] sm:rounded-[36px] bg-gradient-to-br from-[#200A15] via-[#2A0D1B] to-[#15060E] border border-crimson/25 hover:border-crimson/50 hover:shadow-[0_24px_60px_rgba(248,17,90,0.25)] shadow-[0_20px_50px_rgba(32,10,21,0.35)] transition-all duration-500 overflow-hidden p-6 sm:p-10 lg:p-12 text-white" 
+                    className="group relative rounded-[28px] sm:rounded-[36px] bg-gradient-to-br from-[#243447] via-[#2F4156] to-[#1A2635] border border-crimson/25 hover:border-crimson/50 hover:shadow-[0_24px_60px_rgba(86,124,141,0.25)] shadow-[0_20px_50px_rgba(47,65,86,0.35)] transition-all duration-500 overflow-hidden p-6 sm:p-10 lg:p-12 text-white" 
                     data-cursor="View"
                   >
                     {/* Subtle Inner Radial Spotlight on hover */}
@@ -117,7 +117,7 @@ const Work = () => {
                         <div>
                           {/* Meta Top Line */}
                           <div className="flex flex-wrap items-center gap-3 mb-4">
-                            <span className="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-crimson/20 text-[#FF9BB5] border border-crimson/30">
+                            <span className="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-crimson/20 text-[#C8D9E6] border border-crimson/30">
                               {project.category}
                             </span>
                             <span className="text-xs text-white/60 font-mono">
@@ -128,7 +128,7 @@ const Work = () => {
                           {/* Project Title */}
                           <WordStream
                             as="h2"
-                            className="text-2xl sm:text-4xl font-display font-extrabold text-white mb-3 group-hover:text-[#FFA3BD] transition-colors duration-300"
+                            className="text-2xl sm:text-4xl font-display font-extrabold text-white mb-3 group-hover:text-[#C8D9E6] transition-colors duration-300"
                           >
                             {project.title}
                           </WordStream>
@@ -142,7 +142,7 @@ const Work = () => {
                           </WordStream>
 
                           {/* Impact Result Badge */}
-                          <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-xl bg-crimson/20 border border-crimson/35 text-[#FFA3BD] font-bold text-xs sm:text-sm mb-6 shadow-sm">
+                          <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-xl bg-crimson/20 border border-crimson/35 text-[#C8D9E6] font-bold text-xs sm:text-sm mb-6 shadow-sm">
                             <Sparkles className="w-4 h-4 text-crimson shrink-0 animate-pulse"/>
                             <span>{project.result}</span>
                           </div>
@@ -193,7 +193,7 @@ const Work = () => {
                           href={project.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="w-full max-w-[440px] rounded-3xl bg-gradient-to-br from-[#1B0715]/90 via-[#270B1E]/80 to-[#12050E]/90 border border-crimson/30 hover:border-crimson/60 shadow-[0_20px_50px_rgba(0,0,0,0.6)] p-6 sm:p-8 flex flex-col items-center justify-center relative overflow-hidden group/logo-stage transition-all duration-300 cursor-pointer"
+                          className="w-full max-w-[440px] rounded-3xl bg-gradient-to-br from-[#223244]/90 via-[#2F4156]/80 to-[#182332]/90 border border-crimson/30 hover:border-crimson/60 shadow-[0_20px_50px_rgba(0,0,0,0.6)] p-6 sm:p-8 flex flex-col items-center justify-center relative overflow-hidden group/logo-stage transition-all duration-300 cursor-pointer"
                         >
                           {/* Ambient Crimson Top Glow */}
                           <div className="pointer-events-none absolute -top-16 -right-16 w-48 h-48 bg-crimson/20 rounded-full blur-[60px] group-hover/logo-stage:bg-crimson/35 transition-all duration-500" />
@@ -214,7 +214,7 @@ const Work = () => {
                               <span className="w-1.5 h-1.5 rounded-full bg-crimson animate-pulse" />
                               {project.client}
                             </span>
-                            <span className="text-crimson group-hover/logo-stage:text-[#FFA3BD] transition-colors flex items-center gap-1 font-bold">
+                            <span className="text-crimson group-hover/logo-stage:text-[#C8D9E6] transition-colors flex items-center gap-1 font-bold">
                               Visit Website <ArrowUpRight className="w-3 h-3" />
                             </span>
                           </div>
@@ -232,18 +232,18 @@ const Work = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-60px' }}
               transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-24 sm:mt-32 rounded-[32px] p-8 sm:p-14 bg-gradient-to-br from-[#1C0813] via-[#280B1B] to-[#12050D] text-white border border-crimson/30 relative overflow-hidden shadow-[0_24px_70px_rgba(32,10,21,0.5)]"
+              className="mt-24 sm:mt-32 rounded-[32px] p-8 sm:p-14 bg-gradient-to-br from-[#1C0813] via-[#280B1B] to-[#12050D] text-white border border-crimson/30 relative overflow-hidden shadow-[0_24px_70px_rgba(47,65,86,0.5)]"
             >
               <div className="pointer-events-none absolute top-0 right-0 w-80 h-80 bg-crimson/20 rounded-full blur-[100px]"/>
 
               <div className="relative z-10 max-w-2xl">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-crimson/20 border border-crimson/30 text-xs font-mono font-bold tracking-widest text-[#FFA3BD] uppercase mb-4">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-crimson/20 border border-crimson/30 text-xs font-mono font-bold tracking-widest text-[#C8D9E6] uppercase mb-4">
                   <Sparkles className="w-3.5 h-3.5 text-crimson animate-pulse"/>
                   <span>START A COLLABORATION</span>
                 </div>
 
                 <h3 className="text-3xl sm:text-5xl font-display font-extrabold text-white mb-4 leading-tight">
-                  Have a project ready for <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF2D6C] to-magenta">flagship</span> execution?
+                  Have a project ready for <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#7BA3B8] to-magenta">flagship</span> execution?
                 </h3>
 
                 <p className="text-sm sm:text-base text-white/75 mb-8 leading-relaxed font-normal">

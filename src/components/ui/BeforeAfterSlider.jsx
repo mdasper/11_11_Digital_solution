@@ -19,22 +19,22 @@ export const BeforeAfterSlider = () => {
             handleMove(e.clientX);
         }
     };
-    return (<section className="py-28 sm:py-36 bg-gradient-to-b from-white via-[#FFF0F5]/40 to-[#FAF5F8] relative border-b border-black/[0.06]">
+    return (<section className="py-28 sm:py-36 bg-gradient-to-b from-white via-[#EDF3F7]/40 to-[#F5EFEB] relative border-b border-black/[0.06]">
       <div className="w-full max-w-[1720px] mx-auto px-6 sm:px-10 lg:px-16">
         <div className="text-center max-w-2xl mx-auto mb-16">
           <span className="text-xs font-mono uppercase tracking-widest text-crimson block mb-3">
             || Visual Transformation
           </span>
-          <h2 className="text-3xl sm:text-5xl font-display font-extrabold tracking-tight mb-4 text-[#120E11]">
+          <h2 className="text-3xl sm:text-5xl font-display font-extrabold tracking-tight mb-4 text-[#2F4156]">
             Legacy template vs. <span className="text-gradient font-display font-extrabold">11 11 build</span>.
           </h2>
-          <p className="text-[#665D63] text-sm sm:text-base leading-relaxed">
+          <p className="text-[#567C8D] text-sm sm:text-base leading-relaxed">
             Drag the handle to see how custom art direction transforms low-converting web pages into high-trust flagship platforms.
           </p>
         </div>
 
         {/* Interactive Comparison Canvas */}
-        <div ref={containerRef} onMouseDown={() => (isDragging.current = true)} onMouseUp={() => (isDragging.current = false)} onMouseLeave={() => (isDragging.current = false)} onMouseMove={handleMouseMove} onTouchMove={handleTouchMove} data-cursor="Drag" className="relative max-w-5xl mx-auto aspect-[16/9] sm:aspect-[21/9] rounded-[28px] overflow-hidden border border-black/10 shadow-[0_20px_50px_rgba(18,14,17,0.08)] select-none cursor-ew-resize">
+        <div ref={containerRef} onMouseDown={() => (isDragging.current = true)} onMouseUp={() => (isDragging.current = false)} onMouseLeave={() => (isDragging.current = false)} onMouseMove={handleMouseMove} onTouchMove={handleTouchMove} data-cursor="Drag" className="relative max-w-5xl mx-auto aspect-[16/9] sm:aspect-[21/9] rounded-[28px] overflow-hidden border border-black/10 shadow-[0_20px_50px_rgba(47,65,86,0.08)] select-none cursor-ew-resize">
           {/* AFTER: 11 11 Flagship Build (Full Width Background) */}
           <div className="absolute inset-0 bg-charcoal flex items-center justify-center p-8 sm:p-12 overflow-hidden">
             <div className="w-full h-full rounded-2xl bg-gradient-to-br from-charcoal to-ink border border-crimson/30 p-8 flex flex-col justify-between relative shadow-2xl">

@@ -16,7 +16,7 @@ export const Accordion = ({ items, allowMultiple = false, className, }) => {
             const isOpen = openIds.includes(item.id);
             return (<div key={item.id} className="rounded-2xl bg-white border border-black/[0.08] shadow-sm overflow-hidden transition-colors duration-200 hover:border-crimson/40">
             <button type="button" onClick={() => toggleItem(item.id)} aria-expanded={isOpen} className="w-full px-6 py-5 flex items-center justify-between text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crimson">
-              <span className="text-base sm:text-lg font-display font-semibold text-[#120E11]">
+              <span className="text-base sm:text-lg font-display font-semibold text-[#2F4156]">
                 {item.question}
               </span>
               <div className={cn('w-8 h-8 rounded-full bg-black/[0.04] flex items-center justify-center text-crimson transition-transform duration-300', isOpen && 'rotate-180 bg-crimson text-white')}>
