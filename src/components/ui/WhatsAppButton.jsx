@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { CONTACT_INFO } from '@/data/navigation';
 
 const WhatsAppIcon = ({ className = "w-7 h-7" }) => (
   <svg viewBox="0 0 24 24" fill="currentColor" className={className}>
@@ -8,8 +9,6 @@ const WhatsAppIcon = ({ className = "w-7 h-7" }) => (
 
 export const WhatsAppButton = () => {
   const [pulse, setPulse] = useState(false);
-  const enquiryMessage = encodeURIComponent("Hi Mohamed, I would like to enquire about digital services (Websites / Marketing / Reels) for my business.");
-  const whatsappUrl = `https://wa.me/919566498072?text=${enquiryMessage}`;
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -22,7 +21,7 @@ export const WhatsAppButton = () => {
   return (
     <aside aria-label="WhatsApp contact" className="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-40 select-none">
       <a
-        href={whatsappUrl}
+        href={CONTACT_INFO.whatsappInquiryUrl}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat on WhatsApp"

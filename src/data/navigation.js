@@ -44,8 +44,15 @@ export const CONTACT_INFO = {
     role: 'Founder & Creative Lead',
     phone: '+91 95664 98072',
     phoneRaw: '919566498072',
-    email: 'asper.mohamed22@gmail.com',
+    email: '1111digitalsolutions@gmail.com',
+    gmailComposeUrl:
+        'https://mail.google.com/mail/?view=cm&fs=1&to=1111digitalsolutions@gmail.com&su=Project%20Inquiry%20-%2011%2011%20Digital%20Solutions&body=Hello%2011%2011%20Digital%20Solutions%2C%0A%0AI%20would%20like%20to%20discuss%20a%20project%20with%20your%20team.%0A%0ABusiness%20Name%3A%20%0AService%20Required%3A%20%0APhone%20Number%3A%20',
     whatsappUrl: 'https://wa.me/919566498072',
+    whatsappInquiryUrl:
+        'https://wa.me/919566498072?text=' +
+        encodeURIComponent(
+            'Hello 11 11 Digital Solutions!\n\nI would like to enquire about your services:\n• Service: Website / Marketing / Reels / Editing\n• Business Name: \n• Requirement: \n\nPlease let me know the next steps.'
+        ),
     linkedinUrl: 'https://www.linkedin.com/in/mohamed-asper-a-6a0657180/',
     location: 'Tamil Nadu, India',
     timezone: 'Asia/Kolkata',

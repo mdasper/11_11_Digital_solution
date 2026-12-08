@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight, ArrowRight, ExternalLink, Sparkles } from 'lucide-react';
 import { PROJECTS } from '@/data/projects';
+import { CONTACT_INFO } from '@/data/navigation';
 import { Button } from '@/components/ui/Button';
 import { cn } from '@/lib/utils';
 import { WordStream } from '@/components/motion/WordStream';
@@ -258,7 +259,7 @@ const Work = () => {
                     </Button>
                   </Link>
 
-                  <a href="https://wa.me/919566498072?text=Hi%2011%2011%20Digital%20Solutions%2C%20I%20reviewed%20your%20selected%20work%20and%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm font-semibold text-white bg-white/10 hover:bg-white/15 border border-white/20 hover:border-crimson/50 transition-all duration-300">
+                  <a href={CONTACT_INFO.whatsappInquiryUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm font-semibold text-white bg-white/10 hover:bg-white/15 border border-white/20 hover:border-crimson/50 transition-all duration-300">
                     <span>Chat on WhatsApp</span>
                     <ExternalLink className="w-4 h-4 text-crimson"/>
                   </a>

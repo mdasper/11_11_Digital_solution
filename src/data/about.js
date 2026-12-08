@@ -12,7 +12,7 @@ export const ABOUT_DATA = {
         established: '2026',
         location: 'Tamil Nadu, India',
         phone: '+91 95664 98072',
-        email: 'asper.mohamed22@gmail.com',
+        email: '1111digitalsolutions@gmail.com',
         linkedin: 'https://www.linkedin.com/in/mohamed-asper-a-6a0657180/',
         headline: "Every digital touchpoint should demand attention and command trust.",
         quote: "When someone lands on your website or watches your reel, you have three seconds to prove your caliber. We make every millisecond count.",

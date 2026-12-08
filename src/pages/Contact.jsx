@@ -176,7 +176,7 @@ const Contact = () => {
 
               {/* WhatsApp Chat */}
               <a
-                href="https://wa.me/919566498072?text=Hi%20Mohamed%20Asper%2C%20I%20would%20like%20to%20discuss%20a%20new%20project%20with%2011%2011%20Digital%20Solutions."
+                href={CONTACT_INFO.whatsappInquiryUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-4 p-5 rounded-2xl bg-gradient-to-br from-[#243447] via-[#2F4156] to-[#1A2635] border border-crimson/25 hover:border-[#25D366]/50 text-white shadow-sm hover:shadow-[0_0_25px_rgba(37,211,102,0.25)] hover:scale-[1.01] transition-all duration-300 group"
@@ -196,7 +196,9 @@ const Contact = () => {
 
               {/* Email Inquiry */}
               <a
-                href="mailto:asper.mohamed22@gmail.com"
+                href={CONTACT_INFO.gmailComposeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="flex items-center gap-4 p-5 rounded-2xl bg-gradient-to-br from-[#243447] via-[#2F4156] to-[#1A2635] border border-crimson/25 hover:border-crimson/50 text-white shadow-sm hover:shadow-crimson-glow hover:scale-[1.01] transition-all duration-300 group"
               >
                 <div className="w-12 h-12 rounded-2xl bg-crimson/20 border border-crimson/30 flex items-center justify-center shrink-0 group-hover:bg-crimson group-hover:text-white transition-colors text-[#C8D9E6]">
@@ -207,7 +209,7 @@ const Contact = () => {
                     Email Inquiry
                   </span>
                   <span className="text-base font-bold text-white group-hover:text-[#C8D9E6] transition-colors truncate block">
-                    asper.mohamed22@gmail.com
+                    {CONTACT_INFO.email}
                   </span>
                 </div>
               </a>

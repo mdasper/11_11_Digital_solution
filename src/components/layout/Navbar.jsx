@@ -305,7 +305,7 @@ export const Navbar = () => {
                 <span>Call Us</span>
               </a>
               <a
-                href={`https://wa.me/919566498072?text=${encodeURIComponent('Hi Mohamed, I would like to discuss a project with 11 11 Digital Solutions.')}`}
+                href={CONTACT_INFO.whatsappInquiryUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-3 rounded-xl bg-[#25D366]/15 border border-[#25D366]/35 flex items-center justify-center gap-1.5 text-xs font-mono text-emerald-400 hover:bg-[#25D366]/25 transition-all font-bold"

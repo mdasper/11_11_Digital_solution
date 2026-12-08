@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUp, ArrowUpRight } from 'lucide-react';
 import logoImg from '@/assets/logo-dark-bg.png';
-import { MAIN_NAV_ITEMS, SERVICES_MEGA_MENU } from '@/data/navigation';
+import { MAIN_NAV_ITEMS, SERVICES_MEGA_MENU, CONTACT_INFO } from '@/data/navigation';
 
 const WhatsAppIcon = ({ className = "w-5 h-5" }) => (
   <svg viewBox="0 0 24 24" fill="currentColor" className={className}>
@@ -23,7 +23,7 @@ export const Footer = () => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
-    const directWhatsAppUrl = `https://wa.me/919566498072?text=${encodeURIComponent('Hi Mohamed, I would like to discuss a project with 11 11 Digital Solutions.')}`;
+    const directWhatsAppUrl = CONTACT_INFO.whatsappInquiryUrl;
     const instagramUrl = 'https://www.instagram.com/1111digitalsolutions';
 
     return (
@@ -120,8 +120,13 @@ export const Footer = () => {
                             <a href="tel:+919566498072" className="block hover:text-white transition-colors">
                                 +91 95664 98072
                             </a>
-                            <a href="mailto:asper.mohamed22@gmail.com" className="block hover:text-white transition-colors">
-                                asper.mohamed22@gmail.com
+                            <a
+                                href={CONTACT_INFO.gmailComposeUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="block hover:text-white transition-colors"
+                            >
+                                {CONTACT_INFO.email}
                             </a>
                             <p className="text-white/40">Tamil Nadu, India</p>
                         </div>
