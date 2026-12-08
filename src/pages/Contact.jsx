@@ -108,9 +108,9 @@ const Contact = () => {
         }
         setFormErrors({});
         setIsSubmitted(true);
-        // Open formatted WhatsApp link in new tab
+        // Open formatted WhatsApp link in new tab safely
         const url = buildWhatsAppUrl();
-        window.open(url, '_blank');
+        window.open(url, '_blank', 'noopener,noreferrer');
     };
     return (<>
       <Helmet>

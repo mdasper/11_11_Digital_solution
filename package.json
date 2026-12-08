@@ -9,7 +9,6 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@hookform/resolvers": "^3.9.1",
     "@react-three/drei": "^9.120.4",
     "@react-three/fiber": "^8.17.10",
     "canvas-confetti": "^1.9.3",
@@ -22,10 +21,9 @@
     "react-dom": "^18.3.1",
     "react-helmet-async": "^2.0.5",
     "react-hook-form": "^7.54.0",
-    "react-router-dom": "^6.28.0",
+    "react-router-dom": "^7.18.7",
     "tailwind-merge": "^2.5.5",
-    "three": "^0.170.0",
-    "zod": "^3.24.1"
+    "three": "^0.170.0"
   },
   "devDependencies": {
     "@types/canvas-confetti": "^1.9.0",

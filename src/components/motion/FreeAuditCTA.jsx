@@ -16,7 +16,7 @@ export const FreeAuditCTA = () => {
             return;
         // Format WhatsApp message
         const message = encodeURIComponent(`Hi Mohamed, I would like a free website mockup & audit!\nName: ${formData.name}\nPhone: ${formData.phone}\nBusiness: ${formData.business || 'Not specified'}`);
-        window.open(`https://wa.me/${CONTACT_INFO.phoneRaw}?text=${message}`, '_blank');
+        window.open(`https://wa.me/${CONTACT_INFO.phoneRaw}?text=${message}`, '_blank', 'noopener,noreferrer');
         setSubmitted(true);
     };
     return (<section className="relative py-28 sm:py-36 bg-gradient-to-br from-[#EDF3F7] via-white to-[#F5EFEB] overflow-hidden border-t border-black/[0.08]">
@@ -54,21 +54,21 @@ export const FreeAuditCTA = () => {
                   <label className="block text-xs font-mono uppercase tracking-wider text-text-dark-muted mb-1.5">
                     Your Name *
                   </label>
-                  <input type="text" required value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} placeholder="e.g. John Doe" className="w-full px-4 py-3 rounded-xl bg-[#F5EFEB] border border-black/[0.1] text-[#2F4156] placeholder:text-text-dark-muted/50 focus:outline-none focus:border-crimson focus:bg-white text-sm transition-colors"/>
+                  <input type="text" required maxLength={100} value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} placeholder="e.g. John Doe" className="w-full px-4 py-3 rounded-xl bg-[#F5EFEB] border border-black/[0.1] text-[#2F4156] placeholder:text-text-dark-muted/50 focus:outline-none focus:border-crimson focus:bg-white text-sm transition-colors"/>
                 </div>
 
                 <div>
                   <label className="block text-xs font-mono uppercase tracking-wider text-text-dark-muted mb-1.5">
                     WhatsApp Phone Number *
                   </label>
-                  <input type="tel" required value={formData.phone} onChange={(e) => setFormData({ ...formData, phone: e.target.value })} placeholder="+91 95664 98072" className="w-full px-4 py-3 rounded-xl bg-[#F5EFEB] border border-black/[0.1] text-[#2F4156] placeholder:text-text-dark-muted/50 focus:outline-none focus:border-crimson focus:bg-white text-sm transition-colors"/>
+                  <input type="tel" required maxLength={25} value={formData.phone} onChange={(e) => setFormData({ ...formData, phone: e.target.value })} placeholder="+91 95664 98072" className="w-full px-4 py-3 rounded-xl bg-[#F5EFEB] border border-black/[0.1] text-[#2F4156] placeholder:text-text-dark-muted/50 focus:outline-none focus:border-crimson focus:bg-white text-sm transition-colors"/>
                 </div>
 
                 <div>
                   <label className="block text-xs font-mono uppercase tracking-wider text-text-dark-muted mb-1.5">
                     Business Name / Industry
                   </label>
-                  <input type="text" value={formData.business} onChange={(e) => setFormData({ ...formData, business: e.target.value })} placeholder="e.g. Specialty Export / Clinic" className="w-full px-4 py-3 rounded-xl bg-[#F5EFEB] border border-black/[0.1] text-[#2F4156] placeholder:text-text-dark-muted/50 focus:outline-none focus:border-crimson focus:bg-white text-sm transition-colors"/>
+                  <input type="text" maxLength={120} value={formData.business} onChange={(e) => setFormData({ ...formData, business: e.target.value })} placeholder="e.g. Specialty Export / Clinic" className="w-full px-4 py-3 rounded-xl bg-[#F5EFEB] border border-black/[0.1] text-[#2F4156] placeholder:text-text-dark-muted/50 focus:outline-none focus:border-crimson focus:bg-white text-sm transition-colors"/>
                 </div>
 
                 <Button type="submit" variant="primary" size="lg" className="w-full justify-center mt-4 text-xs uppercase tracking-widest font-black shadow-[0_8px_25px_rgba(86,124,141,0.3)]">
