@@ -8,16 +8,16 @@ import discoverSvg from '@/assets/process/discover.svg';
 import designSvg from '@/assets/process/design.svg';
 import buildSvg from '@/assets/process/build.svg';
 import launchSvg from '@/assets/process/launch.svg';
-import teamMeeting from '@/assets/stock/team-meeting.jpg';
-import designDesk from '@/assets/stock/design-desk.jpg';
-import webCode from '@/assets/stock/web-code.jpg';
-import handshake from '@/assets/stock/handshake.jpg';
+import processListenImg from '@/assets/unique/c-process-listen.jpg';
+import processDesignImg from '@/assets/unique/c-process-design.jpg';
+import processBuildImg from '@/assets/unique/c-process-build.jpg';
+import processLaunchImg from '@/assets/unique/c-process-launch.jpg';
 
 const STEPS = [
   {
     number: '01',
     title: 'Listen',
-    photo: teamMeeting,
+    photo: processListenImg,
     photoAlt: 'Team discovering project goals around a table with laptops',
     description:
       'We listen first. We learn about your business, your customers and your goals.',
@@ -26,7 +26,7 @@ const STEPS = [
   {
     number: '02',
     title: 'Design',
-    photo: designDesk,
+    photo: processDesignImg,
     photoAlt: 'Designer desk with sketches and design tools seen from above',
     description:
       'We design the look, the words and the movement, made to fit your brand.',
@@ -35,7 +35,7 @@ const STEPS = [
   {
     number: '03',
     title: 'Build',
-    photo: webCode,
+    photo: processBuildImg,
     photoAlt: 'Developer building the website on a laptop beside a phone',
     description:
       'We build your website, videos and ads, all in one consistent style.',
@@ -44,7 +44,7 @@ const STEPS = [
   {
     number: '04',
     title: 'Launch and Grow',
-    photo: handshake,
+    photo: processLaunchImg,
     photoAlt: 'Shaking hands with the client at launch',
     description:
       'We test everything, go live, and stay with you as you grow.',

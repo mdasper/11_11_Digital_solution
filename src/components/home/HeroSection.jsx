@@ -18,9 +18,12 @@ import { PROJECTS } from '@/data/projects';
 import { DURATION, EASE } from '@/lib/motion';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 
-import heroTeam from '@/assets/stock/hero-team.jpg';
-import webDesign from '@/assets/stock/web-design.jpg';
-import reelsFilming from '@/assets/stock/reels-filming.jpg';
+import heroTeamDesktopImg from '@/assets/unique/c-hero-team-desktop.jpg';
+import heroTeamMobileImg from '@/assets/unique/c-hero-team-mobile.jpg';
+import heroWebdesignDesktopImg from '@/assets/unique/c-hero-webdesign-desktop.jpg';
+import heroWebdesignMobileImg from '@/assets/unique/c-hero-webdesign-mobile.jpg';
+import heroReelsDesktopImg from '@/assets/unique/c-hero-reels-desktop.jpg';
+import heroReelsMobileImg from '@/assets/unique/c-hero-reels-mobile.jpg';
 
 const ROTATING_WORDS = ['Websites', 'Ads', 'Reels', 'Videos'];
 
@@ -312,7 +315,7 @@ export const HeroSection = () => {
               <motion.div style={{ x: laptopX, y: laptopY }}>
                 <div className="group relative aspect-[16/11] w-full overflow-hidden rounded-[28px] bg-midnight ring-1 ring-white/40 shadow-[0_44px_90px_-28px_rgba(14,34,56,0.6)]">
                   <img
-                    src={heroTeam}
+                    src={heroTeamDesktopImg}
                     alt="11 11 Digital Solutions team in a meeting, planning a client project together"
                     loading="eager"
                     decoding="async"
@@ -340,7 +343,7 @@ export const HeroSection = () => {
                 <motion.div {...float(-10, 5)}>
                   <div className="group relative aspect-[4/5] overflow-hidden rounded-[26px] bg-midnight ring-1 ring-white/40 shadow-[0_36px_70px_-20px_rgba(14,34,56,0.6)]">
                     <img
-                      src={reelsFilming}
+                      src={heroReelsDesktopImg}
                       alt="Film crew shooting a vertical reel on a professional camera"
                       loading="lazy"
                       decoding="async"
@@ -370,7 +373,7 @@ export const HeroSection = () => {
                 <motion.div {...float(8, 5.6, 0.4)}>
                   <div className="group relative aspect-[16/10] overflow-hidden rounded-[24px] bg-midnight ring-1 ring-white/40 shadow-[0_32px_64px_-20px_rgba(14,34,56,0.65)]">
                     <img
-                      src={webDesign}
+                      src={heroWebdesignDesktopImg}
                       alt="Designer sketching a website wireframe layout on paper"
                       loading="lazy"
                       decoding="async"
@@ -394,7 +397,7 @@ export const HeroSection = () => {
           >
             <div className="group relative aspect-[4/3] w-full overflow-hidden rounded-[26px] bg-midnight ring-1 ring-white/40 shadow-[0_32px_64px_-24px_rgba(14,34,56,0.6)] sm:aspect-[16/10]">
               <img
-                src={heroTeam}
+                src={heroTeamMobileImg}
                 alt="11 11 Digital Solutions team in a meeting, planning a client project together"
                 loading="eager"
                 decoding="async"
@@ -411,7 +414,7 @@ export const HeroSection = () => {
             <div className="mt-3 grid grid-cols-2 gap-3 sm:mt-4 sm:gap-4">
               <div className="group relative aspect-[4/3] min-w-0 overflow-hidden rounded-[22px] bg-midnight ring-1 ring-white/40 shadow-[0_24px_48px_-20px_rgba(14,34,56,0.55)]">
                 <img
-                  src={webDesign}
+                  src={heroWebdesignMobileImg}
                   alt="Designer sketching a website wireframe layout on paper"
                   loading="lazy"
                   decoding="async"
@@ -422,7 +425,7 @@ export const HeroSection = () => {
               </div>
               <div className="group relative aspect-[4/3] min-w-0 overflow-hidden rounded-[22px] bg-midnight ring-1 ring-white/40 shadow-[0_24px_48px_-20px_rgba(14,34,56,0.55)]">
                 <img
-                  src={reelsFilming}
+                  src={heroReelsMobileImg}
                   alt="Film crew shooting a vertical reel on a professional camera"
                   loading="lazy"
                   decoding="async"

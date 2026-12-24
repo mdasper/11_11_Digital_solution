@@ -3,30 +3,30 @@ import { gsap } from '@/lib/gsap';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { MANIFESTO_DATA } from '@/data/manifesto';
 import { AmbientBackground, Eyebrow } from '@/components/home/premium';
-import webDesign from '@/assets/stock/web-design.jpg';
-import reelsFilming from '@/assets/stock/reels-filming.jpg';
-import studioCamera from '@/assets/stock/studio-camera.jpg';
-import teamMeeting from '@/assets/stock/team-meeting.jpg';
-import designDesk from '@/assets/stock/design-desk.jpg';
-import marketing from '@/assets/stock/marketing.jpg';
+import manifestoPillWebImg from '@/assets/unique/c-manifesto-pill-web.jpg';
+import manifestoPillReelsImg from '@/assets/unique/c-manifesto-pill-reels.jpg';
+import manifestoPillCameraImg from '@/assets/unique/c-manifesto-pill-camera.jpg';
+import manifestoStripPlanningImg from '@/assets/unique/c-manifesto-strip-planning.jpg';
+import manifestoStripDesignImg from '@/assets/unique/c-manifesto-strip-design.jpg';
+import manifestoStripAdsImg from '@/assets/unique/c-manifesto-strip-ads.jpg';
 
 /* Real photography in the inline pills, in segment order, replacing the
    flat craft/SVG-style artwork that came from the data file. */
-const PILL_IMAGES = [webDesign, reelsFilming, studioCamera];
+const PILL_IMAGES = [manifestoPillWebImg, manifestoPillReelsImg, manifestoPillCameraImg];
 
 const STRIP_PHOTOS = [
   {
-    src: teamMeeting,
+    src: manifestoStripPlanningImg,
     label: 'Planning together',
     alt: 'Team planning a project around a table with laptops, seen from above',
   },
   {
-    src: designDesk,
+    src: manifestoStripDesignImg,
     label: 'Design with care',
     alt: 'Designer desk seen from above with sketches, colour swatches and tools',
   },
   {
-    src: marketing,
+    src: manifestoStripAdsImg,
     label: 'Ads that work',
     alt: 'Online marketing campaign being reviewed on a tablet',
   },

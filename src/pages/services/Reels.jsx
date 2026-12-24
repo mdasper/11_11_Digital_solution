@@ -19,13 +19,19 @@ import {
 } from '@/components/services/ServiceDetailSections';
 import { EASE } from '@/lib/motion';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
-import reelsFilmingImg from '@/assets/stock/reels-filming.jpg';
-import podcastReelsImg from '@/assets/stock/podcast-reels.jpg';
-import studioCameraImg from '@/assets/stock/studio-camera.jpg';
-import clapperboardImg from '@/assets/stock/clapperboard.jpg';
+import reelsPosterFilmingImg from '@/assets/unique/c-reels-poster-filming.jpg';
+import reelsHeroImg from '@/assets/unique/c-reels-hero.jpg';
+import reelsPosterPodcastImg from '@/assets/unique/c-reels-poster-podcast.jpg';
+import reelsPodcastImg from '@/assets/unique/c-reels-podcast.jpg';
+import reelsPosterCameraImg from '@/assets/unique/c-reels-poster-camera.jpg';
+import reelsCtaCameraImg from '@/assets/unique/c-reels-cta-camera.jpg';
+import reelsBgClapperImg from '@/assets/unique/c-reels-bg-clapper.jpg';
+import ctaImg1 from '@/assets/unique/d-cta-reels-1.jpg';
+import ctaImg2 from '@/assets/unique/d-cta-reels-2.jpg';
+import ctaImg3 from '@/assets/unique/d-cta-reels-3.jpg';
 
 /* Real production photography for the phone frames, in sample order. */
-const SAMPLE_POSTERS = [podcastReelsImg, reelsFilmingImg, studioCameraImg];
+const SAMPLE_POSTERS = [reelsPosterPodcastImg, reelsPosterFilmingImg, reelsPosterCameraImg];
 const samplePoster = (sample, idx) => SAMPLE_POSTERS[idx % SAMPLE_POSTERS.length] || sample.poster;
 
 const Reels = () => {
@@ -67,7 +73,7 @@ const Reels = () => {
         title={REELS_DATA.hero.title}
         intro={REELS_DATA.hero.intro}
         shape="orbit"
-        image={reelsFilmingImg}
+        image={reelsHeroImg}
         imageAlt="Film crew shooting vertical reels content on set"
         imageCaption="Plan · Film · Post"
       />
@@ -75,7 +81,7 @@ const Reels = () => {
       {/* Phone frames */}
       <section data-theme="dark" className="relative overflow-hidden bg-midnight py-16 text-white sm:py-24">
         <img
-          src={clapperboardImg}
+          src={reelsBgClapperImg}
           alt=""
           aria-hidden="true"
           loading="lazy"
@@ -213,7 +219,7 @@ const Reels = () => {
         items={service?.deliverables || []}
         eyebrow="What You Get"
         title="All of this comes with your reels."
-        image={podcastReelsImg}
+        image={reelsPodcastImg}
         imageAlt="Creator recording short-form video with a studio microphone"
       />
 
@@ -222,7 +228,7 @@ const Reels = () => {
         eyebrow="How We Work"
         title={service?.tagline || 'Short videos people actually watch'}
         dark
-        image={studioCameraImg}
+        image={reelsCtaCameraImg}
       />
 
       <PackageCards
@@ -234,7 +240,7 @@ const Reels = () => {
 
       <FaqAccordion items={faqs} eyebrow="Good to Know" title="Questions? Answered." dark />
 
-      <FreeAuditCTA />
+      <FreeAuditCTA images={[ctaImg1, ctaImg2, ctaImg3]} eyebrow="Stop The Scroll" headline={<>Reels people <span className="text-teal">actually watch.</span></>} copy="Short videos with a hook in the first seconds. Tell us your idea and we will shoot and edit it for you." />
     </>
   );
 };

@@ -7,34 +7,36 @@ import { AmbientBackground, Eyebrow, GRADIENT_TEXT_LIGHT } from '@/components/ho
 import { FadeUp } from '@/components/motion/FadeUp';
 import { LetterStream } from '@/components/motion/LetterStream';
 import { EASE } from '@/lib/motion';
-import consultantImg from '@/assets/stock/consultant.jpg';
-import handshakeImg from '@/assets/stock/handshake.jpg';
+import consultantImg from '@/assets/unique/a-testimonial-consultant.jpg';
+import meetingImg from '@/assets/unique/a-testimonial-meeting.jpg';
 
 export const TestimonialsCarousel = () => {
-  const verified = TESTIMONIALS.filter((t) => !t.isPlaceholder);
+  // All five clients get a slide. Only JB Healthcare is verified so far;
+  // the rest render as clearly labelled "Review coming soon" placeholders.
+  const slides = TESTIMONIALS;
   const [activeIndex, setActiveIndex] = useState(0);
   const [expanded, setExpanded] = useState(false);
   const [paused, setPaused] = useState(false);
   const [direction, setDirection] = useState(1);
   const reducedMotion = useReducedMotion();
 
-  const hasMultiple = verified.length > 1;
-  const current = verified[activeIndex] || verified[0];
+  const hasMultiple = slides.length > 1;
+  const current = slides[activeIndex] || slides[0];
 
   const goTo = useCallback(
     (next, dir = 1) => {
       setDirection(dir);
-      setActiveIndex(((next % verified.length) + verified.length) % verified.length);
+      setActiveIndex(((next % slides.length) + slides.length) % slides.length);
       setExpanded(false);
     },
-    [verified.length]
+    [slides.length]
   );
 
   useEffect(() => {
-    if (!hasMultiple || paused || reducedMotion) return;
+    if (!hasMultiple || paused || expanded || reducedMotion) return;
     const timer = setInterval(() => goTo(activeIndex + 1, 1), 7000);
     return () => clearInterval(timer);
-  }, [hasMultiple, paused, reducedMotion, activeIndex, goTo]);
+  }, [hasMultiple, paused, expanded, reducedMotion, activeIndex, goTo]);
 
   if (!current) return null;
 
@@ -53,7 +55,7 @@ export const TestimonialsCarousel = () => {
           <FadeUp>
             <Eyebrow dark className="mb-4">Client Stories</Eyebrow>
             <LetterStream as="h2" className="font-display text-3xl font-extrabold tracking-[-0.025em] text-white sm:text-4xl md:text-5xl">
-              Loved by <span className={GRADIENT_TEXT_LIGHT}>real business owners.</span>
+              Client stories, <span className={GRADIENT_TEXT_LIGHT}>honestly told.</span>
             </LetterStream>
           </FadeUp>
 
@@ -95,7 +97,7 @@ export const TestimonialsCarousel = () => {
                 className="absolute inset-0 bg-[linear-gradient(200deg,rgba(20,108,126,0.08)_0%,transparent_42%,rgba(10,26,44,0.78)_100%)]"
               />
               <img
-                src={handshakeImg}
+                src={meetingImg}
                 alt=""
                 aria-hidden="true"
                 loading="lazy"
@@ -139,12 +141,19 @@ export const TestimonialsCarousel = () => {
                     <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#1B9AAA] to-[#146C7E] text-white shadow-[0_14px_30px_-10px_rgba(29,53,80,0.7)]">
                       <Quote className="h-5 w-5 fill-white" aria-hidden="true" />
                     </span>
-                    <span className="rounded-full border border-white/15 bg-white/10 px-3.5 py-1 font-body text-[11px] font-bold uppercase tracking-[0.16em] text-[#8FD8E2]">
-                      {current.serviceTag}
+                    <span className="flex flex-wrap items-center gap-2">
+                      <span className="rounded-full border border-white/15 bg-white/10 px-3.5 py-1 font-body text-[11px] font-bold uppercase tracking-[0.16em] text-[#8FD8E2]">
+                        {current.serviceTag}
+                      </span>
+                      {current.isPlaceholder && (
+                        <span className="rounded-full border border-amber-300/40 bg-amber-300/15 px-3.5 py-1 font-body text-[11px] font-bold uppercase tracking-[0.16em] text-amber-200">
+                          Review coming soon
+                        </span>
+                      )}
                     </span>
                   </div>
 
-                  {current.rating > 0 && (
+                  {!current.isPlaceholder && current.rating > 0 && (
                     <div className="mb-5 flex gap-1" aria-label={`Rated ${current.rating} out of 5`}>
                       {Array.from({ length: current.rating }).map((_, i) => (
                         <Star key={i} className="h-[18px] w-[18px] fill-[#57C4CE] text-[#57C4CE]" aria-hidden="true" />
@@ -152,11 +161,26 @@ export const TestimonialsCarousel = () => {
                     </div>
                   )}
 
-                  <blockquote className="mb-6 font-display text-xl font-bold leading-snug tracking-tight text-white sm:text-2xl md:text-[1.85rem] md:leading-[1.35]">
-                    “{expanded ? current.quote : current.shortQuote}”
-                  </blockquote>
+                  {current.isPlaceholder ? (
+                    <div className="mb-6">
+                      <p className="mb-3 font-body text-xs font-bold uppercase tracking-[0.18em] text-amber-200">
+                        Review coming soon
+                      </p>
+                      <p className="font-display text-xl font-bold leading-snug tracking-tight text-white/85 sm:text-2xl md:text-[1.85rem] md:leading-[1.35]">
+                        {current.shortQuote}
+                      </p>
+                      <p className="mt-4 font-body text-sm leading-relaxed text-steel">
+                        We built for {current.company} ({current.industry}). Their own
+                        words will replace this sample as soon as their review arrives.
+                      </p>
+                    </div>
+                  ) : (
+                    <blockquote className="mb-6 font-display text-xl font-bold leading-snug tracking-tight text-white sm:text-2xl md:text-[1.85rem] md:leading-[1.35]">
+                      “{expanded ? current.quote : current.shortQuote}”
+                    </blockquote>
+                  )}
 
-                  {current.quote && current.quote !== current.shortQuote && (
+                  {!current.isPlaceholder && current.quote && current.quote !== current.shortQuote && (
                     <button
                       type="button"
                       onClick={() => setExpanded((prev) => !prev)}
@@ -181,10 +205,12 @@ export const TestimonialsCarousel = () => {
                     )}
                     <div>
                       <div className="font-display text-base font-extrabold text-white sm:text-lg">
-                        {current.name}
+                        {current.isPlaceholder ? current.company : current.name}
                       </div>
                       <div className="font-body text-sm text-steel">
-                        {current.role}, {current.company}
+                        {current.isPlaceholder
+                          ? `${current.industry} · Review coming soon`
+                          : `${current.role}, ${current.company}`}
                       </div>
                     </div>
                   </div>
@@ -197,11 +223,11 @@ export const TestimonialsCarousel = () => {
 
         {hasMultiple && (
           <div className="mt-7 flex justify-center gap-2">
-            {verified.map((item, idx) => (
+            {slides.map((item, idx) => (
               <button
                 key={item.id}
                 type="button"
-                aria-label={`View testimonial ${idx + 1}`}
+                aria-label={`View ${item.company} testimonial`}
                 aria-current={idx === activeIndex}
                 onClick={() => goTo(idx, idx > activeIndex ? 1 : -1)}
                 className="py-1.5"

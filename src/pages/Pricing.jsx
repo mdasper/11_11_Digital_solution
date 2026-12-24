@@ -2,48 +2,36 @@ import React, { useMemo, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { CheckCircle2, ArrowRight, ArrowLeft, MessageCircle, Minus, Plus, Check } from 'lucide-react';
-import { PRICING_PACKAGES, ESTIMATOR_SERVICES, ESTIMATOR_ADDONS } from '@/data/packages';
+import { CheckCircle2, ArrowRight, Check } from 'lucide-react';
+import { PRICING_PACKAGES } from '@/data/packages';
 import { FAQS } from '@/data/faqs';
-import { CONTACT_INFO } from '@/data/navigation';
 import { PageHero } from '@/components/layout/PageHero';
 import { FreeAuditCTA } from '@/components/motion/FreeAuditCTA';
 import { FadeUp } from '@/components/motion/FadeUp';
 import { LetterStream } from '@/components/motion/LetterStream';
 import { Magnetic } from '@/components/motion/Magnetic';
-import { Eyebrow, FaqAccordion } from '@/components/services/ServiceDetailSections';
+import { FaqAccordion } from '@/components/services/ServiceDetailSections';
 import { EASE } from '@/lib/motion';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
-import webCodeImg from '@/assets/stock/web-code.jpg';
-import marketingAnalyticsImg from '@/assets/stock/marketing-analytics.jpg';
-import reelsFilmingImg from '@/assets/stock/reels-filming.jpg';
-import teamMeetingImg from '@/assets/stock/team-meeting.jpg';
-import handshakeImg from '@/assets/stock/handshake.jpg';
+import pricingHeroImg from '@/assets/unique/b-pricing-hero.jpg';
+import catWebsitesImg from '@/assets/unique/b-pricing-cat-websites.jpg';
+import catMarketingImg from '@/assets/unique/b-pricing-cat-marketing.jpg';
+import catReelsImg from '@/assets/unique/b-pricing-cat-reels.jpg';
+import pricingBandImg from '@/assets/unique/b-pricing-band.jpg';
+import pricingBandInsetImg from '@/assets/unique/b-pricing-band-inset.jpg';
+import ctaImg1 from '@/assets/unique/d-cta-pricing-1.jpg';
+import ctaImg2 from '@/assets/unique/d-cta-pricing-2.jpg';
+import ctaImg3 from '@/assets/unique/d-cta-pricing-3.jpg';
 
 const CATEGORIES = [
-  { id: 'websites', label: 'Website', image: webCodeImg, imageAlt: 'Code on a screen while a website is being built' },
-  { id: 'marketing', label: 'Marketing', image: marketingAnalyticsImg, imageAlt: 'Marketing analytics and growth charts on a laptop' },
-  { id: 'reels', label: 'Reels', image: reelsFilmingImg, imageAlt: 'Filming short-form video content with a camera' },
+  { id: 'websites', label: 'Website', image: catWebsitesImg, imageAlt: 'Developer building a website with code and a live preview side by side' },
+  { id: 'marketing', label: 'Marketing', image: catMarketingImg, imageAlt: 'Hand holding a phone with social media apps for marketing' },
+  { id: 'reels', label: 'Reels', image: catReelsImg, imageAlt: 'Cameraman filming short-form video content on set' },
 ];
-
-const ESTIMATOR_STEPS = ['Service', 'How Much', 'Extras', 'Review'];
 
 const Pricing = () => {
   const [activeCat, setActiveCat] = useState('websites');
   const reduced = useReducedMotion();
-
-  // Estimator state
-  const [step, setStep] = useState(1);
-  const [direction, setDirection] = useState(1);
-  const [selectedServiceId, setSelectedServiceId] = useState(ESTIMATOR_SERVICES[0].id);
-  const [quantities, setQuantities] = useState(() =>
-    Object.fromEntries(ESTIMATOR_SERVICES.map((s) => [s.id, s.defaultUnits]))
-  );
-  const [selectedAddons, setSelectedAddons] = useState({
-    website: [],
-    marketing: [],
-    reels: [],
-  });
 
   const packages = PRICING_PACKAGES[activeCat] || [];
   const allFeatures = useMemo(() => {
@@ -52,65 +40,13 @@ const Pricing = () => {
     return Array.from(set);
   }, [packages]);
 
-  const activeService =
-    ESTIMATOR_SERVICES.find((s) => s.id === selectedServiceId) || ESTIMATOR_SERVICES[0];
-  const currentQty = quantities[activeService.id] ?? activeService.defaultUnits;
-  const availableAddons = ESTIMATOR_ADDONS[activeService.id] || [];
-  const activeAddonIds = selectedAddons[activeService.id] || [];
-
-  const addonsTotal = availableAddons
-    .filter((a) => activeAddonIds.includes(a.id))
-    .reduce((sum, a) => sum + a.price, 0);
-
-  const estimatedTotal =
-    activeService.basePrice + currentQty * activeService.unitPrice + addonsTotal;
-
-  const setQty = (value) =>
-    setQuantities((q) => ({
-      ...q,
-      [activeService.id]: Math.max(
-        activeService.minUnits,
-        Math.min(activeService.maxUnits, value)
-      ),
-    }));
-
-  const toggleAddon = (addonId) => {
-    setSelectedAddons((prev) => {
-      const list = prev[activeService.id] || [];
-      const next = list.includes(addonId)
-        ? list.filter((id) => id !== addonId)
-        : [...list, addonId];
-      return { ...prev, [activeService.id]: next };
-    });
-  };
-
-  const goToStep = (next) => {
-    setDirection(next >= step ? 1 : -1);
-    setStep(next);
-  };
-
-  const selectedAddonLabels = availableAddons
-    .filter((a) => activeAddonIds.includes(a.id))
-    .map((a) => a.label);
-
-  const summaryText = `Estimate Request:\n• Service: ${activeService.name}\n• ${activeService.unitName}: ${currentQty}\n• Add-ons: ${selectedAddonLabels.length > 0 ? selectedAddonLabels.join(', ') : 'None'}\n• Your Estimate: ₹${estimatedTotal.toLocaleString('en-IN')}`;
-
-  const whatsappEstimateUrl = `https://wa.me/${CONTACT_INFO.phoneRaw}?text=${encodeURIComponent(summaryText)}`;
-
-  const stepMotion = {
-    initial: reduced ? false : { opacity: 0, x: 36 * direction },
-    animate: { opacity: 1, x: 0 },
-    exit: reduced ? { opacity: 0 } : { opacity: 0, x: -36 * direction },
-    transition: { duration: reduced ? 0 : 0.4, ease: EASE.out },
-  };
-
   return (
     <>
       <Helmet>
         <title>Prices | 11 11 Digital Solutions</title>
         <meta
           name="description"
-          content="Clear prices for websites, marketing and reels. No hidden fees. Build your own estimate in a minute."
+          content="Clear package prices for websites, marketing and reels. No hidden fees — know the price before we start."
         />
       </Helmet>
 
@@ -121,9 +57,9 @@ const Pricing = () => {
         ]}
         eyebrow="Our Prices"
         title="Clear prices. No hidden fees."
-        intro="Pick a ready package, or build your own estimate below. Either way, you will know the price before we start."
+        intro="Pick a ready package for your website, marketing or reels. You will know the full price before we start."
         shape="ribbon"
-        image={marketingAnalyticsImg}
+        image={pricingHeroImg}
         imageAlt="Growth analytics and pricing planning on a laptop"
         imageCaption="Honest, package-based prices"
       />
@@ -384,324 +320,13 @@ const Pricing = () => {
         </div>
       </section>
 
-      {/* Estimator */}
-      <section data-theme="dark" className="relative overflow-hidden bg-midnight py-16 text-white sm:py-24">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -left-44 top-10 h-96 w-96 rounded-full bg-teal/20 blur-3xl"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-44 bottom-0 h-96 w-96 rounded-full bg-navy/80 blur-3xl"
-        />
-        <div className="relative w-full px-[clamp(1.25rem,4vw,4.5rem)]">
-          <FadeUp className="mb-10">
-            <Eyebrow dark>Price Calculator</Eyebrow>
-            <LetterStream as="h2" className="mt-5 font-display text-3xl font-bold leading-[1.05] tracking-[-0.03em] sm:text-4xl lg:text-[2.75rem]">
-              Build your own estimate.
-            </LetterStream>
-            <p className="mt-3 font-body text-sm text-steel/90">
-              This gives you a good idea of the price. Your final quote may differ a little.
-            </p>
-          </FadeUp>
-
-          <FadeUp delay={0.08}>
-            <div className="space-y-8 overflow-hidden rounded-[32px] border border-steel/25 bg-navy/70 p-6 shadow-[0_44px_100px_-44px_rgba(0,0,0,0.85)] backdrop-blur-sm sm:p-9">
-              {/* Stepper + live total */}
-              <div className="border-b border-white/10 pb-7">
-                <div className="flex flex-wrap items-start justify-between gap-5">
-                  <div className="flex flex-wrap gap-2" role="group" aria-label="Estimator steps">
-                    {ESTIMATOR_STEPS.map((label, idx) => {
-                      const sNum = idx + 1;
-                      const isActive = step === sNum;
-                      const isDone = step > sNum;
-                      return (
-                        <button
-                          key={label}
-                          type="button"
-                          onClick={() => goToStep(sNum)}
-                          aria-current={isActive ? 'step' : undefined}
-                          className={`inline-flex min-h-[44px] items-center gap-2 rounded-full px-4 py-2 font-body text-xs font-semibold transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-steel active:scale-[0.97] motion-reduce:transition-none ${
-                            isActive
-                              ? 'bg-[linear-gradient(135deg,#146C7E,#1D3550)] text-white shadow-[0_14px_30px_-14px_rgba(27,154,170,0.9)] ring-1 ring-steel/50'
-                              : isDone
-                                ? 'bg-teal/25 text-white ring-1 ring-teal/40 hover:bg-teal/35'
-                                : 'bg-white/10 text-steel hover:bg-white/15 hover:text-white'
-                          }`}
-                        >
-                          <span
-                            className={`flex h-5 w-5 items-center justify-center rounded-full font-mono text-[10px] font-bold ${
-                              isActive || isDone ? 'bg-white/20 text-white' : 'bg-white/10 text-steel'
-                            }`}
-                            aria-hidden="true"
-                          >
-                            {isDone ? <Check className="h-3 w-3" /> : sNum}
-                          </span>
-                          {label}
-                        </button>
-                      );
-                    })}
-                  </div>
-
-                  <div className="text-left sm:text-right" aria-live="polite">
-                    <div className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-steel/90">
-                      Your Estimate
-                    </div>
-                    <div className="relative mt-1 h-10 overflow-hidden font-display text-3xl font-extrabold tabular-nums tracking-[-0.03em] sm:text-4xl">
-                      <AnimatePresence mode="popLayout" initial={false}>
-                        <motion.span
-                          key={estimatedTotal}
-                          initial={reduced ? false : { y: 22, opacity: 0 }}
-                          animate={{ y: 0, opacity: 1 }}
-                          exit={reduced ? { opacity: 0 } : { y: -22, opacity: 0 }}
-                          transition={{ duration: reduced ? 0 : 0.35, ease: EASE.out }}
-                          className="block"
-                        >
-                          ₹{estimatedTotal.toLocaleString('en-IN')}
-                        </motion.span>
-                      </AnimatePresence>
-                    </div>
-                  </div>
-                </div>
-
-                <div
-                  className="mt-6 h-1.5 overflow-hidden rounded-full bg-white/10"
-                  role="progressbar"
-                  aria-valuemin={1}
-                  aria-valuemax={4}
-                  aria-valuenow={step}
-                  aria-label="Estimator progress"
-                >
-                  <motion.div
-                    className="h-full rounded-full bg-[linear-gradient(90deg,#146C7E,#A9CBDD)]"
-                    initial={false}
-                    animate={{ width: `${(step / ESTIMATOR_STEPS.length) * 100}%` }}
-                    transition={{ duration: reduced ? 0 : 0.55, ease: EASE.out }}
-                  />
-                </div>
-              </div>
-
-              <AnimatePresence mode="wait" custom={direction} initial={false}>
-                {step === 1 && (
-                  <motion.div key="step-1" {...stepMotion} className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                    {ESTIMATOR_SERVICES.map((srv) => {
-                      const selected = selectedServiceId === srv.id;
-                      return (
-                        <button
-                          key={srv.id}
-                          type="button"
-                          onClick={() => setSelectedServiceId(srv.id)}
-                          aria-pressed={selected}
-                          className={`group relative overflow-hidden rounded-[24px] border p-5 text-left transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-steel active:scale-[0.99] motion-reduce:transform-none motion-reduce:transition-none ${
-                            selected
-                              ? 'border-teal bg-teal/30 text-white shadow-[0_24px_50px_-26px_rgba(27,154,170,0.9)] ring-1 ring-teal/60'
-                              : 'border-steel/20 bg-midnight/50 text-steel hover:-translate-y-1 hover:border-steel/50 hover:bg-midnight/70'
-                          }`}
-                        >
-                          <span
-                            aria-hidden="true"
-                            className={`absolute right-4 top-4 flex h-6 w-6 items-center justify-center rounded-full transition-all duration-300 motion-reduce:transition-none ${
-                              selected ? 'bg-teal text-white' : 'bg-white/10 text-transparent ring-1 ring-white/20 group-hover:text-steel'
-                            }`}
-                          >
-                            <Check className="h-3.5 w-3.5" />
-                          </span>
-                          <span className="block pr-8 font-display text-lg font-bold tracking-[-0.02em] text-white">
-                            {srv.name}
-                          </span>
-                          <span className="mt-2 block font-body text-xs">
-                            Base: ₹{srv.basePrice.toLocaleString('en-IN')}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </motion.div>
-                )}
-
-                {step === 2 && (
-                  <motion.div key="step-2" {...stepMotion} className="space-y-6">
-                    <div className="font-display text-xl font-bold tracking-[-0.02em]">
-                      How many {activeService.unitName.toLowerCase()}?
-                    </div>
-                    <div className="flex flex-wrap items-center gap-5">
-                      <button
-                        type="button"
-                        aria-label="Decrease quantity"
-                        disabled={currentQty <= activeService.minUnits}
-                        onClick={() => setQty(currentQty - 1)}
-                        className="flex h-12 w-12 items-center justify-center rounded-full bg-white/10 ring-1 ring-white/15 transition-all duration-300 hover:bg-teal hover:ring-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-steel active:scale-95 disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-white/10 motion-reduce:transition-none"
-                      >
-                        <Minus className="h-4 w-4" aria-hidden="true" />
-                      </button>
-                      <span className="relative h-12 w-20 overflow-hidden text-center font-display text-4xl font-extrabold tabular-nums">
-                        <AnimatePresence mode="popLayout" initial={false}>
-                          <motion.span
-                            key={currentQty}
-                            initial={reduced ? false : { y: 18, opacity: 0 }}
-                            animate={{ y: 0, opacity: 1 }}
-                            exit={reduced ? { opacity: 0 } : { y: -18, opacity: 0 }}
-                            transition={{ duration: reduced ? 0 : 0.3, ease: EASE.out }}
-                            className="block"
-                          >
-                            {currentQty}
-                          </motion.span>
-                        </AnimatePresence>
-                      </span>
-                      <button
-                        type="button"
-                        aria-label="Increase quantity"
-                        disabled={currentQty >= activeService.maxUnits}
-                        onClick={() => setQty(currentQty + 1)}
-                        className="flex h-12 w-12 items-center justify-center rounded-full bg-white/10 ring-1 ring-white/15 transition-all duration-300 hover:bg-teal hover:ring-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-steel active:scale-95 disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-white/10 motion-reduce:transition-none"
-                      >
-                        <Plus className="h-4 w-4" aria-hidden="true" />
-                      </button>
-                      <span className="font-body text-sm text-steel">
-                        {activeService.minUnits}–{activeService.maxUnits} {activeService.unitName.toLowerCase()}
-                      </span>
-                    </div>
-                    <input
-                      type="range"
-                      min={activeService.minUnits}
-                      max={activeService.maxUnits}
-                      step={1}
-                      value={currentQty}
-                      onChange={(e) => setQty(Number(e.target.value))}
-                      aria-label={`Number of ${activeService.unitName.toLowerCase()}`}
-                      className="h-2 w-full cursor-pointer appearance-none rounded-full bg-white/15 accent-[#146C7E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-steel [&::-webkit-slider-thumb]:h-6 [&::-webkit-slider-thumb]:w-6 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:shadow-[0_8px_20px_rgba(0,0,0,0.45)] [&::-webkit-slider-thumb]:ring-4 [&::-webkit-slider-thumb]:ring-teal/60"
-                    />
-                    <p className="font-body text-xs text-steel/90">
-                      ₹{activeService.unitPrice.toLocaleString('en-IN')} per {activeService.unitName.slice(0, -1)}
-                    </p>
-                  </motion.div>
-                )}
-
-                {step === 3 && (
-                  <motion.div key="step-3" {...stepMotion} className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    {availableAddons.map((addon) => {
-                      const checked = activeAddonIds.includes(addon.id);
-                      return (
-                        <button
-                          key={addon.id}
-                          type="button"
-                          onClick={() => toggleAddon(addon.id)}
-                          aria-pressed={checked}
-                          className={`group relative rounded-[24px] border p-5 text-left transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-steel active:scale-[0.99] motion-reduce:transform-none motion-reduce:transition-none ${
-                            checked
-                              ? 'border-teal bg-teal/30 text-white shadow-[0_24px_50px_-28px_rgba(27,154,170,0.9)] ring-1 ring-teal/60'
-                              : 'border-steel/20 bg-midnight/50 text-steel hover:-translate-y-1 hover:border-steel/50 hover:bg-midnight/70'
-                          }`}
-                        >
-                          <span className="mb-2 flex items-start justify-between gap-3">
-                            <span className="flex items-center gap-2.5 font-display font-bold tracking-[-0.01em] text-white">
-                              <span
-                                aria-hidden="true"
-                                className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-lg transition-all duration-300 motion-reduce:transition-none ${
-                                  checked ? 'bg-teal text-white' : 'bg-white/10 text-transparent ring-1 ring-white/20 group-hover:text-steel'
-                                }`}
-                              >
-                                <Check className="h-3.5 w-3.5" />
-                              </span>
-                              {addon.label}
-                            </span>
-                            <span className="shrink-0 rounded-full bg-white/10 px-2.5 py-1 font-mono text-xs font-bold text-steel">
-                              +₹{addon.price.toLocaleString('en-IN')}
-                            </span>
-                          </span>
-                          <span className="block pl-[2.125rem] font-body text-xs leading-relaxed opacity-85">
-                            {addon.description}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </motion.div>
-                )}
-
-                {step === 4 && (
-                  <motion.div key="step-4" {...stepMotion} className="space-y-6">
-                    <dl className="divide-y divide-white/10 rounded-[24px] border border-steel/20 bg-midnight/60 px-5 py-2 font-body text-sm sm:px-6">
-                      <div className="flex flex-wrap items-center justify-between gap-2 py-3.5">
-                        <dt className="text-steel">Service</dt>
-                        <dd className="font-semibold text-white">{activeService.name}</dd>
-                      </div>
-                      <div className="flex flex-wrap items-center justify-between gap-2 py-3.5">
-                        <dt className="text-steel">{activeService.unitName}</dt>
-                        <dd className="font-semibold tabular-nums text-white">{currentQty}</dd>
-                      </div>
-                      <div className="flex flex-wrap items-center justify-between gap-2 py-3.5">
-                        <dt className="text-steel">Add-ons</dt>
-                        <dd className="max-w-[65%] text-right font-semibold text-white">
-                          {selectedAddonLabels.length > 0 ? selectedAddonLabels.join(', ') : 'None'}
-                        </dd>
-                      </div>
-                      <div className="flex flex-wrap items-center justify-between gap-2 py-4">
-                        <dt className="font-display font-bold text-white">Your Estimate</dt>
-                        <dd className="font-display text-2xl font-extrabold tabular-nums tracking-[-0.02em] text-white">
-                          ₹{estimatedTotal.toLocaleString('en-IN')}
-                        </dd>
-                      </div>
-                    </dl>
-
-                    <div className="flex flex-wrap gap-3">
-                      <Magnetic>
-                        <a
-                          href={whatsappEstimateUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex min-h-[52px] items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 font-body text-sm font-semibold text-midnight shadow-[0_18px_40px_-16px_rgba(37,211,102,0.75)] transition-all duration-300 hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-steel focus-visible:ring-offset-2 focus-visible:ring-offset-midnight active:scale-[0.98] motion-reduce:transition-none"
-                        >
-                          <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                          Send This on WhatsApp
-                        </a>
-                      </Magnetic>
-                      <Magnetic>
-                        <Link
-                          to={`/contact?estimate=${encodeURIComponent(summaryText)}`}
-                          className="group inline-flex min-h-[52px] items-center gap-2 rounded-full bg-white px-6 py-3 font-body text-sm font-semibold text-navy shadow-[0_18px_40px_-18px_rgba(255,255,255,0.5)] transition-colors duration-300 hover:bg-cloud focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-steel focus-visible:ring-offset-2 focus-visible:ring-offset-midnight active:scale-[0.98] motion-reduce:transition-none"
-                        >
-                          Continue to Contact Page
-                          <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden="true" />
-                        </Link>
-                      </Magnetic>
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-
-              {/* Navigation */}
-              <div className="flex items-center justify-between gap-3 border-t border-white/10 pt-6">
-                <button
-                  type="button"
-                  disabled={step === 1}
-                  onClick={() => goToStep(Math.max(1, step - 1))}
-                  className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-steel/30 px-5 py-2.5 font-body text-sm font-semibold text-white transition-all duration-300 hover:border-steel/60 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-steel active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-transparent motion-reduce:transition-none"
-                >
-                  <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-                  Back
-                </button>
-                {step < 4 && (
-                  <button
-                    type="button"
-                    onClick={() => goToStep(Math.min(4, step + 1))}
-                    className="group inline-flex min-h-[48px] items-center gap-2 rounded-full bg-white px-6 py-2.5 font-body text-sm font-semibold text-navy shadow-[0_16px_36px_-16px_rgba(255,255,255,0.5)] transition-colors duration-300 hover:bg-cloud focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-steel focus-visible:ring-offset-2 focus-visible:ring-offset-midnight active:scale-[0.98] motion-reduce:transition-none"
-                  >
-                    Next
-                    <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden="true" />
-                  </button>
-                )}
-              </div>
-            </div>
-          </FadeUp>
-        </div>
-      </section>
-
       {/* Imagery band leading into the FAQ */}
-      <section data-theme="light" className="bg-surface py-16 sm:py-20">
+      <section data-theme="dark" className="relative overflow-hidden bg-midnight py-16 sm:py-20">
         <div className="w-full px-[clamp(1.25rem,4vw,4.5rem)]">
           <FadeUp>
             <figure className="group relative overflow-hidden rounded-[32px] shadow-[0_44px_100px_-44px_rgba(14,34,56,0.75)] ring-1 ring-navy/10">
               <img
-                src={teamMeetingImg}
+                src={pricingBandImg}
                 alt="A team reviewing a project together around a table"
                 loading="lazy"
                 decoding="async"
@@ -712,7 +337,7 @@ const Pricing = () => {
                 className="absolute inset-0 bg-[linear-gradient(95deg,rgba(10,26,44,0.88)_0%,rgba(29,53,80,0.62)_48%,rgba(20,108,126,0.18)_100%)]"
               />
               <img
-                src={handshakeImg}
+                src={pricingBandInsetImg}
                 alt=""
                 aria-hidden="true"
                 loading="lazy"
@@ -735,9 +360,17 @@ const Pricing = () => {
         </div>
       </section>
 
-      <FaqAccordion items={FAQS} eyebrow="Good to Know" title="Questions? Answered." dark />
+      <FaqAccordion items={FAQS} eyebrow="Good to Know" title="Questions? Answered." />
 
-      <FreeAuditCTA />
+      <FreeAuditCTA images={[ctaImg1, ctaImg2, ctaImg3]}
+        eyebrow="No Hidden Fees"
+        headline={
+          <>
+            Pick a package. <span className="text-teal">We will handle the rest.</span>
+          </>
+        }
+        copy="Not sure which package fits? Tell us your goal and we will point you to the right one — honestly, even if it is the smallest."
+      />
     </>
   );
 };

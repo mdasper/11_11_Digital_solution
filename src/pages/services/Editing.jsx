@@ -5,10 +5,14 @@ import { MoveHorizontal, ArrowUpRight } from 'lucide-react';
 import { EDITING_DATA } from '@/data/editing';
 import { SERVICES } from '@/data/services';
 import { FAQS } from '@/data/faqs';
-import studioCameraImg from '@/assets/stock/studio-camera.jpg';
-import clapperboardImg from '@/assets/stock/clapperboard.jpg';
-import reelsFilmingImg from '@/assets/stock/reels-filming.jpg';
-import designDeskImg from '@/assets/stock/design-desk.jpg';
+import editingHeroCameraImg from '@/assets/unique/c-editing-hero-camera.jpg';
+import editingOnsetImg from '@/assets/unique/c-editing-onset.jpg';
+import editingGradedFrameImg from '@/assets/unique/c-editing-graded-frame.jpg';
+import editingFrameDecorImg from '@/assets/unique/c-editing-frame-decor.jpg';
+import editingCtaClapperImg from '@/assets/unique/c-editing-cta-clapper.jpg';
+import editingFilmingImg from '@/assets/unique/c-editing-filming.jpg';
+import editingFootageBgImg from '@/assets/unique/c-editing-footage-bg.jpg';
+import editingDeskImg from '@/assets/unique/c-editing-desk.jpg';
 import { PageHero } from '@/components/layout/PageHero';
 import { FreeAuditCTA } from '@/components/motion/FreeAuditCTA';
 import { FadeUp } from '@/components/motion/FadeUp';
@@ -21,6 +25,9 @@ import {
 } from '@/components/services/ServiceDetailSections';
 import { gsap } from '@/lib/gsap';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
+import ctaImg1 from '@/assets/unique/d-cta-editing-1.jpg';
+import ctaImg2 from '@/assets/unique/d-cta-editing-2.jpg';
+import ctaImg3 from '@/assets/unique/d-cta-editing-3.jpg';
 
 const Editing = () => {
   const [gradePos, setGradePos] = useState(50);
@@ -82,7 +89,7 @@ const Editing = () => {
         title={EDITING_DATA.hero.title}
         intro={EDITING_DATA.hero.intro}
         shape="ribbon"
-        image={studioCameraImg}
+        image={editingHeroCameraImg}
         imageAlt="Cinema camera on a studio production set"
         imageCaption="Colour · Sound · Story"
       />
@@ -127,7 +134,7 @@ const Editing = () => {
               }`}
             >
               <img
-                src={clapperboardImg}
+                src={editingGradedFrameImg}
                 alt="Graded cinema frame from a production set"
                 loading="lazy"
                 decoding="async"
@@ -140,7 +147,7 @@ const Editing = () => {
                 aria-hidden="true"
               >
                 <img
-                  src={clapperboardImg}
+                  src={editingFrameDecorImg}
                   alt=""
                   loading="lazy"
                   decoding="async"
@@ -176,8 +183,8 @@ const Editing = () => {
 
           <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2">
             {[
-              { src: studioCameraImg, alt: 'Cinema camera capturing footage for the edit', label: 'On Set' },
-              { src: reelsFilmingImg, alt: 'Production crew filming footage for post-production', label: 'Filming' },
+              { src: editingOnsetImg, alt: 'Cinema camera capturing footage for the edit', label: 'On Set' },
+              { src: editingFilmingImg, alt: 'Production crew filming footage for post-production', label: 'Filming' },
             ].map((frame) => (
               <FadeUp key={frame.label} y={24}>
                 <div className="group relative aspect-[16/9] overflow-hidden rounded-[28px] border border-steel/25 bg-navy shadow-[0_32px_70px_-34px_rgba(0,0,0,0.8)]">
@@ -206,7 +213,7 @@ const Editing = () => {
         items={service?.deliverables || []}
         eyebrow="What You Get"
         title="All of this comes with your edit."
-        image={designDeskImg}
+        image={editingDeskImg}
         imageAlt="Post-production desk where edits are refined"
       />
 
@@ -217,7 +224,7 @@ const Editing = () => {
         className="relative overflow-hidden bg-midnight py-16 text-white sm:py-24"
       >
         <img
-          src={reelsFilmingImg}
+          src={editingFootageBgImg}
           alt=""
           aria-hidden="true"
           loading="lazy"
@@ -312,12 +319,12 @@ const Editing = () => {
         steps={service?.process || []}
         eyebrow="How We Work"
         title={service?.tagline || 'Your footage, finished beautifully'}
-        image={clapperboardImg}
+        image={editingCtaClapperImg}
       />
 
       <FaqAccordion items={faqs} eyebrow="Good to Know" title="Questions? Answered." dark />
 
-      <FreeAuditCTA />
+      <FreeAuditCTA images={[ctaImg1, ctaImg2, ctaImg3]} eyebrow="Send Footage, Get A Film" headline={<>Your footage, <span className="text-teal">finished beautifully.</span></>} copy="Send us your raw clips and get back a polished video with clean cuts, captions and sound." />
     </>
   );
 };

@@ -5,11 +5,12 @@ import { PROJECTS } from '@/data/projects';
 import { AmbientBackground, Eyebrow, GRADIENT_TEXT_LIGHT } from '@/components/home/premium';
 import { FadeUp } from '@/components/motion/FadeUp';
 import { LetterStream } from '@/components/motion/LetterStream';
-import handshake from '@/assets/stock/handshake.jpg';
+import nextStoryImg from '@/assets/unique/a-selected-cta.jpg';
 
 /**
- * Our Work — neat, aligned 2×2 project grid (no pinned horizontal scroll).
- * Equal-height cards: image on top, title / industry / tagline / tags below,
+ * Our Work — neat, aligned project grid (no pinned horizontal scroll).
+ * All five cards share the same column width and image aspect (no wide
+ * last card): image on top, title / industry / tagline / tags below,
  * followed by one slim full-width "next story" CTA row.
  */
 export default function SelectedWorkSection() {
@@ -43,7 +44,7 @@ export default function SelectedWorkSection() {
         {/* Project grid — equal heights, aligned rows */}
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
           {PROJECTS.map((project, idx) => (
-            <FadeUp key={project.id} delay={(idx % 2) * 0.08} className={`h-full ${idx === PROJECTS.length - 1 && PROJECTS.length % 2 === 1 ? 'md:col-span-2' : ''}`}>
+            <FadeUp key={project.id} delay={(idx % 2) * 0.08} className="h-full">
               <article className="group flex h-full flex-col overflow-hidden rounded-[28px] border border-white/10 bg-white/[0.06] shadow-[0_24px_60px_-24px_rgba(0,0,0,0.55)] backdrop-blur-xl transition-all duration-500 hover:-translate-y-1.5 hover:border-steel/30 motion-reduce:transform-none">
                 <Link
                   to={`/work/${project.slug}`}
@@ -93,12 +94,12 @@ export default function SelectedWorkSection() {
                     </span>
                   </div>
 
-                  <p className="mt-4 font-body text-[15px] leading-relaxed text-steel/90">
+                  <p className="mt-4 min-h-[3.25rem] font-body text-[15px] leading-relaxed text-steel/90">
                     {project.tagline}
                   </p>
 
                   {project.deliverables?.length > 0 && (
-                    <div className="mt-4 flex flex-wrap gap-2">
+                    <div className="mt-4 flex min-h-[6.5rem] flex-wrap content-start gap-2 md:min-h-0">
                       {project.deliverables.slice(0, 3).map((item) => (
                         <span
                           key={item}
@@ -140,7 +141,7 @@ export default function SelectedWorkSection() {
         <FadeUp delay={0.1} className="mt-6 lg:mt-8">
           <div className="relative overflow-hidden rounded-[28px] border border-teal/40 shadow-[0_36px_72px_-28px_rgba(0,0,0,0.8)]">
             <img
-              src={handshake}
+              src={nextStoryImg}
               alt=""
               aria-hidden="true"
               loading="lazy"

@@ -4,11 +4,7 @@ import { ArrowUp, ArrowUpRight, Check, Copy, Mail, Phone, MessageCircle, Linkedi
 import logoImg from '@/assets/logo-light-enhanced.png';
 import { MAIN_NAV_ITEMS, SERVICES_MEGA_MENU, CONTACT_INFO } from '@/data/navigation';
 import { LetterStream } from '@/components/motion/LetterStream';
-import {
-  useReducedMotion,
-  getStoredReducedMotion,
-  setStoredReducedMotion,
-} from '@/hooks/useReducedMotion';
+import { useReducedMotion } from '@/hooks/useReducedMotion';
 
 export const Footer = () => {
   const footerRef = useRef(null);
@@ -238,14 +234,6 @@ export const Footer = () => {
                 {istTime}
               </span>
             )}
-            <button
-              type="button"
-              onClick={() => setStoredReducedMotion(!getStoredReducedMotion())}
-              aria-pressed={reducedMotion}
-              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-steel/30 px-3.5 py-1 text-xs font-semibold text-steel transition-all duration-200 hover:border-steel hover:bg-white/5 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-highlight"
-            >
-              Motion: {reducedMotion ? 'Reduced' : 'On'}
-            </button>
           </div>
 
           <button

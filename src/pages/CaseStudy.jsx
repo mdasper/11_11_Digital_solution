@@ -13,15 +13,19 @@ import { Magnetic } from '@/components/motion/Magnetic';
 import { SpotlightCard } from '@/components/motion/SpotlightCard';
 import { Eyebrow } from '@/components/services/ServiceDetailSections';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
-import teamMeetingImg from '@/assets/stock/team-meeting.jpg';
-import webDesignImg from '@/assets/stock/web-design.jpg';
-import webCodeImg from '@/assets/stock/web-code.jpg';
-import handshakeImg from '@/assets/stock/handshake.jpg';
+import casePlanImg from '@/assets/unique/c-case-plan.jpg';
+import caseDesignImg from '@/assets/unique/c-case-design.jpg';
+import caseSolutionImg from '@/assets/unique/c-case-solution.jpg';
+import caseBuildImg from '@/assets/unique/c-case-build.jpg';
+import caseHandshakeImg from '@/assets/unique/c-case-handshake.jpg';
+import ctaImg1 from '@/assets/unique/d-cta-case-1.jpg';
+import ctaImg2 from '@/assets/unique/d-cta-case-2.jpg';
+import ctaImg3 from '@/assets/unique/d-cta-case-3.jpg';
 
 const PROCESS_FRAMES = [
-  { src: teamMeetingImg, alt: 'Team planning the project together', label: 'Plan' },
-  { src: webDesignImg, alt: 'Designer sketching the website wireframes', label: 'Design' },
-  { src: webCodeImg, alt: 'Developer building the website in code', label: 'Build' },
+  { src: casePlanImg, alt: 'Team planning the project together', label: 'Plan' },
+  { src: caseDesignImg, alt: 'Designer sketching the website wireframes', label: 'Design' },
+  { src: caseBuildImg, alt: 'Developer building the website in code', label: 'Build' },
 ];
 
 const projectImage = (project) => project?.featuredImage || project?.mockupImage || project?.image;
@@ -247,7 +251,7 @@ const CaseStudy = () => {
               <SpotlightCard className="group h-full !rounded-[28px] !bg-cloud/80 !p-7 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 motion-reduce:transform-none motion-reduce:transition-none sm:!p-9">
                 <span className="relative mb-6 block aspect-[21/9] overflow-hidden rounded-[20px] bg-midnight">
                   <img
-                    src={handshakeImg}
+                    src={caseHandshakeImg}
                     alt="Handshake with the client at the start of the project"
                     loading="lazy"
                     decoding="async"
@@ -275,7 +279,7 @@ const CaseStudy = () => {
                 />
                 <span className="relative mb-6 block aspect-[21/9] overflow-hidden rounded-[20px] bg-midnight ring-1 ring-white/20">
                   <img
-                    src={webDesignImg}
+                    src={caseSolutionImg}
                     alt="Designer shaping the solution as website wireframes"
                     loading="lazy"
                     decoding="async"
@@ -407,7 +411,7 @@ const CaseStudy = () => {
         </section>
       )}
 
-      <FreeAuditCTA />
+      <FreeAuditCTA images={[ctaImg1, ctaImg2, ctaImg3]} eyebrow="Like What You See?" headline={<>Want results like <span className="text-teal">{project.title}?</span></>} copy="Every project starts with a simple conversation about your goals. Tell us yours and we will map the next step." />
     </>
   );
 };

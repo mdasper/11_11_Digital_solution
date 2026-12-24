@@ -2,7 +2,7 @@ import React from 'react';
 import { BeforeAfterSlider } from '@/components/ui/BeforeAfterSlider';
 import { SectionHeader } from '@/components/services/ServiceDetailSections';
 import { FadeUp } from '@/components/motion/FadeUp';
-import designDeskImg from '@/assets/stock/design-desk.jpg';
+import beforeafterDeskImg from '@/assets/unique/c-beforeafter-desk.jpg';
 
 export function WebsiteBeforeAfter() {
   return (
@@ -20,7 +20,7 @@ export function WebsiteBeforeAfter() {
             after={
               <div className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-[linear-gradient(145deg,#1D3550_0%,#0E2238_100%)] p-6 text-white sm:p-10">
                 <img
-                  src={designDeskImg}
+                  src={beforeafterDeskImg}
                   alt=""
                   aria-hidden="true"
                   loading="lazy"

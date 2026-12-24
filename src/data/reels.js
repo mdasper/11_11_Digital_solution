@@ -1,6 +1,6 @@
-import craftReels from '@/assets/crafts/craft-reels.jpg';
-import craftMarketing from '@/assets/crafts/craft-marketing.jpg';
-import craftEditing from '@/assets/crafts/craft-editing.jpg';
+import dataReelsStoryImg from '@/assets/unique/c-data-reels-story.jpg';
+import dataReelsProductImg from '@/assets/unique/c-data-reels-product.jpg';
+import dataReelsBehindscenesImg from '@/assets/unique/c-data-reels-behindscenes.jpg';
 
 export const REELS_DATA = {
   hero: {
@@ -14,21 +14,21 @@ export const REELS_DATA = {
       id: 'reel-1',
       title: 'Tell Your Story',
       format: '9:16 Vertical · Sample',
-      poster: craftReels,
+      poster: dataReelsStoryImg,
       videoUrl: null,
     },
     {
       id: 'reel-2',
       title: 'Show Your Product',
       format: '9:16 Vertical · Sample',
-      poster: craftMarketing,
+      poster: dataReelsProductImg,
       videoUrl: null,
     },
     {
       id: 'reel-3',
       title: 'Behind the Scenes',
       format: '9:16 Vertical · Sample',
-      poster: craftEditing,
+      poster: dataReelsBehindscenesImg,
       videoUrl: null,
     },
   ],

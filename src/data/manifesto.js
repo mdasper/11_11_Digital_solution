@@ -1,6 +1,6 @@
-import craftWeb from '@/assets/crafts/craft-web.jpg';
-import craftReels from '@/assets/crafts/craft-reels.jpg';
-import craftEditing from '@/assets/crafts/craft-editing.jpg';
+import dataManifestoWebImg from '@/assets/unique/c-data-manifesto-web.jpg';
+import dataManifestoReelsImg from '@/assets/unique/c-data-manifesto-reels.jpg';
+import dataManifestoEditingImg from '@/assets/unique/c-data-manifesto-editing.jpg';
 
 export const MANIFESTO_DATA = {
   eyebrow: 'WHAT WE BELIEVE',
@@ -8,11 +8,11 @@ export const MANIFESTO_DATA = {
     'We help good businesses look great online, get noticed, and turn visitors into customers.',
   segments: [
     { type: 'text', value: 'We help good businesses' },
-    { type: 'pill', image: craftWeb, alt: 'A website being designed' },
+    { type: 'pill', image: dataManifestoWebImg, alt: 'A website being designed' },
     { type: 'text', value: 'look great online, get noticed, and' },
-    { type: 'pill', image: craftReels, alt: 'Filming a short video' },
+    { type: 'pill', image: dataManifestoReelsImg, alt: 'Filming a short video' },
     { type: 'text', value: 'turn visitors into' },
-    { type: 'pill', image: craftEditing, alt: 'Editing a video' },
+    { type: 'pill', image: dataManifestoEditingImg, alt: 'Editing a video' },
     { type: 'text', value: 'customers.' },
   ],
 };

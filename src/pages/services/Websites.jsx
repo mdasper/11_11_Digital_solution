@@ -11,8 +11,11 @@ import { WebsiteExamples } from '@/components/services/websites/WebsiteExamples'
 import { WebsitePackages } from '@/components/services/websites/WebsitePackages';
 import { DeliverablesBento, FaqAccordion } from '@/components/services/ServiceDetailSections';
 import { FreeAuditCTA } from '@/components/motion/FreeAuditCTA';
-import webDesignImg from '@/assets/stock/web-design.jpg';
-import webCodeImg from '@/assets/stock/web-code.jpg';
+import websitesHeroImg from '@/assets/unique/c-websites-hero.jpg';
+import websitesCodeImg from '@/assets/unique/c-websites-code.jpg';
+import ctaImg1 from '@/assets/unique/d-cta-websites-1.jpg';
+import ctaImg2 from '@/assets/unique/d-cta-websites-2.jpg';
+import ctaImg3 from '@/assets/unique/d-cta-websites-3.jpg';
 
 const Websites = () => {
   const service = SERVICES.find((s) => s.id === 'websites');
@@ -40,7 +43,7 @@ const Websites = () => {
         title={WEBSITES_DATA.hero.title}
         intro={WEBSITES_DATA.hero.intro}
         shape="ribbon"
-        image={webDesignImg}
+        image={websitesHeroImg}
         imageAlt="Designer sketching website wireframes at a desk"
         imageCaption="Plan · Design · Build"
       />
@@ -50,7 +53,7 @@ const Websites = () => {
         items={service?.deliverables || []}
         eyebrow="What You Get"
         title="All of this comes with your website."
-        image={webCodeImg}
+        image={websitesCodeImg}
         imageAlt="Developer building a custom website in code"
       />
       <WebsiteBeforeAfter />
@@ -58,7 +61,7 @@ const Websites = () => {
       <WebsiteExamples />
       <WebsitePackages />
       <FaqAccordion items={faqs} eyebrow="Good to Know" title="Questions? Answered." dark />
-      <FreeAuditCTA />
+      <FreeAuditCTA images={[ctaImg1, ctaImg2, ctaImg3]} eyebrow="Your Website, Done Right" headline={<>A website that <span className="text-teal">brings you customers.</span></>} copy="Fast, beautiful and easy to use on every phone — tell us about your business and we will design yours." />
     </>
   );
 };

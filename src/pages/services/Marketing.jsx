@@ -16,17 +16,23 @@ import {
 } from '@/components/services/ServiceDetailSections';
 import { gsap } from '@/lib/gsap';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
-import marketingImg from '@/assets/stock/marketing.jpg';
-import marketingAnalyticsImg from '@/assets/stock/marketing-analytics.jpg';
-import consultantImg from '@/assets/stock/consultant.jpg';
-import handshakeImg from '@/assets/stock/handshake.jpg';
+import marketingFlowCampaignImg from '@/assets/unique/c-marketing-flow-campaign.jpg';
+import marketingHeroImg from '@/assets/unique/c-marketing-hero.jpg';
+import marketingFlowAnalyticsImg from '@/assets/unique/c-marketing-flow-analytics.jpg';
+import marketingAnalyticsImg from '@/assets/unique/c-marketing-analytics.jpg';
+import marketingFlowConsultantImg from '@/assets/unique/c-marketing-flow-consultant.jpg';
+import marketingCtaConsultantImg from '@/assets/unique/c-marketing-cta-consultant.jpg';
+import marketingFlowHandshakeImg from '@/assets/unique/c-marketing-flow-handshake.jpg';
+import ctaImg1 from '@/assets/unique/d-cta-marketing-1.jpg';
+import ctaImg2 from '@/assets/unique/d-cta-marketing-2.jpg';
+import ctaImg3 from '@/assets/unique/d-cta-marketing-3.jpg';
 
 /* Photographic header per campaign-flow step, in flow order. */
 const FLOW_IMAGERY = [
-  { src: marketingAnalyticsImg, alt: 'Audience research and campaign analytics on screen' },
-  { src: marketingImg, alt: 'Marketer setting up a digital ad campaign' },
-  { src: consultantImg, alt: 'Consultant optimising campaign performance on a laptop' },
-  { src: handshakeImg, alt: 'Handshake closing a new client enquiry' },
+  { src: marketingFlowAnalyticsImg, alt: 'Audience research and campaign analytics on screen' },
+  { src: marketingFlowCampaignImg, alt: 'Marketer setting up a digital ad campaign' },
+  { src: marketingFlowConsultantImg, alt: 'Consultant optimising campaign performance on a laptop' },
+  { src: marketingFlowHandshakeImg, alt: 'Handshake closing a new client enquiry' },
 ];
 
 const Marketing = () => {
@@ -78,7 +84,7 @@ const Marketing = () => {
         title={MARKETING_DATA.hero.title}
         intro={MARKETING_DATA.hero.intro}
         shape="ribbon"
-        image={marketingImg}
+        image={marketingHeroImg}
         imageAlt="Marketer planning a digital campaign on a laptop"
         imageCaption="Facebook · Instagram · Google"
       />
@@ -168,7 +174,7 @@ const Marketing = () => {
         eyebrow="How We Work"
         title={service?.tagline || 'Ads that reach the right people'}
         dark
-        image={consultantImg}
+        image={marketingCtaConsultantImg}
       />
 
       <PackageCards
@@ -180,7 +186,7 @@ const Marketing = () => {
 
       <FaqAccordion items={faqs} eyebrow="Good to Know" title="Questions? Answered." dark />
 
-      <FreeAuditCTA />
+      <FreeAuditCTA images={[ctaImg1, ctaImg2, ctaImg3]} eyebrow="Reach The Right People" headline={<>Ads that find <span className="text-teal">your next customer.</span></>} copy="No wasted budget on the wrong audience. Tell us who you want to reach and we will plan the campaign." />
     </>
   );
 };

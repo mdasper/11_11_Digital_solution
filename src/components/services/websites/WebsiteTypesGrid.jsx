@@ -6,16 +6,16 @@ import { SectionHeader } from '@/components/services/ServiceDetailSections';
 import { StaggerGroup, StaggerItem } from '@/components/motion/StaggerGroup';
 import { EASE } from '@/lib/motion';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
-import consultantImg from '@/assets/stock/consultant.jpg';
-import designDeskImg from '@/assets/stock/design-desk.jpg';
-import marketingImg from '@/assets/stock/marketing.jpg';
-import webCodeImg from '@/assets/stock/web-code.jpg';
+import typesBusinessImg from '@/assets/unique/c-types-business.jpg';
+import typesPortfolioImg from '@/assets/unique/c-types-portfolio.jpg';
+import typesEcommerceImg from '@/assets/unique/c-types-ecommerce.jpg';
+import typesWebappImg from '@/assets/unique/c-types-webapp.jpg';
 
 const TYPE_IMAGERY = {
-  business: { src: consultantImg, alt: 'Business owner reviewing her company website on a laptop' },
-  portfolio: { src: designDeskImg, alt: 'Creative studio desk with design work in progress' },
-  ecommerce: { src: marketingImg, alt: 'Online storefront campaign being planned on a laptop' },
-  webapp: { src: webCodeImg, alt: 'Developer engineering a custom web application' },
+  business: { src: typesBusinessImg, alt: 'Business owner reviewing her company website on a laptop' },
+  portfolio: { src: typesPortfolioImg, alt: 'Creative studio desk with design work in progress' },
+  ecommerce: { src: typesEcommerceImg, alt: 'Online storefront campaign being planned on a laptop' },
+  webapp: { src: typesWebappImg, alt: 'Developer engineering a custom web application' },
 };
 
 export function WebsiteTypesGrid() {

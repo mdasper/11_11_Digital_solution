@@ -6,18 +6,36 @@ import { Magnetic } from '@/components/motion/Magnetic';
 import { FadeUp } from '@/components/motion/FadeUp';
 import { LetterStream } from '@/components/motion/LetterStream';
 import { AmbientBackground, Eyebrow, GRADIENT_TEXT } from '@/components/home/premium';
-import teamMeetingImg from '@/assets/stock/team-meeting.jpg';
-import heroTeamImg from '@/assets/stock/hero-team.jpg';
-import handshakeImg from '@/assets/stock/handshake.jpg';
+import ctaBackdropImg from '@/assets/unique/b-cta-backdrop.jpg';
+import ctaLeftImg from '@/assets/unique/b-cta-left.jpg';
+import ctaRightImg from '@/assets/unique/b-cta-right.jpg';
 
-export const FreeAuditCTA = () => {
+/**
+ * FreeAuditCTA — closing call-to-action band.
+ * Props (all optional, so existing usages keep the default copy):
+ *   eyebrow  — small label above the headline (string)
+ *   headline — headline content (string or React node, e.g. with a
+ *              styled <span> accent); rendered through LetterStream
+ *   copy     — supporting paragraph under the headline (string)
+ */
+export const FreeAuditCTA = ({
+  eyebrow = 'Ready When You Are',
+  headline = (
+    <>
+      Let’s make your business{' '}
+      <span className={GRADIENT_TEXT}>impossible to ignore.</span>
+    </>
+  ),
+  copy = 'A new website, better ads, or videos people actually watch, tell us your goal and we will plan the next step together.',
+  images = [ctaBackdropImg, ctaLeftImg, ctaRightImg],
+}) => {
 
   return (
     <section data-theme="light" className="w-full">
       <div className="relative w-full overflow-hidden border-t border-navy/10 bg-gradient-to-br from-white via-cloud to-[#DCE9F1] px-[clamp(1.25rem,4vw,4.5rem)] py-24 text-center text-navy sm:py-32">
         {/* Real photo backdrop under a light wash — content stays high-contrast */}
         <img
-          src={teamMeetingImg}
+          src={images[0]}
           alt=""
           aria-hidden="true"
           loading="lazy"
@@ -35,7 +53,7 @@ export const FreeAuditCTA = () => {
         {/* Layered photo cards flanking the headline on wide screens */}
         <div aria-hidden="true" className="pointer-events-none absolute left-10 top-1/2 hidden w-48 -translate-y-1/2 -rotate-6 xl:block 2xl:left-20 2xl:w-56">
           <img
-            src={heroTeamImg}
+            src={images[1]}
             alt=""
             loading="lazy"
             decoding="async"
@@ -44,7 +62,7 @@ export const FreeAuditCTA = () => {
         </div>
         <div aria-hidden="true" className="pointer-events-none absolute right-10 top-1/2 hidden w-48 -translate-y-1/2 rotate-6 xl:block 2xl:right-20 2xl:w-56">
           <img
-            src={handshakeImg}
+            src={images[2]}
             alt=""
             loading="lazy"
             decoding="async"
@@ -65,19 +83,18 @@ export const FreeAuditCTA = () => {
 
         <div className="relative mx-auto max-w-3xl space-y-7">
           <FadeUp>
-            <Eyebrow>Ready When You Are</Eyebrow>
+            <Eyebrow>{eyebrow}</Eyebrow>
           </FadeUp>
 
           <FadeUp delay={0.08}>
             <LetterStream as="h2" className="font-display text-4xl font-extrabold leading-[1.05] tracking-[-0.025em] text-midnight sm:text-5xl md:text-6xl">
-              Let’s make your business{' '}
-              <span className={GRADIENT_TEXT}>impossible to ignore.</span>
+              {headline}
             </LetterStream>
           </FadeUp>
 
           <FadeUp delay={0.16}>
             <p className="mx-auto max-w-xl font-body text-base leading-relaxed text-muted sm:text-lg">
-              A new website, better ads, or videos people actually watch, tell us your goal and we will plan the next step together.
+              {copy}
             </p>
           </FadeUp>
 

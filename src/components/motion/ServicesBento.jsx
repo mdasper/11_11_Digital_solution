@@ -7,43 +7,43 @@ import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { AmbientBackground, Eyebrow, GRADIENT_TEXT, ShineSweep } from '@/components/home/premium';
 import { FadeUp } from '@/components/motion/FadeUp';
 import { LetterStream } from '@/components/motion/LetterStream';
-import webDesign from '@/assets/stock/web-design.jpg';
-import webCode from '@/assets/stock/web-code.jpg';
-import marketingAnalytics from '@/assets/stock/marketing-analytics.jpg';
-import marketing from '@/assets/stock/marketing.jpg';
-import reelsFilming from '@/assets/stock/reels-filming.jpg';
-import podcastReels from '@/assets/stock/podcast-reels.jpg';
-import studioCamera from '@/assets/stock/studio-camera.jpg';
-import clapperboard from '@/assets/stock/clapperboard.jpg';
+import bentoWebsitesMainImg from '@/assets/unique/c-bento-websites-main.jpg';
+import bentoWebsitesInsetImg from '@/assets/unique/c-bento-websites-inset.jpg';
+import bentoMarketingMainImg from '@/assets/unique/c-bento-marketing-main.jpg';
+import bentoMarketingInsetImg from '@/assets/unique/c-bento-marketing-inset.jpg';
+import bentoReelsMainImg from '@/assets/unique/c-bento-reels-main.jpg';
+import bentoReelsInsetImg from '@/assets/unique/c-bento-reels-inset.jpg';
+import bentoEditingMainImg from '@/assets/unique/c-bento-editing-main.jpg';
+import bentoEditingInsetImg from '@/assets/unique/c-bento-editing-inset.jpg';
 
 /* Real photography per service: a large main photo with a smaller inset
    photo layered over it, replacing the flat craft artwork. */
 const SERVICE_PHOTOS = {
   websites: {
-    main: webDesign,
+    main: bentoWebsitesMainImg,
     mainAlt: 'Designer sketching a website wireframe layout on paper',
-    inset: webCode,
+    inset: bentoWebsitesInsetImg,
     insetAlt: 'Developer building the website on a laptop beside a phone',
     insetClass: 'aspect-[4/3] w-[40%]',
   },
   marketing: {
-    main: marketingAnalytics,
+    main: bentoMarketingMainImg,
     mainAlt: 'Marketing analytics charts and growth graphs on a laptop screen',
-    inset: marketing,
+    inset: bentoMarketingInsetImg,
     insetAlt: 'Online marketing campaign being reviewed on a tablet',
     insetClass: 'aspect-[4/3] w-[40%]',
   },
   reels: {
-    main: reelsFilming,
+    main: bentoReelsMainImg,
     mainAlt: 'Film crew shooting a vertical reel on a professional camera',
-    inset: podcastReels,
+    inset: bentoReelsInsetImg,
     insetAlt: 'Creator recording a podcast reel into a studio microphone',
     insetClass: 'aspect-[3/4] w-[27%]',
   },
   editing: {
-    main: studioCamera,
+    main: bentoEditingMainImg,
     mainAlt: 'Broadcast camera on a studio video shoot',
-    inset: clapperboard,
+    inset: bentoEditingInsetImg,
     insetAlt: 'Film clapperboard marking the start of a take',
     insetClass: 'aspect-[4/3] w-[40%]',
   },

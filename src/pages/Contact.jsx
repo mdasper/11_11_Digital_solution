@@ -22,9 +22,10 @@ import { CopyButton } from '@/components/ui/CopyButton';
 import { Eyebrow } from '@/components/services/ServiceDetailSections';
 import { EASE } from '@/lib/motion';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
-import handshakeImg from '@/assets/stock/handshake.jpg';
-import consultantImg from '@/assets/stock/consultant.jpg';
-import teamMeetingImg from '@/assets/stock/team-meeting.jpg';
+import contactHeroHandshakeImg from '@/assets/unique/c-contact-hero-handshake.jpg';
+import contactHandshakeImg from '@/assets/unique/c-contact-handshake.jpg';
+import contactConsultantImg from '@/assets/unique/c-contact-consultant.jpg';
+import contactTeamImg from '@/assets/unique/c-contact-team.jpg';
 
 const SERVICES_LIST = [
   'Website Development',
@@ -245,7 +246,7 @@ const Contact = () => {
         title="Tell us what you want to build."
         intro="Call us, message us on WhatsApp, or fill the short form below. Simple words are fine, we will take it from there."
         shape="orbit"
-        image={handshakeImg}
+        image={contactHeroHandshakeImg}
         imageAlt="A handshake starting a new project together"
         imageCaption="It starts with a hello"
       />
@@ -298,7 +299,7 @@ const Contact = () => {
             <div className="space-y-4 sm:space-y-5">
               <figure className="group relative overflow-hidden rounded-[32px] shadow-[0_40px_90px_-40px_rgba(14,34,56,0.7)] ring-1 ring-navy/10">
                 <img
-                  src={handshakeImg}
+                  src={contactHandshakeImg}
                   alt="Two people shaking hands to start a project together"
                   loading="lazy"
                   decoding="async"
@@ -321,7 +322,7 @@ const Contact = () => {
               <div className="grid grid-cols-2 gap-4 sm:gap-5">
                 <figure className="group relative overflow-hidden rounded-[24px] shadow-[0_28px_60px_-32px_rgba(14,34,56,0.6)] ring-1 ring-navy/10">
                   <img
-                    src={consultantImg}
+                    src={contactConsultantImg}
                     alt="A consultant talking through a project plan"
                     loading="lazy"
                     decoding="async"
@@ -331,7 +332,7 @@ const Contact = () => {
                 </figure>
                 <figure className="group relative overflow-hidden rounded-[24px] shadow-[0_28px_60px_-32px_rgba(14,34,56,0.6)] ring-1 ring-navy/10">
                   <img
-                    src={teamMeetingImg}
+                    src={contactTeamImg}
                     alt="A team reviewing work together around a table"
                     loading="lazy"
                     decoding="async"

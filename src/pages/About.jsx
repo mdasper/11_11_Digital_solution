@@ -1,31 +1,43 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Play, Pause, Volume2, VolumeX, RotateCcw, MapPin } from 'lucide-react';
+import { MapPin } from 'lucide-react';
 import { ABOUT_DATA } from '@/data/about';
 import founderImg from '@/assets/founder-asper.jpg';
-import teamMeetingImg from '@/assets/stock/team-meeting.jpg';
-import heroTeamImg from '@/assets/stock/hero-team.jpg';
-import designDeskImg from '@/assets/stock/design-desk.jpg';
-import reelsFilmingImg from '@/assets/stock/reels-filming.jpg';
-import handshakeImg from '@/assets/stock/handshake.jpg';
-import webCodeImg from '@/assets/stock/web-code.jpg';
+import aboutHeroImg from '@/assets/unique/b-about-hero.jpg';
+import aboutStoryImg from '@/assets/unique/b-about-story.jpg';
+import valueDetailImg from '@/assets/unique/b-about-value-detail.jpg';
+import valueHeartImg from '@/assets/unique/b-about-value-heart.jpg';
+import valueHonestyImg from '@/assets/unique/b-about-value-honesty.jpg';
+import valueSupportImg from '@/assets/unique/b-about-value-support.jpg';
+import galleryPlanningImg from '@/assets/unique/b-about-gallery-planning.jpg';
+import galleryTeamImg from '@/assets/unique/b-about-gallery-team.jpg';
+import galleryDesignImg from '@/assets/unique/b-about-gallery-design.jpg';
+import galleryReelsImg from '@/assets/unique/b-about-gallery-reels.jpg';
+import galleryClientsImg from '@/assets/unique/b-about-gallery-clients.jpg';
+import galleryEditingImg from '@/assets/unique/b-about-gallery-editing.jpg';
+import galleryMarketingImg from '@/assets/unique/b-about-gallery-marketing.jpg';
+import galleryStudioImg from '@/assets/unique/b-about-gallery-studio.jpg';
 
 /* One photograph per value, in ABOUT_DATA.values order. */
 const VALUE_IMAGERY = [
-  { src: webCodeImg, alt: 'Developer writing clean, precise website code' },
-  { src: reelsFilmingImg, alt: 'Film crew pouring craft into a production shoot' },
-  { src: teamMeetingImg, alt: 'Team communicating clearly around a table' },
-  { src: handshakeImg, alt: 'Handshake sealing a commitment to a client' },
+  { src: valueDetailImg, alt: 'Developer checking website code carefully on twin monitors' },
+  { src: valueHeartImg, alt: 'Editors crafting a video together at a grading monitor' },
+  { src: valueHonestyImg, alt: 'Colleagues reviewing documents openly around a table' },
+  { src: valueSupportImg, alt: 'Smiling support specialist wearing a headset, ready to help' },
 ];
 
-/* Gallery strip: life inside the studio. */
+/* Gallery strip: life inside the studio. Eight unique frames so the
+   marquee loop never shows the same photograph twice on screen. */
 const GALLERY = [
-  { src: teamMeetingImg, alt: 'Team meeting planning client work', label: 'Planning Together' },
-  { src: heroTeamImg, alt: 'The 11 11 team collaborating around a table', label: 'One Team' },
-  { src: designDeskImg, alt: 'Designer desk with work in progress', label: 'Design at Work' },
-  { src: reelsFilmingImg, alt: 'Film crew shooting reels on set', label: 'Reels Production' },
-  { src: handshakeImg, alt: 'Handshake with a new client', label: 'Happy Clients' },
+  { src: galleryPlanningImg, alt: 'Hands arranging sticky notes while planning a project', label: 'Planning Together' },
+  { src: galleryTeamImg, alt: 'The team gathered around a laptop in the studio', label: 'One Team' },
+  { src: galleryDesignImg, alt: 'Designer desk with website layouts on twin monitors', label: 'Design at Work' },
+  { src: galleryReelsImg, alt: 'Creator recording a reel with a phone and ring light', label: 'Reels Production' },
+  { src: galleryClientsImg, alt: 'Handshake sealing a new client partnership', label: 'Happy Clients' },
+  { src: galleryEditingImg, alt: 'Video editing timeline on a monitor', label: 'Editing Suite' },
+  { src: galleryMarketingImg, alt: 'Laptop with marketing charts and printed reports', label: 'Marketing Plans' },
+  { src: galleryStudioImg, alt: 'Camera on a tripod set up in the studio', label: 'Studio Setup' },
 ];
 import { PageHero } from '@/components/layout/PageHero';
 import { FreeAuditCTA } from '@/components/motion/FreeAuditCTA';
@@ -36,20 +48,18 @@ import { Eyebrow } from '@/components/services/ServiceDetailSections';
 import { EASE } from '@/lib/motion';
 import { gsap } from '@/lib/gsap';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
+import ctaImg1 from '@/assets/unique/d-cta-about-1.jpg';
+import ctaImg2 from '@/assets/unique/d-cta-about-2.jpg';
+import ctaImg3 from '@/assets/unique/d-cta-about-3.jpg';
 
 const VALUE_SCROLL_STEP = 450;
 
 const About = () => {
   const valuesSectionRef = useRef(null);
   const pinStartRef = useRef(null);
-  const videoRef = useRef(null);
-  const videoContainerRef = useRef(null);
 
   const [activeValueIdx, setActiveValueIdx] = useState(0);
   const [canPin, setCanPin] = useState(false);
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [isMuted, setIsMuted] = useState(true);
-  const [hasEnded, setHasEnded] = useState(false);
 
   const reducedMotion = useReducedMotion();
 
@@ -99,72 +109,7 @@ const About = () => {
     }
   };
 
-  // Play founder video only when in view, pause off-screen
-  useEffect(() => {
-    const video = videoRef.current;
-    const container = videoContainerRef.current;
-    if (!video || !container) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          video.muted = true;
-          setIsMuted(true);
-          video
-            .play()
-            .then(() => {
-              setIsPlaying(true);
-              setHasEnded(false);
-            })
-            .catch(() => {
-              setIsPlaying(false);
-            });
-        } else {
-          video.pause();
-          setIsPlaying(false);
-        }
-      },
-      { threshold: 0.35 }
-    );
-
-    observer.observe(container);
-    return () => observer.disconnect();
-  }, []);
-
-  const handlePlayPause = () => {
-    const video = videoRef.current;
-    if (!video) return;
-    if (video.paused || video.ended) {
-      if (video.ended) video.currentTime = 0;
-      video.play();
-      setIsPlaying(true);
-      setHasEnded(false);
-    } else {
-      video.pause();
-      setIsPlaying(false);
-    }
-  };
-
-  const handleToggleMute = () => {
-    const video = videoRef.current;
-    if (!video) return;
-    video.muted = !video.muted;
-    setIsMuted(video.muted);
-  };
-
-  const handleReplay = () => {
-    const video = videoRef.current;
-    if (!video) return;
-    video.currentTime = 0;
-    video.play();
-    setIsPlaying(true);
-    setHasEnded(false);
-  };
-
   const activeValue = ABOUT_DATA.values[activeValueIdx] || ABOUT_DATA.values[0];
-  const videoBtn =
-    'flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-midnight/70 text-white ring-1 ring-white/25 backdrop-blur-md transition-all duration-300 hover:scale-105 hover:bg-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white active:scale-95 motion-reduce:transform-none motion-reduce:transition-none';
-
   return (
     <>
       <Helmet>
@@ -184,7 +129,7 @@ const About = () => {
         title={ABOUT_DATA.hero.title}
         intro={ABOUT_DATA.hero.intro}
         shape="orbit"
-        image={teamMeetingImg}
+        image={aboutHeroImg}
         imageAlt="The 11 11 Digital Solutions team in a planning meeting"
         imageCaption="Websites · Ads · Videos"
       />
@@ -220,7 +165,7 @@ const About = () => {
           <div className="mt-12 grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12 lg:gap-8">
             <FadeUp className="lg:col-span-7">
               <figure className="group relative h-full min-h-[300px] overflow-hidden rounded-[28px] border border-steel/25 bg-navy shadow-[0_36px_76px_-36px_rgba(0,0,0,0.8)]">
-                <img src={heroTeamImg} alt="The 11 11 team working together across web, marketing and video" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06] motion-reduce:transform-none motion-reduce:transition-none" />
+                <img src={aboutStoryImg} alt="The 11 11 team working together across web, marketing and video" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06] motion-reduce:transform-none motion-reduce:transition-none" />
                 <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,transparent_50%,rgba(14,34,56,0.72)_100%)]" />
                 <figcaption className="absolute bottom-5 left-5 rounded-full bg-white/15 px-3.5 py-1.5 font-body text-[11px] font-semibold uppercase tracking-[0.14em] text-white ring-1 ring-white/30 backdrop-blur-md">
                   All Under One Roof
@@ -423,7 +368,7 @@ const About = () => {
               </div>
             </FadeUp>
 
-            {/* Text + video — starts at the top, fills the column */}
+            {/* Founder letter — starts at the top, fills the column */}
             <div className="lg:col-span-7">
               <FadeUp>
                 <Eyebrow>{ABOUT_DATA.founder.eyebrow}</Eyebrow>
@@ -451,40 +396,6 @@ const About = () => {
                 ))}
               </StaggerGroup>
 
-              {/* Founder video */}
-              <FadeUp delay={0.1} className="mt-9">
-                <div ref={videoContainerRef} className="group relative overflow-hidden rounded-[28px] border border-steel/25 bg-navy shadow-[0_32px_70px_-34px_rgba(0,0,0,0.8)]">
-                  <video
-                    ref={videoRef}
-                    src="/videos/founder-intro.mp4"
-                    poster={founderImg}
-                    preload="metadata"
-                    muted={isMuted}
-                    playsInline
-                    onEnded={() => { setIsPlaying(false); setHasEnded(true); }}
-                    className="aspect-video w-full object-cover"
-                  />
-                  <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-[linear-gradient(180deg,transparent,rgba(14,34,56,0.65))]" />
-                  <span className="absolute left-4 top-4 rounded-full bg-midnight/55 px-3.5 py-1.5 font-body text-[11px] font-semibold uppercase tracking-[0.16em] text-white ring-1 ring-white/30 backdrop-blur-md">
-                    Meet the Founder
-                  </span>
-                  <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2">
-                      <button type="button" onClick={handlePlayPause} aria-label={isPlaying ? 'Pause founder video' : 'Play founder video'} className={videoBtn}>
-                        {isPlaying ? <Pause className="h-4 w-4" /> : <Play className="ml-0.5 h-4 w-4" />}
-                      </button>
-                      {hasEnded && (
-                        <button type="button" onClick={handleReplay} aria-label="Replay founder video" className={videoBtn}>
-                          <RotateCcw className="h-4 w-4" />
-                        </button>
-                      )}
-                    </div>
-                    <button type="button" onClick={handleToggleMute} aria-label={isMuted ? 'Unmute founder video' : 'Mute founder video'} className={videoBtn}>
-                      {isMuted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
-                    </button>
-                  </div>
-                </div>
-              </FadeUp>
             </div>
           </div>
         </div>
@@ -527,7 +438,7 @@ const About = () => {
         ) : (
           <div className="relative [mask-image:linear-gradient(90deg,transparent,black_6%,black_94%,transparent)]">
             <style>{`@keyframes about-gallery-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}`}</style>
-            <div className="flex w-max gap-4 pr-4 [animation:about-gallery-marquee_48s_linear_infinite] hover:[animation-play-state:paused] sm:gap-5 sm:pr-5">
+            <div className="flex w-max gap-4 pr-4 [animation:about-gallery-marquee_64s_linear_infinite] hover:[animation-play-state:paused] sm:gap-5 sm:pr-5">
               {[...GALLERY, ...GALLERY].map((frame, idx) => (
                 <figure
                   key={`${frame.label}-${idx}`}
@@ -553,46 +464,17 @@ const About = () => {
             </div>
           </div>
         )}
-        {/* Tools marquee — same dark section as the gallery above */}
-        <div className="relative mt-14 border-t border-white/10 pt-12 sm:mt-20">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute left-1/3 top-0 h-56 w-96 rounded-full bg-teal/20 blur-3xl"
-        />
-        <div className="relative w-full mb-8 px-[clamp(1.25rem,4vw,4.5rem)]">
-          <Eyebrow dark>Tools of Our Trade</Eyebrow>
-        </div>
-        {reducedMotion ? (
-          <div className="relative flex w-full flex-wrap gap-3 px-[clamp(1.25rem,4vw,4.5rem)]">
-            {ABOUT_DATA.tools.map((tool) => (
-              <span
-                key={tool}
-                className="rounded-full border border-steel/25 bg-navy/60 px-4 py-2 font-body text-sm font-medium text-white"
-              >
-                {tool}
-              </span>
-            ))}
-          </div>
-        ) : (
-          <div className="relative [mask-image:linear-gradient(90deg,transparent,black_8%,black_92%,transparent)]">
-            <style>{`@keyframes about-tools-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}`}</style>
-            <div className="flex w-max gap-3 pr-3 [animation:about-tools-marquee_36s_linear_infinite] hover:[animation-play-state:paused]">
-              {[...ABOUT_DATA.tools, ...ABOUT_DATA.tools].map((tool, idx) => (
-                <span
-                  key={`${tool}-${idx}`}
-                  aria-hidden={idx >= ABOUT_DATA.tools.length}
-                  className="shrink-0 rounded-full border border-steel/25 bg-navy/60 px-5 py-2.5 font-body text-sm font-medium text-white transition-colors duration-300 hover:border-steel/60 hover:bg-teal/40"
-                >
-                  {tool}
-                </span>
-              ))}
-            </div>
-          </div>
-        )}
-        </div>
       </section>
 
-      <FreeAuditCTA />
+      <FreeAuditCTA images={[ctaImg1, ctaImg2, ctaImg3]}
+        eyebrow="Your Next Step"
+        headline={
+          <>
+            Work with a team that <span className="text-teal">treats your business like its own.</span>
+          </>
+        }
+        copy="Tell us where your business wants to go, and the same team you just met will plan your website, ads and videos together."
+      />
     </>
   );
 };

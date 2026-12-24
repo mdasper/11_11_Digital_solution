@@ -14,51 +14,56 @@ import { Magnetic } from '@/components/motion/Magnetic';
 import { TiltCard } from '@/components/motion/TiltCard';
 import { FaqAccordion } from '@/components/services/ServiceDetailSections';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
-import heroTeamImg from '@/assets/stock/hero-team.jpg';
-import webDesignImg from '@/assets/stock/web-design.jpg';
-import webCodeImg from '@/assets/stock/web-code.jpg';
-import designDeskImg from '@/assets/stock/design-desk.jpg';
-import marketingImg from '@/assets/stock/marketing.jpg';
-import marketingAnalyticsImg from '@/assets/stock/marketing-analytics.jpg';
-import consultantImg from '@/assets/stock/consultant.jpg';
-import reelsFilmingImg from '@/assets/stock/reels-filming.jpg';
-import podcastReelsImg from '@/assets/stock/podcast-reels.jpg';
-import clapperboardImg from '@/assets/stock/clapperboard.jpg';
-import studioCameraImg from '@/assets/stock/studio-camera.jpg';
+import servicesTeamImg from '@/assets/unique/c-services-team.jpg';
+import servicesWebsitesHeroImg from '@/assets/unique/c-services-websites-hero.jpg';
+import servicesWebsitesCodeImg from '@/assets/unique/c-services-websites-code.jpg';
+import servicesWebsitesDeskImg from '@/assets/unique/c-services-websites-desk.jpg';
+import servicesMarketingHeroImg from '@/assets/unique/c-services-marketing-hero.jpg';
+import servicesMarketingAnalyticsImg from '@/assets/unique/c-services-marketing-analytics.jpg';
+import servicesMarketingConsultantImg from '@/assets/unique/c-services-marketing-consultant.jpg';
+import servicesReelsHeroImg from '@/assets/unique/c-services-reels-hero.jpg';
+import servicesEditingFootageImg from '@/assets/unique/c-services-editing-footage.jpg';
+import servicesReelsPodcastImg from '@/assets/unique/c-services-reels-podcast.jpg';
+import servicesReelsClapperImg from '@/assets/unique/c-services-reels-clapper.jpg';
+import servicesEditingClapperImg from '@/assets/unique/c-services-editing-clapper.jpg';
+import servicesEditingHeroImg from '@/assets/unique/c-services-editing-hero.jpg';
+import ctaImg1 from '@/assets/unique/d-cta-services-1.jpg';
+import ctaImg2 from '@/assets/unique/d-cta-services-2.jpg';
+import ctaImg3 from '@/assets/unique/d-cta-services-3.jpg';
 
 /* Real photography per discipline (hero header + supporting duo).
    The original craft artwork stays as the second supporting frame. */
 const SERVICE_IMAGERY = {
   websites: {
-    hero: webDesignImg,
+    hero: servicesWebsitesHeroImg,
     heroAlt: 'Designer sketching website wireframes at a desk',
     duo: [
-      { src: webCodeImg, alt: 'Developer writing website code on a laptop' },
-      { src: designDeskImg, alt: 'Designer workspace with colour swatches and sketches' },
+      { src: servicesWebsitesCodeImg, alt: 'Developer writing website code on a laptop' },
+      { src: servicesWebsitesDeskImg, alt: 'Designer workspace with colour swatches and sketches' },
     ],
   },
   marketing: {
-    hero: marketingImg,
+    hero: servicesMarketingHeroImg,
     heroAlt: 'Marketer planning a digital campaign on a laptop',
     duo: [
-      { src: marketingAnalyticsImg, alt: 'Campaign analytics and growth charts on screen' },
-      { src: consultantImg, alt: 'Consultant reviewing campaign results on a laptop' },
+      { src: servicesMarketingAnalyticsImg, alt: 'Campaign analytics and growth charts on screen' },
+      { src: servicesMarketingConsultantImg, alt: 'Consultant reviewing campaign results on a laptop' },
     ],
   },
   reels: {
-    hero: reelsFilmingImg,
+    hero: servicesReelsHeroImg,
     heroAlt: 'Film crew shooting vertical reels content on set',
     duo: [
-      { src: podcastReelsImg, alt: 'Creator recording short-form video with a studio microphone' },
-      { src: clapperboardImg, alt: 'Clapperboard on a video production set' },
+      { src: servicesReelsPodcastImg, alt: 'Creator recording short-form video with a studio microphone' },
+      { src: servicesReelsClapperImg, alt: 'Clapperboard on a video production set' },
     ],
   },
   editing: {
-    hero: studioCameraImg,
+    hero: servicesEditingHeroImg,
     heroAlt: 'Cinema camera on a studio production set',
     duo: [
-      { src: clapperboardImg, alt: 'Clapperboard marking a take before the edit' },
-      { src: reelsFilmingImg, alt: 'Raw production footage ready for post-production' },
+      { src: servicesEditingClapperImg, alt: 'Clapperboard marking a take before the edit' },
+      { src: servicesEditingFootageImg, alt: 'Raw production footage ready for post-production' },
     ],
   },
 };
@@ -114,7 +119,7 @@ const Services = () => {
         title="Four services. One team. Zero confusion."
         intro="Your website, your ads, your reels and your videos, planned together and made by one team, so everything looks and sounds like you."
         shape="ribbon"
-        image={heroTeamImg}
+        image={servicesTeamImg}
         imageAlt="The 11 11 Digital Solutions team collaborating around a table"
         imageCaption="One team · Four services"
       />
@@ -317,7 +322,7 @@ const Services = () => {
 
       <FaqAccordion items={FAQS} eyebrow="Good to Know" title="Questions? Answered." dark />
 
-      <FreeAuditCTA />
+      <FreeAuditCTA images={[ctaImg1, ctaImg2, ctaImg3]} eyebrow="One Team, Four Services" headline={<>Pick a service. <span className="text-teal">We will connect the rest.</span></>} copy="Start with a website, ads, reels or editing — one team keeps your brand looking the same everywhere." />
     </>
   );
 };

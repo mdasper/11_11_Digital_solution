@@ -5,7 +5,7 @@ import { FadeUp } from '@/components/motion/FadeUp';
 import { LetterStream } from '@/components/motion/LetterStream';
 import { AmbientBackground, Eyebrow, GRADIENT_TEXT, GRADIENT_TEXT_LIGHT } from '@/components/home/premium';
 import { Globe, Briefcase, Layers } from 'lucide-react';
-import heroTeamImg from '@/assets/stock/hero-team.jpg';
+import statsBandTeamImg from '@/assets/unique/c-stats-band-team.jpg';
 
 const STAT_ICONS = [Globe, Briefcase, Layers];
 
@@ -17,7 +17,7 @@ export const StatsBand = () => {
     >
       {/* Subtle real-photo texture beneath the light wash; cards stay opaque */}
       <img
-        src={heroTeamImg}
+        src={statsBandTeamImg}
         alt=""
         aria-hidden="true"
         loading="lazy"
