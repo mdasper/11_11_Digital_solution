@@ -10,11 +10,8 @@ import {
   setStoredReducedMotion,
 } from '@/hooks/useReducedMotion';
 
-const WORDMARK_LETTERS = '11 11 DIGITAL'.split('');
-
 export const Footer = () => {
   const footerRef = useRef(null);
-  const wordmarkRef = useRef(null);
   const [copied, setCopied] = useState(false);
   const [istTime, setIstTime] = useState('');
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -228,24 +225,6 @@ export const Footer = () => {
                 </a>
               </li>
             </ul>
-          </div>
-        </div>
-
-        {/* Giant Wordmark */}
-        <div
-          ref={wordmarkRef}
-          aria-hidden="true"
-          className="overflow-hidden select-none pt-8 sm:pt-10"
-        >
-          <div className="flex justify-between items-center w-full font-heading font-extrabold text-[10vw] sm:text-[9vw] lg:text-[8vw] leading-none tracking-tighter">
-            {WORDMARK_LETTERS.map((char, idx) => (
-              <span
-                key={idx}
-                className="wordmark-letter inline-block cursor-default bg-gradient-to-b from-white via-[#A9CBDD] to-[#57C4CE] bg-clip-text text-transparent transition-all duration-300 hover:-translate-y-1 hover:from-highlight hover:via-white hover:to-teal-vivid"
-              >
-                {char === ' ' ? '\u00A0' : char}
-              </span>
-            ))}
           </div>
         </div>
 
