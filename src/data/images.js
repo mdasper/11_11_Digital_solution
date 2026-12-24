@@ -1,10 +1,10 @@
 import stratImg from '@/assets/manifesto/strategy.svg';
 import designImg from '@/assets/manifesto/design.svg';
 import prodImg from '@/assets/manifesto/production.svg';
-import jbImg from '@/assets/projects/jb-healthcare.svg';
-import highlandImg from '@/assets/projects/highland-origin.svg';
-import fazilImg from '@/assets/projects/fazil-garments.svg';
-import snapitImg from '@/assets/projects/snapit-studio.svg';
+import jbImg from '@/assets/projects/jb-healthcare-cover.png';
+import highlandImg from '@/assets/projects/highland-origin-cover.png';
+import fazilImg from '@/assets/projects/fazil-garments-cover.png';
+import snapitImg from '@/assets/projects/snapit-studio-cover.png';
 /**
  * Editorial Visual Assets (Local SVGs + Fallbacks)
  */
