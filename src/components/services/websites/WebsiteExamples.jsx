@@ -43,17 +43,6 @@ export function WebsiteExamples() {
                       {project.year}
                     </span>
                   )}
-                  {project.clientLogo && (
-                    <span className="absolute bottom-5 left-5 flex h-14 max-w-[62%] items-center overflow-hidden rounded-2xl bg-white p-1.5 shadow-[0_16px_36px_-16px_rgba(14,34,56,0.7)] ring-1 ring-white/60 backdrop-blur">
-                      <img
-                        src={project.clientLogo}
-                        alt={`${project.client || project.title} logo`}
-                        loading="lazy"
-                        decoding="async"
-                        className="h-full w-auto max-w-[240px] rounded-xl object-contain"
-                      />
-                    </span>
-                  )}
                   <span
                     aria-hidden="true"
                     className="absolute bottom-5 right-5 flex h-11 w-11 translate-y-1 items-center justify-center rounded-full bg-white text-navy opacity-0 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0 group-hover:rotate-45 group-hover:bg-teal group-hover:text-white group-hover:opacity-100 motion-reduce:transform-none motion-reduce:opacity-100 motion-reduce:transition-none"

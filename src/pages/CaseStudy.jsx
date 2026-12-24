@@ -165,19 +165,7 @@ const CaseStudy = () => {
                   className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-[linear-gradient(90deg,#146C7E,#A9CBDD,#C9A24B)]"
                 />
                 <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5 sm:p-6">
-                  {project.clientLogo ? (
-                    <span className="flex h-14 max-w-[62%] items-center overflow-hidden rounded-2xl bg-white p-1.5 shadow-[0_16px_36px_-16px_rgba(14,34,56,0.7)] ring-1 ring-white/60 backdrop-blur">
-                      <img
-                        src={project.clientLogo}
-                        alt={`${project.client || project.title} logo`}
-                        loading="lazy"
-                        decoding="async"
-                        className="h-full w-auto max-w-[240px] rounded-xl object-contain"
-                      />
-                    </span>
-                  ) : (
-                    <span />
-                  )}
+                  <span />
                   <span className="shrink-0 font-body text-[11px] font-semibold uppercase tracking-[0.16em] text-steel">
                     {project.industry}
                   </span>

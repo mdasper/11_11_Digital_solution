@@ -68,11 +68,6 @@ export default function SelectedWorkSection() {
                     <span className="absolute right-4 top-4 rounded-full bg-white/10 px-3 py-1 font-body text-[11px] font-bold text-white ring-1 ring-white/20 backdrop-blur-md">
                       {project.year}
                     </span>
-                    {project.clientLogo && (
-                      <span className="absolute bottom-4 left-4 flex h-14 max-w-[62%] items-center overflow-hidden rounded-2xl bg-white p-1.5 shadow-[0_16px_36px_-16px_rgba(14,34,56,0.7)] ring-1 ring-white/60">
-                        <img src={project.clientLogo} alt={`${project.client || project.title} logo`} loading="lazy" decoding="async" className="h-full w-auto max-w-[240px] rounded-xl object-contain" />
-                      </span>
-                    )}
                     <span className="absolute bottom-4 right-4 flex h-11 w-11 items-center justify-center rounded-full bg-teal text-white opacity-0 shadow-lg transition-all duration-300 group-hover:opacity-100">
                       <ArrowUpRight className="h-5 w-5" />
                     </span>
