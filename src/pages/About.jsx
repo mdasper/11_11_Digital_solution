@@ -32,7 +32,6 @@ import { FreeAuditCTA } from '@/components/motion/FreeAuditCTA';
 import { FadeUp } from '@/components/motion/FadeUp';
 import { LetterStream } from '@/components/motion/LetterStream';
 import { StaggerGroup, StaggerItem } from '@/components/motion/StaggerGroup';
-import { TiltCard } from '@/components/motion/TiltCard';
 import { Eyebrow } from '@/components/services/ServiceDetailSections';
 import { EASE } from '@/lib/motion';
 import { gsap } from '@/lib/gsap';
@@ -198,46 +197,51 @@ const About = () => {
         >
           11
         </span>
-        <div className="relative grid w-full grid-cols-1 items-start gap-10 px-[clamp(1.25rem,4vw,4.5rem)] lg:grid-cols-12 lg:gap-14">
-          <FadeUp className="lg:sticky lg:top-32 lg:col-span-5">
-            <Eyebrow dark>{ABOUT_DATA.story.eyebrow}</Eyebrow>
-            <LetterStream as="h2" className="mt-5 font-display text-3xl font-bold leading-[1.05] tracking-[-0.03em] text-white sm:text-4xl lg:text-[2.75rem]">
-              {ABOUT_DATA.story.heading}
-            </LetterStream>
-            <span
-              aria-hidden="true"
-              className="mt-7 block h-1 w-20 rounded-full bg-[linear-gradient(90deg,#146C7E,#A9CBDD)]"
-            />
-            <figure className="group relative mt-9 aspect-[16/10] overflow-hidden rounded-[28px] border border-steel/25 bg-navy shadow-[0_36px_76px_-36px_rgba(0,0,0,0.8)] lg:aspect-[4/3]">
-              <img
-                src={heroTeamImg}
-                alt="The 11 11 team working together across web, marketing and video"
-                loading="lazy"
-                decoding="async"
-                className="h-full w-full object-cover transition-transform duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06] motion-reduce:transform-none motion-reduce:transition-none"
-              />
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,transparent_50%,rgba(14,34,56,0.72)_100%)]"
-              />
-              <figcaption className="absolute bottom-4 left-4 max-w-[calc(100%-2rem)] truncate rounded-full bg-white/15 px-3.5 py-1.5 font-body text-[11px] font-semibold uppercase tracking-[0.14em] text-white ring-1 ring-white/30 backdrop-blur-md sm:bottom-5 sm:left-5">
-                All Under One Roof
-              </figcaption>
-            </figure>
-          </FadeUp>
-          <StaggerGroup className="space-y-5 lg:col-span-7">
-            {ABOUT_DATA.story.paragraphs.map((p, idx) => (
-              <StaggerItem key={idx}>
-                <p
-                  className={`font-body leading-relaxed text-steel/95 ${
-                    idx === 0 ? 'text-lg font-medium text-white/95 sm:text-xl' : 'text-base sm:text-lg'
-                  }`}
-                >
-                  {p}
-                </p>
-              </StaggerItem>
-            ))}
-          </StaggerGroup>
+        <div className="relative w-full px-[clamp(1.25rem,4vw,4.5rem)]">
+          {/* Heading left, story text right — both columns filled */}
+          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-14">
+            <FadeUp className="lg:col-span-5">
+              <Eyebrow dark>{ABOUT_DATA.story.eyebrow}</Eyebrow>
+              <LetterStream as="h2" className="mt-5 font-display text-3xl font-bold leading-[1.05] tracking-[-0.03em] text-white sm:text-4xl lg:text-[2.75rem]">
+                {ABOUT_DATA.story.heading}
+              </LetterStream>
+              <span aria-hidden="true" className="mt-7 block h-1 w-20 rounded-full bg-[linear-gradient(90deg,#146C7E,#A9CBDD)]" />
+            </FadeUp>
+            <StaggerGroup className="space-y-5 lg:col-span-7 lg:pt-2">
+              {ABOUT_DATA.story.paragraphs.map((p, idx) => (
+                <StaggerItem key={idx}>
+                  <p className={`font-body leading-relaxed text-steel/95 ${idx === 0 ? 'text-lg font-medium text-white/95 sm:text-xl' : 'text-base sm:text-lg'}`}>{p}</p>
+                </StaggerItem>
+              ))}
+            </StaggerGroup>
+          </div>
+
+          {/* Image left + three one-team cards right — no empty space */}
+          <div className="mt-12 grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12 lg:gap-8">
+            <FadeUp className="lg:col-span-7">
+              <figure className="group relative h-full min-h-[300px] overflow-hidden rounded-[28px] border border-steel/25 bg-navy shadow-[0_36px_76px_-36px_rgba(0,0,0,0.8)]">
+                <img src={heroTeamImg} alt="The 11 11 team working together across web, marketing and video" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06] motion-reduce:transform-none motion-reduce:transition-none" />
+                <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,transparent_50%,rgba(14,34,56,0.72)_100%)]" />
+                <figcaption className="absolute bottom-5 left-5 rounded-full bg-white/15 px-3.5 py-1.5 font-body text-[11px] font-semibold uppercase tracking-[0.14em] text-white ring-1 ring-white/30 backdrop-blur-md">
+                  All Under One Roof
+                </figcaption>
+              </figure>
+            </FadeUp>
+            <StaggerGroup className="flex flex-col gap-4 lg:col-span-5">
+              {[
+                { title: 'Your Website', text: 'Designed and built to bring you customers, not just to look good.' },
+                { title: 'Your Videos & Reels', text: 'Shot and edited in-house, in the same style as your brand.' },
+                { title: 'Your Ads', text: 'Planned with the same team, so every message matches everywhere.' },
+              ].map((card) => (
+                <StaggerItem key={card.title} className="flex-1">
+                  <div className="flex h-full flex-col justify-center rounded-[24px] border border-white/10 bg-white/[0.06] p-6 backdrop-blur-xl transition-colors duration-300 hover:border-teal/40">
+                    <h3 className="font-display text-lg font-bold tracking-tight text-white">{card.title}</h3>
+                    <p className="mt-1.5 font-body text-[15px] leading-relaxed text-steel/90">{card.text}</p>
+                  </div>
+                </StaggerItem>
+              ))}
+            </StaggerGroup>
+          </div>
         </div>
       </section>
 
@@ -383,108 +387,44 @@ const About = () => {
       )}
 
       {/* Founder */}
-      <section data-theme="light" className="relative overflow-hidden border-b border-navy/10 bg-surface py-20 sm:py-28">
+      <section data-theme="light" className="relative overflow-hidden border-b border-navy/10 bg-surface py-16 sm:py-20">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -left-44 top-32 h-96 w-96 rounded-full bg-steel/25 blur-3xl"
         />
         <div className="relative w-full px-[clamp(1.25rem,4vw,4.5rem)]">
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
-            <FadeUp className="relative space-y-6 lg:col-span-6">
-              <div className="relative">
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -inset-3 rounded-[44px] border border-teal/25 [mask-image:linear-gradient(135deg,black,transparent_72%)]"
-                />
-                <TiltCard maxTilt={4}>
-                <div className="group relative aspect-[10/11] overflow-hidden rounded-[36px] border border-white/60 bg-cloud shadow-[0_52px_104px_-42px_rgba(14,34,56,0.75)] ring-1 ring-navy/10 sm:aspect-[10/9] lg:aspect-[20/21]">
+          <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
+            {/* Photo card — reasonable height, name plate below, never clipped */}
+            <FadeUp className="lg:col-span-5">
+              <div className="overflow-hidden rounded-[32px] border border-white/60 bg-white shadow-[0_40px_90px_-42px_rgba(14,34,56,0.7)] ring-1 ring-navy/10">
+                <div className="group relative aspect-[4/5] max-h-[560px] w-full overflow-hidden bg-cloud sm:aspect-[5/5]">
                   <img
                     src={founderImg}
                     alt={`${ABOUT_DATA.founder.name}, ${ABOUT_DATA.founder.role} of 11 11 Digital Solutions`}
                     loading="lazy"
                     decoding="async"
-                    className="h-full w-full object-cover object-top transition-transform duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05] motion-reduce:transform-none motion-reduce:transition-none"
+                    className="h-full w-full object-cover object-top transition-transform duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04] motion-reduce:transform-none motion-reduce:transition-none"
                   />
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-[linear-gradient(90deg,#146C7E,#A9CBDD,#C9A24B)]"
-                  />
+                  <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-[linear-gradient(90deg,#146C7E,#A9CBDD,#C9A24B)]" />
                   <span className="absolute left-5 top-5 rounded-full bg-midnight/55 px-3.5 py-1.5 font-body text-[11px] font-semibold uppercase tracking-[0.16em] text-white ring-1 ring-white/30 backdrop-blur-md">
                     {ABOUT_DATA.founder.eyebrow}
                   </span>
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,transparent_52%,rgba(14,34,56,0.72)_100%)]"
-                  />
-                  <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-6 text-white">
-                    <div>
-                      <div className="font-display text-xl font-bold tracking-[-0.02em]">{ABOUT_DATA.founder.name}</div>
-                      <div className="mt-0.5 font-body text-sm text-steel">{ABOUT_DATA.founder.role}</div>
-                    </div>
-                    <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-white/15 px-3 py-1.5 font-body text-[11px] font-semibold backdrop-blur-md ring-1 ring-white/25">
-                      <MapPin className="h-3 w-3" aria-hidden="true" />
-                      {ABOUT_DATA.founder.location}
-                    </span>
-                  </div>
                 </div>
-                </TiltCard>
-              </div>
-
-              <div
-                ref={videoContainerRef}
-                className="group relative overflow-hidden rounded-[28px] border border-steel/25 bg-navy shadow-[0_32px_70px_-34px_rgba(0,0,0,0.8)]"
-              >
-                <video
-                  ref={videoRef}
-                  src="/videos/founder-intro.mp4"
-                  poster={founderImg}
-                  preload="metadata"
-                  muted={isMuted}
-                  playsInline
-                  onEnded={() => {
-                    setIsPlaying(false);
-                    setHasEnded(true);
-                  }}
-                  className="aspect-video w-full object-cover"
-                />
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-[linear-gradient(180deg,transparent,rgba(14,34,56,0.65))]"
-                />
-                <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={handlePlayPause}
-                      aria-label={isPlaying ? 'Pause founder video' : 'Play founder video'}
-                      className={videoBtn}
-                    >
-                      {isPlaying ? <Pause className="h-4 w-4" /> : <Play className="ml-0.5 h-4 w-4" />}
-                    </button>
-                    {hasEnded && (
-                      <button
-                        type="button"
-                        onClick={handleReplay}
-                        aria-label="Replay founder video"
-                        className={videoBtn}
-                      >
-                        <RotateCcw className="h-4 w-4" />
-                      </button>
-                    )}
+                <div className="flex items-center justify-between gap-3 px-6 py-5">
+                  <div>
+                    <div className="font-display text-xl font-bold tracking-[-0.02em] text-navy">{ABOUT_DATA.founder.name}</div>
+                    <div className="mt-0.5 font-body text-sm text-navy/70">{ABOUT_DATA.founder.role}, 11 11 Digital Solutions</div>
                   </div>
-                  <button
-                    type="button"
-                    onClick={handleToggleMute}
-                    aria-label={isMuted ? 'Unmute founder video' : 'Mute founder video'}
-                    className={videoBtn}
-                  >
-                    {isMuted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
-                  </button>
+                  <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-cloud px-3 py-1.5 font-body text-[11px] font-semibold text-navy ring-1 ring-navy/10">
+                    <MapPin className="h-3 w-3" aria-hidden="true" />
+                    {ABOUT_DATA.founder.location}
+                  </span>
                 </div>
               </div>
             </FadeUp>
 
-            <div className="lg:col-span-6">
+            {/* Text + video — starts at the top, fills the column */}
+            <div className="lg:col-span-7">
               <FadeUp>
                 <Eyebrow>{ABOUT_DATA.founder.eyebrow}</Eyebrow>
                 <LetterStream as="h2" className="mt-5 font-display text-3xl font-bold leading-[1.05] tracking-[-0.03em] text-navy sm:text-4xl lg:text-[2.75rem]">
@@ -494,10 +434,7 @@ const About = () => {
 
               <FadeUp delay={0.08}>
                 <blockquote className="relative mt-8 rounded-[28px] border border-steel/40 bg-cloud/70 p-7 sm:p-8">
-                  <span
-                    aria-hidden="true"
-                    className="absolute -top-5 left-6 flex h-10 w-10 items-center justify-center rounded-full bg-[linear-gradient(135deg,#146C7E,#1D3550)] font-display text-2xl font-bold leading-none text-white shadow-[0_14px_30px_-12px_rgba(29,53,80,0.8)]"
-                  >
+                  <span aria-hidden="true" className="absolute -top-5 left-6 flex h-10 w-10 items-center justify-center rounded-full bg-[linear-gradient(135deg,#146C7E,#1D3550)] font-display text-2xl font-bold leading-none text-white shadow-[0_14px_30px_-12px_rgba(29,53,80,0.8)]">
                     &ldquo;
                   </span>
                   <p className="font-display text-lg font-semibold leading-relaxed tracking-[-0.01em] text-navy sm:text-xl">
@@ -514,19 +451,37 @@ const About = () => {
                 ))}
               </StaggerGroup>
 
-              <FadeUp delay={0.1} className="mt-9 flex items-center gap-4 border-t border-navy/10 pt-7">
-                <span
-                  aria-hidden="true"
-                  className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[linear-gradient(135deg,#146C7E,#1D3550)] font-display text-sm font-extrabold tracking-tight text-white shadow-[0_16px_34px_-14px_rgba(29,53,80,0.85)]"
-                >
-                  11·11
-                </span>
-                <div>
-                  <div className="font-display text-lg font-bold tracking-[-0.02em] text-navy">
-                    {ABOUT_DATA.founder.name}
-                  </div>
-                  <div className="font-body text-sm text-navy/70">
-                    {ABOUT_DATA.founder.role} · {ABOUT_DATA.founder.location}
+              {/* Founder video */}
+              <FadeUp delay={0.1} className="mt-9">
+                <div ref={videoContainerRef} className="group relative overflow-hidden rounded-[28px] border border-steel/25 bg-navy shadow-[0_32px_70px_-34px_rgba(0,0,0,0.8)]">
+                  <video
+                    ref={videoRef}
+                    src="/videos/founder-intro.mp4"
+                    poster={founderImg}
+                    preload="metadata"
+                    muted={isMuted}
+                    playsInline
+                    onEnded={() => { setIsPlaying(false); setHasEnded(true); }}
+                    className="aspect-video w-full object-cover"
+                  />
+                  <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-[linear-gradient(180deg,transparent,rgba(14,34,56,0.65))]" />
+                  <span className="absolute left-4 top-4 rounded-full bg-midnight/55 px-3.5 py-1.5 font-body text-[11px] font-semibold uppercase tracking-[0.16em] text-white ring-1 ring-white/30 backdrop-blur-md">
+                    Meet the Founder
+                  </span>
+                  <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <button type="button" onClick={handlePlayPause} aria-label={isPlaying ? 'Pause founder video' : 'Play founder video'} className={videoBtn}>
+                        {isPlaying ? <Pause className="h-4 w-4" /> : <Play className="ml-0.5 h-4 w-4" />}
+                      </button>
+                      {hasEnded && (
+                        <button type="button" onClick={handleReplay} aria-label="Replay founder video" className={videoBtn}>
+                          <RotateCcw className="h-4 w-4" />
+                        </button>
+                      )}
+                    </div>
+                    <button type="button" onClick={handleToggleMute} aria-label={isMuted ? 'Unmute founder video' : 'Mute founder video'} className={videoBtn}>
+                      {isMuted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
+                    </button>
                   </div>
                 </div>
               </FadeUp>

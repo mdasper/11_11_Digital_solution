@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { ArrowUp, ArrowUpRight, Check, Copy, Mail, Phone, MessageCircle, Linkedin } from 'lucide-react';
 import logoImg from '@/assets/logo-light-enhanced.png';
 import { MAIN_NAV_ITEMS, SERVICES_MEGA_MENU, CONTACT_INFO } from '@/data/navigation';
-import { gsap } from '@/lib/gsap';
 import { LetterStream } from '@/components/motion/LetterStream';
 import {
   useReducedMotion,
@@ -56,29 +55,6 @@ export const Footer = () => {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Wordmark letter rise animation
-  useEffect(() => {
-    if (reducedMotion || !footerRef.current || !wordmarkRef.current) return;
-
-    const ctx = gsap.context(() => {
-      const letters = wordmarkRef.current.querySelectorAll('.wordmark-letter');
-      gsap.from(letters, {
-        yPercent: 110,
-        opacity: 0,
-        stagger: 0.035,
-        duration: 0.7,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: wordmarkRef.current,
-          start: 'top 92%',
-          once: true,
-        },
-      });
-    }, footerRef);
-
-    return () => ctx.revert();
-  }, [reducedMotion]);
-
   const handleCopyEmail = async () => {
     try {
       await navigator.clipboard.writeText(CONTACT_INFO.email);
@@ -111,9 +87,9 @@ export const Footer = () => {
       <div className="mesh-dark pointer-events-none absolute inset-0" aria-hidden="true" />
       <div className="animate-orb pointer-events-none absolute -top-32 right-[-6rem] h-80 w-80 rounded-full bg-teal-vivid/25 blur-3xl" aria-hidden="true" />
       <div className="pointer-events-none absolute bottom-10 left-[-7rem] h-72 w-72 rounded-full bg-highlight/10 blur-3xl" aria-hidden="true" />
-      <div className="relative z-10 w-full px-[clamp(1.25rem,4vw,4.5rem)] pb-24 pt-16 sm:pb-12 sm:pt-20">
+      <div className="relative z-10 w-full px-[clamp(1.25rem,4vw,4.5rem)] pb-10 pt-14 sm:pb-10 sm:pt-16">
         {/* Top: Headline + Gmail + Copy */}
-        <div className="pb-12 sm:pb-16 border-b border-steel/15 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+        <div className="pb-10 sm:pb-12 border-b border-steel/15 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
           <div className="space-y-4">
             <span className="eyebrow eyebrow-dark">
               Say Hello
@@ -156,7 +132,7 @@ export const Footer = () => {
         </div>
 
         {/* Middle: Brand summary, Pages, Services, Contact */}
-        <div className="py-12 sm:py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 border-b border-steel/15">
+        <div className="py-10 sm:py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 border-b border-steel/15">
           {/* Brand Summary */}
           <div className="lg:col-span-4 space-y-4">
             <Link to="/" aria-label="11 11 Digital Solutions — home" className="inline-block rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-highlight">
@@ -259,13 +235,13 @@ export const Footer = () => {
         <div
           ref={wordmarkRef}
           aria-hidden="true"
-          className="py-8 sm:py-10 overflow-hidden select-none"
+          className="overflow-hidden select-none pt-8 sm:pt-10"
         >
-          <div className="flex justify-between items-center w-full font-heading font-extrabold text-[11vw] sm:text-[10.5vw] lg:text-[9.5vw] leading-none tracking-tighter">
+          <div className="flex justify-between items-center w-full font-heading font-extrabold text-[10vw] sm:text-[9vw] lg:text-[8vw] leading-none tracking-tighter">
             {WORDMARK_LETTERS.map((char, idx) => (
               <span
                 key={idx}
-                className="wordmark-letter inline-block cursor-default bg-gradient-to-b from-white via-steel to-teal-vivid bg-clip-text text-transparent transition-all duration-300 hover:-translate-y-1 hover:from-highlight hover:via-white hover:to-teal-vivid"
+                className="wordmark-letter inline-block cursor-default bg-gradient-to-b from-white via-[#A9CBDD] to-[#57C4CE] bg-clip-text text-transparent transition-all duration-300 hover:-translate-y-1 hover:from-highlight hover:via-white hover:to-teal-vivid"
               >
                 {char === ' ' ? '\u00A0' : char}
               </span>
