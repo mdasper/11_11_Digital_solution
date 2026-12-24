@@ -436,7 +436,7 @@ const About = () => {
               >
                 <video
                   ref={videoRef}
-                  src="/founder-video/founder_intro.mp4"
+                  src="/videos/founder-intro.mp4"
                   poster={founderImg}
                   preload="metadata"
                   muted={isMuted}
