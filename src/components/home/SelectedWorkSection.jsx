@@ -4,6 +4,10 @@ import { ArrowUpRight, ArrowRight } from 'lucide-react';
 import { PROJECTS } from '@/data/projects';
 import { gsap, ScrollTrigger } from '@/lib/gsap';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
+import { AmbientBackground, Eyebrow, GLASS_DARK, GRADIENT_TEXT_LIGHT, ShineSweep } from '@/components/home/premium';
+import { FadeUp } from '@/components/motion/FadeUp';
+import { LetterStream } from '@/components/motion/LetterStream';
+import handshake from '@/assets/stock/handshake.jpg';
 
 export default function SelectedWorkSection() {
   const sectionRef = useRef(null);
@@ -13,6 +17,7 @@ export default function SelectedWorkSection() {
   const [isDesktop, setIsDesktop] = useState(false);
   const [cursorVisible, setCursorVisible] = useState(false);
   const reducedMotion = useReducedMotion();
+  const horizontal = isDesktop && !reducedMotion;
 
   useEffect(() => {
     const check = () => setIsDesktop(window.innerWidth >= 1024);
@@ -22,14 +27,10 @@ export default function SelectedWorkSection() {
   }, []);
 
   useEffect(() => {
-    if (!isDesktop || reducedMotion || !sectionRef.current || !trackRef.current) {
-      return;
-    }
-
+    if (!horizontal || !sectionRef.current || !trackRef.current) return;
     const ctx = gsap.context(() => {
       const track = trackRef.current;
       const getScrollAmount = () => Math.max(0, track.scrollWidth - window.innerWidth);
-
       const tween = gsap.to(track, {
         x: () => -getScrollAmount(),
         ease: 'none',
@@ -47,11 +48,9 @@ export default function SelectedWorkSection() {
           },
         },
       });
-
-      const indices = track.querySelectorAll('.work-index-parallax');
-      indices.forEach((el) => {
+      track.querySelectorAll('.work-index-parallax').forEach((el) => {
         gsap.to(el, {
-          x: -40,
+          x: -44,
           ease: 'none',
           scrollTrigger: {
             trigger: el,
@@ -62,14 +61,30 @@ export default function SelectedWorkSection() {
           },
         });
       });
+      track.querySelectorAll('.work-image-parallax').forEach((el) => {
+        gsap.fromTo(
+          el,
+          { xPercent: -4 },
+          {
+            xPercent: 4,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: el,
+              containerAnimation: tween,
+              start: 'left right',
+              end: 'right left',
+              scrub: true,
+            },
+          }
+        );
+      });
     }, sectionRef);
-
     return () => ctx.revert();
-  }, [isDesktop, reducedMotion]);
+  }, [horizontal]);
 
   const handleImageMouseMove = (e) => {
-    if (!isDesktop || reducedMotion || !cursorRef.current) return;
-    cursorRef.current.style.transform = `translate3d(${e.clientX - 36}px, ${e.clientY - 36}px, 0)`;
+    if (!horizontal || !cursorRef.current) return;
+    cursorRef.current.style.transform = `translate3d(${e.clientX - 38}px, ${e.clientY - 38}px, 0)`;
   };
 
   return (
@@ -77,14 +92,15 @@ export default function SelectedWorkSection() {
       ref={sectionRef}
       id="section-work"
       data-theme="dark"
-      className="relative bg-midnight text-white overflow-hidden py-16 sm:py-24 lg:py-0 lg:min-h-screen lg:flex lg:flex-col lg:justify-center"
+      className="relative overflow-hidden bg-gradient-to-b from-midnight via-[#1D3550] to-midnight py-20 text-white sm:py-24 lg:flex lg:min-h-screen lg:flex-col lg:justify-center lg:py-0"
     >
-      {/* Floating View Cursor (Desktop only) */}
-      {isDesktop && !reducedMotion && (
+      <AmbientBackground variant="dark" />
+
+      {horizontal && (
         <div
           ref={cursorRef}
           aria-hidden="true"
-          className={`pointer-events-none fixed top-0 left-0 z-50 w-[72px] h-[72px] rounded-full bg-teal text-white font-body text-xs font-semibold uppercase tracking-wider flex items-center justify-center shadow-lg transition-opacity duration-200 ${
+          className={`pointer-events-none fixed left-0 top-0 z-50 flex h-[76px] w-[76px] items-center justify-center rounded-full bg-teal/95 font-body text-xs font-bold uppercase tracking-wider text-white shadow-[0_16px_40px_-10px_rgba(27,154,170,0.9)] backdrop-blur-sm transition-opacity duration-200 ${
             cursorVisible ? 'opacity-100' : 'opacity-0'
           }`}
         >
@@ -92,116 +108,164 @@ export default function SelectedWorkSection() {
         </div>
       )}
 
-      {/* Header */}
-      <div className="max-w-7xl mx-auto w-full px-5 sm:px-8 lg:px-12 mb-10 lg:mb-8 lg:pt-12 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div>
-          <span className="inline-flex items-center gap-2 rounded-full border border-steel/30 bg-white/5 px-4 py-1.5 font-body text-xs font-semibold uppercase tracking-[0.18em] text-steel mb-3">
-            <span className="h-1.5 w-1.5 rounded-full bg-teal" />
-            Selected Work
-          </span>
-          <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight">
-            Built for real businesses.
-          </h2>
-        </div>
+      <div className="relative z-10 mb-10 flex w-full flex-col justify-between gap-5 px-[clamp(1.25rem,4vw,4.5rem)] sm:flex-row sm:items-end lg:mb-10 lg:pt-14">
+        <FadeUp>
+          <Eyebrow dark className="mb-4">Our Work</Eyebrow>
+          <LetterStream as="h2" className="font-display text-3xl font-extrabold tracking-[-0.025em] sm:text-4xl lg:text-5xl">
+            Made for <span className={GRADIENT_TEXT_LIGHT}>real businesses like yours.</span>
+          </LetterStream>
+        </FadeUp>
 
-        {isDesktop && !reducedMotion && (
-          <div className="w-48">
-            <div className="flex justify-between text-[11px] font-mono text-steel/80 mb-1.5">
+        {horizontal && (
+          <div className="w-52 shrink-0">
+            <div className="mb-2 flex justify-between font-body text-[11px] font-bold tracking-[0.2em] text-steel/80">
               <span>SCROLL</span>
               <span>01 — 0{PROJECTS.length + 1}</span>
             </div>
-            <div className="h-1 w-full bg-white/15 rounded-full overflow-hidden">
+            <div className="h-1 w-full overflow-hidden rounded-full bg-white/15">
               <div
                 ref={progressRef}
-                className="h-full w-full bg-gradient-to-r from-teal to-steel origin-left scale-x-0"
+                className="h-full w-full origin-left scale-x-0 rounded-full bg-gradient-to-r from-teal to-steel"
               />
             </div>
           </div>
         )}
       </div>
 
-      {/* Gallery Track */}
       <div
         ref={trackRef}
         className={
-          isDesktop && !reducedMotion
-            ? 'flex items-center gap-8 px-12 w-max will-change-transform'
-            : 'grid grid-cols-1 gap-8 px-5 sm:px-8 max-w-4xl mx-auto w-full'
+          horizontal
+            ? 'relative z-10 flex w-max items-stretch gap-8 px-[clamp(1.25rem,4vw,4.5rem)] pb-14 will-change-transform'
+            : 'relative z-10 grid w-full grid-cols-1 gap-8 px-[clamp(1.25rem,4vw,4.5rem)]'
         }
       >
         {PROJECTS.map((project, idx) => (
           <article
             key={project.id}
-            className="relative w-full lg:w-[76vw] xl:w-[68vw] max-w-5xl shrink-0 rounded-3xl border border-steel/20 bg-navy/60 p-6 sm:p-8 lg:p-10 shadow-xl"
+            className={`group relative w-full shrink-0 overflow-hidden rounded-[28px] p-5 transition-colors duration-500 hover:border-steel/30 sm:p-7 lg:w-[84vw] lg:p-8 xl:w-[78vw] ${GLASS_DARK}`}
           >
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
-              {/* Browser Mockup */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-teal/20 blur-3xl opacity-0 transition-opacity duration-700 group-hover:opacity-100"
+            />
+            <div className="relative grid grid-cols-1 items-center gap-7 lg:grid-cols-12 lg:gap-9">
               <div
-                className="lg:col-span-7 relative group"
+                className="relative min-w-0 lg:col-span-8"
                 onMouseEnter={() => setCursorVisible(true)}
                 onMouseLeave={() => setCursorVisible(false)}
                 onMouseMove={handleImageMouseMove}
               >
-                <div className="rounded-2xl border border-steel/25 bg-midnight overflow-hidden shadow-2xl">
-                  <div className="flex items-center gap-1.5 px-4 py-2.5 border-b border-white/10 bg-midnight/90">
-                    <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
-                    <span className="ml-3 text-[11px] font-mono text-steel/70 truncate">
+                <Link
+                  to={`/work/${project.slug}`}
+                  aria-label={`${project.title} case study`}
+                  className="block overflow-hidden rounded-[22px] bg-midnight ring-1 ring-white/15 shadow-[0_36px_72px_-28px_rgba(0,0,0,0.8)]"
+                >
+                  <div className="flex items-center gap-1.5 border-b border-white/10 bg-midnight/90 px-4 py-2.5">
+                    <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
+                    <span className="ml-3 truncate font-body text-[11px] font-medium text-steel/80">
                       {project.liveUrl?.replace(/^https?:\/\//, '')}
                     </span>
+                    <span className="ml-auto hidden shrink-0 rounded-full bg-teal/25 px-2.5 py-0.5 font-body text-[10px] font-bold uppercase tracking-wider text-steel sm:inline">
+                      {project.category}
+                    </span>
                   </div>
-                  <div className="aspect-[16/10] w-full overflow-hidden bg-midnight">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-midnight lg:aspect-[16/9]">
                     <img
                       src={project.featuredImage || project.mockupImage || project.image}
-                      alt={project.title}
+                      alt={`${project.title} website preview`}
                       loading="lazy"
+                      decoding="async"
                       onLoad={() => ScrollTrigger.refresh()}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      className="work-image-parallax h-full w-full scale-[1.12] object-cover transition-transform duration-[900ms] ease-out motion-safe:group-hover:scale-[1.18]"
                     />
+                    {project.galleryImages?.[1] && (
+                      <img
+                        src={project.galleryImages[1]}
+                        alt=""
+                        aria-hidden="true"
+                        loading="lazy"
+                        decoding="async"
+                        className="absolute right-4 top-4 z-10 hidden aspect-[16/10] w-[30%] rotate-2 rounded-xl object-cover shadow-[0_20px_40px_-16px_rgba(0,0,0,0.8)] ring-2 ring-white/50 transition-transform duration-700 ease-out motion-safe:group-hover:rotate-0 motion-safe:group-hover:scale-105 sm:block"
+                      />
+                    )}
+                    <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-midnight/75 via-transparent to-transparent opacity-80 transition-opacity duration-500 group-hover:opacity-100" />
+                    <ShineSweep />
+                    {/* Overlay meta */}
+                    <div className="absolute inset-x-0 bottom-0 z-10 flex items-end justify-between gap-3 p-4 sm:p-5">
+                      <div className="flex items-center gap-3">
+                        <img
+                          src={project.clientLogo}
+                          alt=""
+                          aria-hidden="true"
+                          loading="lazy"
+                          className="h-11 w-11 rounded-full bg-white object-contain p-1 ring-1 ring-white/40"
+                        />
+                        <div>
+                          <div className="font-display text-sm font-bold leading-tight text-white sm:text-base">
+                            {project.title}
+                          </div>
+                          <div className="font-body text-[11px] font-semibold uppercase tracking-[0.16em] text-steel">
+                            {project.industry}
+                          </div>
+                        </div>
+                      </div>
+                      <span className="shrink-0 rounded-full bg-white/10 px-3 py-1 font-body text-[11px] font-bold text-white backdrop-blur-md">
+                        {project.year}
+                      </span>
+                    </div>
                   </div>
-                </div>
+                </Link>
               </div>
 
-              {/* Project Info */}
-              <div className="lg:col-span-5 space-y-4 relative">
+              <div className="relative min-w-0 space-y-4 lg:col-span-4">
                 <div
                   aria-hidden="true"
-                  className="work-index-parallax font-heading text-6xl sm:text-7xl font-bold text-white/10 select-none leading-none"
+                  className="work-index-parallax select-none font-display text-6xl font-extrabold leading-none tracking-tighter text-transparent sm:text-7xl"
+                  style={{ WebkitTextStroke: '1.5px rgba(159,179,200,0.35)' }}
                 >
                   0{idx + 1}
                 </div>
-
-                <span className="inline-block font-body text-xs font-semibold uppercase tracking-widest text-steel">
+                <span className="inline-block font-body text-xs font-bold uppercase tracking-[0.2em] text-steel">
                   {project.industry}
                 </span>
-
-                <h3 className="font-heading text-2xl sm:text-3xl font-bold text-white tracking-tight">
+                <h3 className="font-display text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
                   {project.title}
                 </h3>
-
-                <p className="font-body text-base text-steel/90 leading-relaxed">
+                <p className="font-body text-base leading-relaxed text-steel/90">
                   {project.tagline}
                 </p>
-
-                <div className="flex flex-wrap items-center gap-3 pt-2">
+                {project.deliverables?.length > 0 && (
+                  <div className="flex flex-wrap gap-2 pt-1">
+                    {project.deliverables.slice(0, 3).map((item) => (
+                      <span
+                        key={item}
+                        className="rounded-full border border-white/15 bg-white/[0.06] px-3 py-1 font-body text-[11px] font-semibold text-steel backdrop-blur-sm transition-colors duration-300 group-hover:border-teal/40"
+                      >
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                )}
+                <div className="flex flex-wrap items-center gap-3 pt-3">
                   <Link
                     to={`/work/${project.slug}`}
-                    className="inline-flex items-center gap-2 rounded-full bg-white text-navy px-5 py-2.5 font-body text-sm font-semibold hover:bg-cloud transition-colors"
+                    className="group/btn inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 font-body text-sm font-bold text-navy shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-cloud hover:shadow-xl"
                   >
-                    Case Study
-                    <ArrowRight className="w-4 h-4" />
+                    See the Story
+                    <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-1" />
                   </Link>
-
                   {project.liveUrl && (
                     <a
                       href={project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full border border-steel/40 px-5 py-2.5 font-body text-sm font-semibold text-white hover:bg-white/10 transition-colors"
+                      className="inline-flex items-center gap-2 rounded-full border border-steel/40 px-5 py-2.5 font-body text-sm font-bold text-white backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-steel hover:bg-white/10"
                     >
-                      Visit Site
-                      <ArrowUpRight className="w-4 h-4" />
+                      Visit Website
+                      <ArrowUpRight className="h-4 w-4" />
                     </a>
                   )}
                 </div>
@@ -210,23 +274,32 @@ export default function SelectedWorkSection() {
           </article>
         ))}
 
-        {/* Final CTA Panel */}
-        <article className="w-full lg:w-[50vw] max-w-2xl shrink-0 rounded-3xl border border-teal/40 bg-gradient-to-br from-navy to-midnight p-8 sm:p-12 flex flex-col justify-center items-start space-y-6 shadow-xl">
-          <span className="inline-flex items-center gap-2 rounded-full bg-teal/20 border border-teal/40 px-3.5 py-1 font-body text-xs font-semibold uppercase tracking-widest text-steel">
-            Next Project
+        <article className="relative flex w-full max-w-2xl shrink-0 flex-col items-start justify-center space-y-6 overflow-hidden rounded-[28px] border border-teal/40 bg-gradient-to-br from-navy via-[#24466B] to-midnight p-8 shadow-[0_36px_72px_-28px_rgba(0,0,0,0.8)] sm:p-12 lg:w-[50vw]">
+          <img
+            src={handshake}
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            decoding="async"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+          <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-br from-midnight/90 via-navy/85 to-midnight/75" />
+          <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-teal/30 blur-3xl" />
+          <span className="relative inline-flex items-center gap-2 rounded-full border border-teal/40 bg-teal/20 px-3.5 py-1 font-body text-xs font-bold uppercase tracking-[0.18em] text-steel">
+            Next Story
           </span>
-          <h3 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight">
-            Your business could be next.
+          <h3 className="relative font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">
+            Your business could be <span className={GRADIENT_TEXT_LIGHT}>next.</span>
           </h3>
-          <p className="font-body text-base sm:text-lg text-steel/90 max-w-md">
-            Ready to build a website, campaign, or video system that represents your brand properly?
+          <p className="relative max-w-md font-body text-base leading-relaxed text-steel/90 sm:text-lg">
+            Want a website, ads or videos that truly show how good your business is?
           </p>
           <Link
             to="/contact"
-            className="inline-flex items-center gap-2 rounded-full bg-teal text-white px-6 py-3 font-body text-sm font-semibold hover:bg-teal/90 transition-colors"
+            className="group/btn relative inline-flex items-center gap-2 rounded-full bg-teal px-6 py-3 font-body text-sm font-bold text-white shadow-[0_16px_36px_-12px_rgba(27,154,170,0.9)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#1B9AAA]"
           >
-            Start a Project
-            <ArrowUpRight className="w-4 h-4" />
+            Start Your Project
+            <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
           </Link>
         </article>
       </div>

@@ -1,42 +1,42 @@
 export const FAQS = [
     {
         id: 'faq-1',
-        question: 'How long does a website take?',
-        answer: 'A Starter website takes 5 to 7 days, while custom flagship builds take 3 to 4 weeks depending on your content readiness. We provide a guaranteed delivery timeline before beginning.',
+        question: 'How long will my website take?',
+        answer: 'A Starter website takes 5 to 7 days. Bigger, custom websites take 3 to 4 weeks, depending on how ready your content is. We agree on a clear delivery date before we start.',
     },
     {
         id: 'faq-2',
-        question: 'What do you need from me?',
-        answer: 'All you need to provide is your logo, text content, and photos. If you do not have them ready, our team helps draft the copy and provides curated visuals.',
+        question: 'What do you need from my side?',
+        answer: 'Just your logo, your words and your photos. Do not have them ready? No problem. We will help you write the words and choose good visuals.',
     },
     {
         id: 'faq-3',
-        question: 'Do you build e-commerce stores?',
-        answer: 'Yes, we build secure e-commerce platforms complete with cart systems, Razorpay or Stripe payments, and order tracking. Your store is fully mobile-optimized and simple to manage.',
+        question: 'Can you build an online shop for me?',
+        answer: 'Yes. We build online shops with a cart, safe Razorpay or Stripe payments and order tracking. Your shop will work beautifully on phones and be simple to manage.',
     },
     {
         id: 'faq-4',
-        question: 'Do you provide hosting and domain?',
-        answer: 'Yes, we set up, configure, and manage both high-speed cloud hosting and your domain name. We also install free SSL certificates for maximum security.',
+        question: 'Will you set up my domain and hosting?',
+        answer: 'Yes. We set up your domain name and fast hosting for you, and add free security (SSL) so your visitors feel safe.',
     },
     {
         id: 'faq-5',
-        question: 'Do you offer maintenance?',
-        answer: 'Yes, we provide flexible monthly care plans covering regular updates, backups, security patches, and content tweaks. You can focus on your business while we handle the technical maintenance.',
+        question: 'Will you look after my website later?',
+        answer: 'Yes. Our monthly care plans cover updates, backups, security and small content changes. You run your business. We handle the technical side.',
     },
     {
         id: 'faq-6',
         question: 'How do payments work?',
-        answer: 'We operate on a 50% advance to initiate the project, with the remaining balance due upon milestone approval before final deployment. For monthly retainers, billing occurs at the start of each cycle.',
+        answer: 'Simple: 50% advance to start, and the rest when you approve the work, before it goes live. For monthly plans, we bill at the start of each month.',
     },
     {
         id: 'faq-7',
-        question: 'Can you run my social media?',
-        answer: 'Yes, we craft creative content, produce weekly reels, schedule posts, and manage targeted ad campaigns. Our goal is to consistently generate qualified customer inquiries for your brand.',
+        question: 'Can you handle my social media?',
+        answer: 'Yes. We create your content, make weekly reels, schedule your posts and run your ads, all with one goal: more real enquiries for your business.',
     },
     {
         id: 'faq-8',
-        question: 'Do you shoot videos or only edit?',
-        answer: 'We provide both on-location video shooting with cinema equipment and standalone post-production editing for footage you already have. You can choose either service or a combined package.',
+        question: 'Do you film videos, or only edit them?',
+        answer: 'Both. We can come and film at your place with professional cameras, or simply edit footage you already have. Choose one, or take both together.',
     },
 ];

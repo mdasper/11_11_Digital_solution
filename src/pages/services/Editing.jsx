@@ -3,17 +3,34 @@ import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { MoveHorizontal, ArrowUpRight } from 'lucide-react';
 import { EDITING_DATA } from '@/data/editing';
-import craftEditing from '@/assets/crafts/craft-editing.jpg';
+import { SERVICES } from '@/data/services';
+import { FAQS } from '@/data/faqs';
+import studioCameraImg from '@/assets/stock/studio-camera.jpg';
+import clapperboardImg from '@/assets/stock/clapperboard.jpg';
+import reelsFilmingImg from '@/assets/stock/reels-filming.jpg';
+import designDeskImg from '@/assets/stock/design-desk.jpg';
 import { PageHero } from '@/components/layout/PageHero';
 import { FreeAuditCTA } from '@/components/motion/FreeAuditCTA';
+import { FadeUp } from '@/components/motion/FadeUp';
+import { Magnetic } from '@/components/motion/Magnetic';
+import {
+  DeliverablesBento,
+  FaqAccordion,
+  ProcessSteps,
+  SectionHeader,
+} from '@/components/services/ServiceDetailSections';
 import { gsap } from '@/lib/gsap';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 
 const Editing = () => {
   const [gradePos, setGradePos] = useState(50);
+  const [dragging, setDragging] = useState(false);
   const timelineRef = useRef(null);
   const playheadRef = useRef(null);
+  const gradeRef = useRef(null);
   const reducedMotion = useReducedMotion();
+  const service = SERVICES.find((s) => s.id === 'editing');
+  const faqs = FAQS.filter((f) => ['faq-8', 'faq-6', 'faq-2', 'faq-5'].includes(f.id));
 
   useEffect(() => {
     if (reducedMotion || !timelineRef.current || !playheadRef.current) return;
@@ -38,7 +55,9 @@ const Editing = () => {
     return () => ctx.revert();
   }, [reducedMotion]);
 
-  const handleMove = (clientX, rect) => {
+  const updateGrade = (clientX) => {
+    const rect = gradeRef.current?.getBoundingClientRect();
+    if (!rect || rect.width === 0) return;
     const x = Math.max(0, Math.min(clientX - rect.left, rect.width));
     setGradePos(Math.round((x / rect.width) * 100));
   };
@@ -46,10 +65,10 @@ const Editing = () => {
   return (
     <>
       <Helmet>
-        <title>Video Editing | 11 11 Digital Solutions</title>
+        <title>Video Editing, Finished Beautifully | 11 11 Digital Solutions</title>
         <meta
           name="description"
-          content="DaVinci Resolve colour grading, pacing, and sound design for brand films and commercials."
+          content="Send us your raw footage. We return a finished film with rich colour, clean cuts and clear sound."
         />
       </Helmet>
 
@@ -63,127 +82,240 @@ const Editing = () => {
         title={EDITING_DATA.hero.title}
         intro={EDITING_DATA.hero.intro}
         shape="ribbon"
+        image={studioCameraImg}
+        imageAlt="Cinema camera on a studio production set"
+        imageCaption="Colour · Sound · Story"
       />
 
-      {/* Colour Grade Slider */}
-      <section data-theme="light" className="py-16 sm:py-24 bg-surface border-b border-navy/10">
-        <div className="max-w-5xl mx-auto px-5 sm:px-8 lg:px-12">
-          <div className="max-w-2xl mb-10">
-            <span className="font-body text-xs font-semibold uppercase tracking-[0.18em] text-teal block mb-3">
-              Colour Grading
-            </span>
-            <h2 className="font-heading text-3xl sm:text-4xl font-bold text-navy tracking-tight">
-              Raw LOG vs. final cinema grade.
-            </h2>
-          </div>
+      {/* Colour grade comparison */}
+      <section data-theme="light" className="relative overflow-hidden border-b border-navy/10 bg-surface py-16 sm:py-24">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-44 top-0 h-96 w-96 rounded-full bg-steel/25 blur-3xl"
+        />
+        <div className="relative w-full px-[clamp(1.25rem,4vw,4.5rem)]">
+          <SectionHeader eyebrow="See the Difference" title="Flat footage in. Rich film out." />
 
-          <div
-            role="slider"
-            tabIndex={0}
-            aria-label="Compare raw LOG footage and graded footage"
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-valuenow={gradePos}
-            onKeyDown={(e) => {
-              if (e.key === 'ArrowLeft') setGradePos((p) => Math.max(0, p - 5));
-              if (e.key === 'ArrowRight') setGradePos((p) => Math.min(100, p + 5));
-            }}
-            onMouseMove={(e) => {
-              if (e.buttons !== 1) return;
-              handleMove(e.clientX, e.currentTarget.getBoundingClientRect());
-            }}
-            onTouchMove={(e) => {
-              if (!e.touches[0]) return;
-              handleMove(e.touches[0].clientX, e.currentTarget.getBoundingClientRect());
-            }}
-            className="relative aspect-[16/9] rounded-3xl overflow-hidden border border-navy/15 bg-midnight select-none cursor-ew-resize shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-teal"
-          >
-            <img
-              src={craftEditing}
-              alt="Graded cinema frame"
-              className="w-full h-full object-cover"
-            />
+          <FadeUp y={36}>
             <div
-              style={{ width: `${gradePos}%` }}
-              className="absolute inset-y-0 left-0 overflow-hidden border-r-2 border-white"
+              ref={gradeRef}
+              role="slider"
+              tabIndex={0}
+              aria-label="Compare raw LOG footage and graded footage"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={gradePos}
+              aria-valuetext={`${gradePos}%`}
+              onKeyDown={(e) => {
+                if (e.key === 'ArrowLeft') setGradePos((p) => Math.max(0, p - 5));
+                if (e.key === 'ArrowRight') setGradePos((p) => Math.min(100, p + 5));
+                if (e.key === 'Home') setGradePos(0);
+                if (e.key === 'End') setGradePos(100);
+              }}
+              onPointerDown={(e) => {
+                setDragging(true);
+                e.currentTarget.setPointerCapture?.(e.pointerId);
+                updateGrade(e.clientX);
+              }}
+              onPointerMove={(e) => {
+                if (dragging) updateGrade(e.clientX);
+              }}
+              onPointerUp={() => setDragging(false)}
+              onPointerCancel={() => setDragging(false)}
+              className={`group relative aspect-[16/9] touch-pan-y select-none overflow-hidden rounded-[32px] border border-navy/15 bg-midnight shadow-[0_44px_92px_-40px_rgba(14,34,56,0.8)] focus:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2 ${
+                dragging ? 'cursor-grabbing' : 'cursor-ew-resize'
+              }`}
             >
               <img
-                src={craftEditing}
-                alt="Raw LOG frame"
-                className="w-full h-full object-cover saturate-[0.35] contrast-[0.78] brightness-105"
-                style={{ maxWidth: 'none', width: '100%' }}
+                src={clapperboardImg}
+                alt="Graded cinema frame from a production set"
+                loading="lazy"
+                decoding="async"
+                className="absolute inset-0 h-full w-full object-cover"
               />
-            </div>
-            <div
-              style={{ left: `${gradePos}%` }}
-              className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-teal text-white shadow-lg flex items-center justify-center pointer-events-none"
-            >
-              <MoveHorizontal className="w-4 h-4" />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Scroll-Driven Timeline */}
-      <section ref={timelineRef} data-theme="dark" className="py-16 sm:py-24 bg-midnight text-white">
-        <div className="max-w-5xl mx-auto px-5 sm:px-8 lg:px-12">
-          <div className="max-w-2xl mb-10">
-            <span className="font-body text-xs font-semibold uppercase tracking-[0.18em] text-steel block mb-3">
-              Post-Production
-            </span>
-            <h2 className="font-heading text-3xl sm:text-4xl font-bold tracking-tight">
-              Precision editing timeline.
-            </h2>
-          </div>
-
-          <div className="relative rounded-3xl border border-steel/25 bg-navy/70 p-6 sm:p-8 space-y-4 overflow-hidden">
-            {/* Playhead */}
-            <div
-              ref={playheadRef}
-              aria-hidden="true"
-              className="absolute top-4 bottom-4 w-0.5 bg-white shadow-[0_0_10px_rgba(255,255,255,0.6)] z-10 pointer-events-none"
-              style={{ left: '6%' }}
-            >
-              <div className="w-3 h-3 -ml-[5px] rounded-sm bg-white" />
-            </div>
-
-            {EDITING_DATA.timelineTracks.map((track) => (
-              <div key={track.label} className="space-y-2">
-                <div className="text-xs font-mono text-steel/80">{track.label}</div>
-                <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
-                  {track.clips.map((clip) => (
-                    <div
-                      key={clip}
-                      className="rounded-xl bg-teal/35 border border-steel/25 px-3 py-2.5 text-xs font-body font-medium text-white truncate"
-                    >
-                      {clip}
-                    </div>
-                  ))}
-                </div>
+              {/* Clip (not width) so the LOG layer never squishes while dragging. */}
+              <div
+                style={{ clipPath: `inset(0 ${100 - gradePos}% 0 0)` }}
+                className="absolute inset-0"
+                aria-hidden="true"
+              >
+                <img
+                  src={clapperboardImg}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover brightness-105 contrast-[0.78] saturate-[0.35]"
+                />
               </div>
+
+              <span className="absolute left-5 top-5 rounded-full bg-midnight/65 px-3.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-white ring-1 ring-white/25 backdrop-blur-md">
+                Before
+              </span>
+              <span className="absolute right-5 top-5 rounded-full bg-teal/80 px-3.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-white ring-1 ring-white/25 backdrop-blur-md">
+                After
+              </span>
+
+              <div
+                style={{ left: `${gradePos}%` }}
+                className="pointer-events-none absolute inset-y-0 z-10 -translate-x-1/2"
+                aria-hidden="true"
+              >
+                <span className="absolute inset-y-0 left-1/2 w-[2px] -translate-x-1/2 bg-white shadow-[0_0_18px_rgba(14,34,56,0.6)]" />
+                <span
+                  className={`absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[linear-gradient(135deg,#146C7E,#1D3550)] text-white ring-4 ring-white/85 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none ${
+                    dragging
+                      ? 'scale-110 shadow-[0_18px_40px_-12px_rgba(14,34,56,0.7)]'
+                      : 'shadow-[0_14px_32px_-12px_rgba(14,34,56,0.65)] group-hover:scale-105'
+                  }`}
+                >
+                  <MoveHorizontal className="h-5 w-5" />
+                </span>
+              </div>
+            </div>
+          </FadeUp>
+
+          <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2">
+            {[
+              { src: studioCameraImg, alt: 'Cinema camera capturing footage for the edit', label: 'On Set' },
+              { src: reelsFilmingImg, alt: 'Production crew filming footage for post-production', label: 'Filming' },
+            ].map((frame) => (
+              <FadeUp key={frame.label} y={24}>
+                <div className="group relative aspect-[16/9] overflow-hidden rounded-[28px] border border-navy/10 bg-midnight shadow-[0_32px_70px_-34px_rgba(14,34,56,0.75)]">
+                  <img
+                    src={frame.src}
+                    alt={frame.alt}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.07] motion-reduce:transform-none motion-reduce:transition-none"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,transparent_52%,rgba(14,34,56,0.72)_100%)]"
+                  />
+                  <span className="absolute bottom-5 left-5 rounded-full bg-white/15 px-3.5 py-1.5 font-body text-[11px] font-semibold uppercase tracking-[0.16em] text-white ring-1 ring-white/30 backdrop-blur-md">
+                    {frame.label}
+                  </span>
+                </div>
+              </FadeUp>
             ))}
           </div>
-
-          {/* Get a quote CTA */}
-          <div className="mt-12 rounded-3xl border border-steel/25 bg-navy/50 p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-            <div>
-              <h3 className="font-heading text-2xl font-bold text-white mb-1">
-                Custom editing scope?
-              </h3>
-              <p className="font-body text-sm text-steel/85">
-                Share your footage length and turnaround needs for a tailored quote.
-              </p>
-            </div>
-            <Link
-              to="/contact"
-              className="inline-flex items-center gap-2 rounded-full bg-white text-navy px-6 py-3 font-body text-sm font-semibold hover:bg-cloud transition-colors shrink-0"
-            >
-              Get a quote
-              <ArrowUpRight className="w-4 h-4" />
-            </Link>
-          </div>
         </div>
       </section>
+
+      <DeliverablesBento
+        items={service?.deliverables || []}
+        eyebrow="What You Get"
+        title="All of this comes with your edit."
+        image={designDeskImg}
+        imageAlt="Post-production desk where edits are refined"
+      />
+
+      {/* Scroll-driven timeline */}
+      <section
+        ref={timelineRef}
+        data-theme="dark"
+        className="relative overflow-hidden bg-midnight py-16 text-white sm:py-24"
+      >
+        <img
+          src={reelsFilmingImg}
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          decoding="async"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(10,25,42,0.94)_0%,rgba(14,34,56,0.86)_55%,rgba(10,25,42,0.96)_100%)]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -left-44 top-0 h-96 w-96 rounded-full bg-teal/20 blur-3xl"
+        />
+        <div className="relative w-full px-[clamp(1.25rem,4vw,4.5rem)]">
+          <SectionHeader eyebrow="Inside the Edit" title="How your video comes together." dark />
+
+          <FadeUp y={32}>
+            <div className="relative space-y-5 overflow-hidden rounded-[32px] border border-steel/25 bg-navy/70 p-6 shadow-[0_44px_100px_-44px_rgba(0,0,0,0.9)] sm:p-8">
+              {/* Time ruler */}
+              <div className="flex justify-between border-b border-white/10 pb-3 font-mono text-[10px] font-bold tracking-[0.14em] text-steel/70" aria-hidden="true">
+                {['00:00', '00:15', '00:30', '00:45', '01:00'].map((mark) => (
+                  <span key={mark}>{mark}</span>
+                ))}
+              </div>
+
+              {/* Playhead */}
+              <div
+                ref={playheadRef}
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-4 top-4 z-10 w-[2px] bg-white shadow-[0_0_16px_rgba(255,255,255,0.75)]"
+                style={{ left: '6%' }}
+              >
+                <div className="absolute -left-[5px] top-0 h-3 w-3 rounded-[4px] bg-white shadow-[0_6px_16px_rgba(0,0,0,0.5)]" />
+              </div>
+
+              {EDITING_DATA.timelineTracks.map((track) => (
+                <div key={track.label} className="relative space-y-2.5">
+                  <div className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-steel/90">
+                    {track.label}
+                  </div>
+                  <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                    {track.clips.map((clip, clipIdx) => (
+                      <div
+                        key={clip}
+                        className={`truncate rounded-xl border px-3.5 py-3 font-body text-xs font-medium text-white transition-all duration-300 hover:-translate-y-0.5 hover:border-steel/60 motion-reduce:transform-none motion-reduce:transition-none ${
+                          clipIdx % 2 === 0
+                            ? 'border-steel/25 bg-teal/35'
+                            : 'border-steel/20 bg-steel/15'
+                        }`}
+                        title={clip}
+                      >
+                        {clip}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </FadeUp>
+
+          {/* Quote CTA */}
+          <FadeUp delay={0.08} className="mt-10">
+            <div className="relative flex flex-col items-start justify-between gap-6 overflow-hidden rounded-[32px] border border-steel/25 bg-[linear-gradient(140deg,rgba(29,53,80,0.85),rgba(14,34,56,0.9))] p-8 sm:flex-row sm:items-center sm:p-10">
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-20 -top-20 h-48 w-48 rounded-full bg-teal/30 blur-3xl"
+              />
+              <div className="relative">
+                <h3 className="font-display text-2xl font-bold tracking-[-0.02em] text-white">
+                  Need something custom?
+                </h3>
+                <p className="mt-2 max-w-md font-body text-sm leading-relaxed text-steel/90">
+                  Tell us how much footage you have and when you need it. We will give you a clear price.
+                </p>
+              </div>
+              <Magnetic className="relative shrink-0">
+                <Link
+                  to="/contact"
+                  className="group inline-flex min-h-[52px] items-center gap-2 rounded-full bg-white px-7 py-3 font-body text-sm font-semibold text-navy shadow-[0_18px_40px_-16px_rgba(255,255,255,0.5)] transition-colors duration-300 hover:bg-cloud focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-steel focus-visible:ring-offset-2 focus-visible:ring-offset-midnight active:scale-[0.98] motion-reduce:transition-none"
+                >
+                  Get My Price
+                  <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none" aria-hidden="true" />
+                </Link>
+              </Magnetic>
+            </div>
+          </FadeUp>
+        </div>
+      </section>
+
+      <ProcessSteps
+        steps={service?.process || []}
+        eyebrow="How We Work"
+        title={service?.tagline || 'Your footage, finished beautifully'}
+        image={clapperboardImg}
+      />
+
+      <FaqAccordion items={faqs} eyebrow="Good to Know" title="Questions? Answered." />
 
       <FreeAuditCTA />
     </>

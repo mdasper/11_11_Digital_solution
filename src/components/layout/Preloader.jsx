@@ -132,7 +132,7 @@ export const Preloader = ({ onComplete, onExitStart }) => {
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         transition={{ duration: 0.25 }}
-        className="fixed inset-0 z-[10000] bg-midnight flex items-center justify-center select-none"
+        className="fixed inset-0 z-[10000] flex select-none items-center justify-center bg-dark-grad"
       >
         <img
           src={logoImg}
@@ -168,10 +168,13 @@ export const Preloader = ({ onComplete, onExitStart }) => {
               delay: isExiting ? idx * 0.065 : 0,
               ease: [0.76, 0, 0.24, 1],
             }}
-            className="h-full w-full bg-midnight will-change-transform"
+            className={`h-full w-full will-change-transform ${idx % 2 ? "bg-navy-deep" : "bg-midnight"}`}
           />
         ))}
       </div>
+
+      <div className="pointer-events-none absolute left-1/2 top-1/2 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-teal-vivid/25 blur-3xl" aria-hidden="true" />
+      <div className="pointer-events-none absolute bottom-[18%] right-[16%] h-40 w-40 rounded-full bg-highlight/15 blur-3xl" aria-hidden="true" />
 
       {/* Center Stage (fades out as panels lift) */}
       <motion.div
@@ -191,10 +194,10 @@ export const Preloader = ({ onComplete, onExitStart }) => {
             {/* Left flowing vertical ribbon */}
             <motion.path
               d="M88 102 C 88 72, 106 72, 106 36 C 106 20, 96 18, 90 22 C 92 26, 96 46, 80 68 C 72 80, 76 102, 88 102 Z"
-              stroke="#507F91"
+              stroke="#146C7E"
               strokeWidth="2.5"
               strokeLinecap="round"
-              fill="rgba(80, 127, 145, 0.16)"
+              fill="rgba(27, 154, 170, 0.16)"
               initial={{ pathLength: 0, opacity: 0 }}
               animate={{ pathLength: 1, opacity: 1 }}
               transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
@@ -202,10 +205,10 @@ export const Preloader = ({ onComplete, onExitStart }) => {
             {/* Right flowing vertical ribbon */}
             <motion.path
               d="M114 102 C 114 72, 132 72, 132 36 C 132 20, 122 18, 116 22 C 118 26, 122 46, 106 68 C 98 80, 102 102, 114 102 Z"
-              stroke="#A8C4DB"
+              stroke="#A9CBDD"
               strokeWidth="2.5"
               strokeLinecap="round"
-              fill="rgba(168, 196, 219, 0.16)"
+              fill="rgba(159, 179, 200, 0.16)"
               initial={{ pathLength: 0, opacity: 0 }}
               animate={{ pathLength: 1, opacity: 1 }}
               transition={{ duration: 0.75, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
@@ -213,7 +216,7 @@ export const Preloader = ({ onComplete, onExitStart }) => {
             {/* Left leaf sliding in */}
             <motion.path
               d="M46 60 C 58 52, 72 55, 82 60 C 72 65, 58 68, 46 60 Z"
-              fill="#507F91"
+              fill="#146C7E"
               initial={{ x: -34, opacity: 0 }}
               animate={{ x: 0, opacity: 0.9 }}
               transition={{ duration: 0.55, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
@@ -221,7 +224,7 @@ export const Preloader = ({ onComplete, onExitStart }) => {
             {/* Right leaf sliding in */}
             <motion.path
               d="M174 60 C 162 52, 148 55, 138 60 C 148 65, 162 68, 174 60 Z"
-              fill="#A8C4DB"
+              fill="#A9CBDD"
               initial={{ x: 34, opacity: 0 }}
               animate={{ x: 0, opacity: 0.9 }}
               transition={{ duration: 0.55, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
@@ -242,22 +245,22 @@ export const Preloader = ({ onComplete, onExitStart }) => {
             <img
               src={logoImg}
               alt="11 11 Digital Solutions"
-              className="w-auto h-16 sm:h-20 md:h-24 object-contain"
+              className="h-16 w-auto object-contain drop-shadow-[0_18px_40px_rgba(23,112,138,0.45)] sm:h-20 md:h-24"
             />
           </motion.div>
         </div>
 
         {/* Thin Progress Line + 00:00 -> 11:11 Counter */}
         <div className="w-full max-w-[260px] sm:max-w-[320px] mt-6">
-          <div className="h-[2px] w-full bg-white/10 rounded-full overflow-hidden">
+          <div className="h-[3px] w-full overflow-hidden rounded-full bg-white/10">
             <div
-              className="h-full bg-gradient-to-r from-teal via-steel to-white transition-all duration-75"
-              style={{ width: `${progress}%` }}
+              className="h-full origin-left rounded-full bg-gradient-to-r from-teal-vivid via-steel to-highlight"
+              style={{ transform: `scaleX(${progress / 100})` }}
             />
           </div>
-          <div className="flex items-center justify-between mt-2.5 text-[11px] font-mono tracking-[0.2em] text-steel/80">
+          <div className="mt-3 flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.28em] text-steel/80">
             <span>INITIALIZING</span>
-            <span className="text-white font-bold">{clockText}</span>
+            <span className="font-heading text-sm font-bold tabular-nums tracking-[0.2em] text-white">{clockText}</span>
           </div>
         </div>
       </motion.div>

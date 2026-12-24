@@ -1,52 +1,62 @@
-import React, { useRef, useState, useEffect } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
+import { EFFECTS_CONFIG } from '@/config/effects';
 
-export const TiltCard = ({
-  children,
-  maxTilt = 6,
-  className = '',
-}) => {
-  const cardRef = useRef(null);
-  const [style, setStyle] = useState({});
-  const [isTouch, setIsTouch] = useState(false);
+/**
+ * Subtle 3D tilt with spring return. Fine-pointer only;
+ * static on touch / reduced motion. Transform only — no layout shift.
+ */
+export const TiltCard = ({ children, maxTilt = 5, className = '' }) => {
+  const ref = useRef(null);
+  const [enabled, setEnabled] = useState(false);
   const prefersReducedMotion = useReducedMotion();
 
+  const px = useMotionValue(0.5);
+  const py = useMotionValue(0.5);
+  const rotateX = useSpring(useTransform(py, [0, 1], [maxTilt, -maxTilt]), {
+    stiffness: 220,
+    damping: 24,
+    mass: 0.7,
+  });
+  const rotateY = useSpring(useTransform(px, [0, 1], [-maxTilt, maxTilt]), {
+    stiffness: 220,
+    damping: 24,
+    mass: 0.7,
+  });
+
   useEffect(() => {
-    setIsTouch(window.matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window);
+    setEnabled(
+      EFFECTS_CONFIG.cardTilt &&
+        window.matchMedia('(hover: hover) and (pointer: fine)').matches
+    );
   }, []);
 
-  if (prefersReducedMotion || isTouch) {
+  if (prefersReducedMotion || !enabled) {
     return <div className={className}>{children}</div>;
   }
 
   const handleMouseMove = (e) => {
-    if (!cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width - 0.5;
-    const y = (e.clientY - rect.top) / rect.height - 0.5;
-    setStyle({
-      transform: `perspective(900px) rotateX(${(-y * maxTilt).toFixed(2)}deg) rotateY(${(x * maxTilt).toFixed(2)}deg)`,
-      transition: 'transform 0.15s ease-out',
-    });
+    if (!ref.current) return;
+    const rect = ref.current.getBoundingClientRect();
+    px.set((e.clientX - rect.left) / rect.width);
+    py.set((e.clientY - rect.top) / rect.height);
   };
-
   const handleMouseLeave = () => {
-    setStyle({
-      transform: 'perspective(900px) rotateX(0deg) rotateY(0deg)',
-      transition: 'transform 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
-    });
+    px.set(0.5);
+    py.set(0.5);
   };
 
   return (
-    <div
-      ref={cardRef}
+    <motion.div
+      ref={ref}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      style={style}
+      style={{ rotateX, rotateY, transformPerspective: 950, transformStyle: 'preserve-3d' }}
       className={className}
     >
       {children}
-    </div>
+    </motion.div>
   );
 };
 

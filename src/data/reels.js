@@ -5,28 +5,28 @@ import craftEditing from '@/assets/crafts/craft-editing.jpg';
 export const REELS_DATA = {
   hero: {
     eyebrow: 'Reels Production',
-    title: 'Short-form video built to hold attention.',
+    title: 'Short videos people actually watch.',
     intro:
-      'From scripting and on-location filming to kinetic captions and sound design, we produce 9:16 vertical reels tailored for your brand.',
+      'We write it, film it and edit it. Strong first seconds, clear captions and clean sound, made in phone size (9:16) for your brand.',
   },
   samples: [
     {
       id: 'reel-1',
-      title: 'Brand Story Hook',
+      title: 'Tell Your Story',
       format: '9:16 Vertical · Sample',
       poster: craftReels,
       videoUrl: null,
     },
     {
       id: 'reel-2',
-      title: 'Product Showcase',
+      title: 'Show Your Product',
       format: '9:16 Vertical · Sample',
       poster: craftMarketing,
       videoUrl: null,
     },
     {
       id: 'reel-3',
-      title: 'Behind The Craft',
+      title: 'Behind the Scenes',
       format: '9:16 Vertical · Sample',
       poster: craftEditing,
       videoUrl: null,

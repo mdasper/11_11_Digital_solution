@@ -3,16 +3,16 @@ import craftReels from '@/assets/crafts/craft-reels.jpg';
 import craftEditing from '@/assets/crafts/craft-editing.jpg';
 
 export const MANIFESTO_DATA = {
-  eyebrow: 'THE 11 11 MANIFESTO',
+  eyebrow: 'WHAT WE BELIEVE',
   fullSentence:
-    'We build custom websites, focused campaigns, and sharp reels that make people stop, look, and remember your brand.',
+    'We help good businesses look great online, get noticed, and turn visitors into customers.',
   segments: [
-    { type: 'text', value: 'We build' },
-    { type: 'pill', image: craftWeb, alt: 'Web architecture' },
-    { type: 'text', value: 'custom websites, focused campaigns, and' },
-    { type: 'pill', image: craftReels, alt: 'Reels production' },
-    { type: 'text', value: 'sharp reels that make people stop, look, and' },
-    { type: 'pill', image: craftEditing, alt: 'Cinema editing' },
-    { type: 'text', value: 'remember your brand.' },
+    { type: 'text', value: 'We help good businesses' },
+    { type: 'pill', image: craftWeb, alt: 'A website being designed' },
+    { type: 'text', value: 'look great online, get noticed, and' },
+    { type: 'pill', image: craftReels, alt: 'Filming a short video' },
+    { type: 'text', value: 'turn visitors into' },
+    { type: 'pill', image: craftEditing, alt: 'Editing a video' },
+    { type: 'text', value: 'customers.' },
   ],
 };

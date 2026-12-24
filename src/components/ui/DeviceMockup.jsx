@@ -1,40 +1,108 @@
 import React from 'react';
+import { Lock } from 'lucide-react';
 import { cn } from '@/lib/utils';
-export const DeviceMockup = ({ type, imageSrc, alt, className, scrollOnHover = true, }) => {
-    if (type === 'phone') {
-        return (<div className={cn('relative mx-auto rounded-[38px] p-2 bg-[#2B2B2E] border-2 border-white/20 shadow-2xl overflow-hidden aspect-[9/19.5] max-w-[260px]', className)}>
-        {/* Dynamic Island Pill */}
-        <div className="absolute top-4 left-1/2 -translate-x-1/2 w-20 h-4 bg-black rounded-full z-30 flex items-center justify-end px-2">
-          <div className="w-2 h-2 rounded-full bg-[#111] border border-white/10"/>
-        </div>
 
-        {/* Screen Container */}
-        <div className="relative w-full h-full rounded-[30px] overflow-hidden bg-surface">
-          <img src={imageSrc} alt={alt} loading="lazy" className={cn('w-full object-cover object-top transition-transform duration-1000 ease-out', scrollOnHover && 'hover:-translate-y-1/3')} style={{ minHeight: '100%' }}/>
-        </div>
-      </div>);
-    }
-    // Laptop Mockup (MacBook Pro aesthetic)
-    return (<div className={cn('relative mx-auto max-w-[720px] w-full', className)}>
-      {/* Screen Frame */}
-      <div className="relative rounded-t-[18px] p-2 sm:p-2.5 bg-[#201D21] border border-white/20 shadow-[0_25px_60px_rgba(0,0,0,0.6)]">
-        {/* Camera Notch */}
-        <div className="absolute top-1 left-1/2 -translate-x-1/2 w-12 h-2.5 bg-black rounded-b-md z-30 flex items-center justify-center">
-          <div className="w-1.5 h-1.5 rounded-full bg-[#151515] border border-white/20"/>
-        </div>
+/**
+ * Premium device frames. Supports both APIs used across the site:
+ *   <DeviceMockup type="laptop" title="1111digital.in">{children}</DeviceMockup>
+ *   <DeviceMockup type="phone" imageSrc={src} alt="…" />
+ */
+export const DeviceMockup = ({
+  type,
+  imageSrc,
+  alt = '',
+  title,
+  children,
+  className,
+  scrollOnHover = true,
+}) => {
+  const screen = children ? (
+    <div className="h-full w-full [&>img]:h-full [&>img]:w-full [&>img]:object-cover">{children}</div>
+  ) : imageSrc ? (
+    <img
+      src={imageSrc}
+      alt={alt}
+      loading="lazy"
+      style={{ minHeight: '100%' }}
+      className={cn(
+        'w-full object-cover object-top transition-transform duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transform-none motion-reduce:transition-none',
+        scrollOnHover && 'group-hover/device:-translate-y-[18%]'
+      )}
+    />
+  ) : null;
 
-        {/* Display Inner Screen */}
-        <div className="relative aspect-[16/10] w-full rounded-[10px] overflow-hidden bg-surface group/screen">
-          <img src={imageSrc} alt={alt} loading="lazy" className={cn('w-full object-cover object-top transition-transform duration-1000 ease-out', scrollOnHover && 'group-hover/screen:-translate-y-1/2')} style={{ minHeight: '100%' }}/>
-
-          {/* Crimson Glass Reflection Sheen */}
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-teal/5 via-transparent to-white/5 opacity-60" aria-hidden="true"/>
+  if (type === 'phone') {
+    return (
+      <div
+        className={cn(
+          'group/device relative mx-auto aspect-[9/19.5] w-full max-w-[260px] overflow-hidden rounded-[42px] border border-white/25 bg-[#0E2238] p-2 shadow-[0_36px_80px_-30px_rgba(14,34,56,0.75)] ring-1 ring-navy/30',
+          className
+        )}
+      >
+        <span
+          aria-hidden="true"
+          className="absolute right-[-2px] top-28 z-30 h-16 w-[3px] rounded-full bg-white/25"
+        />
+        <span
+          aria-hidden="true"
+          className="absolute left-[-2px] top-24 z-30 h-10 w-[3px] rounded-full bg-white/25"
+        />
+        <div className="relative h-full w-full overflow-hidden rounded-[34px] bg-surface">
+          {screen}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[linear-gradient(115deg,rgba(255,255,255,0.16)_0%,transparent_38%)]"
+          />
+          <span
+            aria-hidden="true"
+            className="absolute left-1/2 top-2.5 z-30 flex h-[22px] w-24 -translate-x-1/2 items-center justify-end rounded-full bg-black px-2.5"
+          >
+            <span className="h-2 w-2 rounded-full bg-[#1D3550] ring-1 ring-white/15" />
+          </span>
         </div>
       </div>
+    );
+  }
 
-      {/* Laptop Base & Notch */}
-      <div className="relative h-3.5 sm:h-4 w-[104%] -left-[2%] bg-gradient-to-b from-[#383337] to-[#1F1B1E] rounded-b-[14px] shadow-2xl flex justify-center">
-        <div className="w-20 h-1 bg-[#151214] rounded-b-sm"/>
+  // Laptop / browser frame
+  return (
+    <div className={cn('group/device relative mx-auto w-full max-w-[720px]', className)}>
+      <div className="relative overflow-hidden rounded-t-[20px] border border-white/25 bg-[#0E2238] p-2 shadow-[0_40px_90px_-34px_rgba(14,34,56,0.8)] ring-1 ring-navy/30 sm:p-2.5">
+        {title && (
+          <div className="flex items-center gap-3 px-2 pb-2 pt-1 sm:px-2.5">
+            <span className="flex gap-1.5" aria-hidden="true">
+              <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
+              <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
+              <span className="h-2.5 w-2.5 rounded-full bg-teal" />
+            </span>
+            <span className="mx-auto inline-flex max-w-[70%] items-center gap-1.5 truncate rounded-full bg-white/10 px-3.5 py-1 font-body text-[11px] font-medium tracking-wide text-steel">
+              <Lock className="h-3 w-3 shrink-0" aria-hidden="true" />
+              <span className="truncate">{title}</span>
+            </span>
+            <span className="w-10 shrink-0" aria-hidden="true" />
+          </div>
+        )}
+        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[12px] bg-surface">
+          {screen}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[linear-gradient(115deg,rgba(159,179,200,0.14)_0%,transparent_42%)] opacity-70 transition-opacity duration-700 group-hover/device:opacity-40 motion-reduce:transition-none"
+          />
+        </div>
       </div>
-    </div>);
+      {/* Base */}
+      <div
+        aria-hidden="true"
+        className="relative -left-[2%] flex h-3.5 w-[104%] justify-center rounded-b-[16px] bg-[linear-gradient(180deg,#1D3550,#0E2238)] shadow-[0_24px_44px_-20px_rgba(14,34,56,0.8)] sm:h-4"
+      >
+        <span className="h-1 w-24 rounded-b-md bg-black/45" />
+      </div>
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-7 left-1/2 h-6 w-3/4 -translate-x-1/2 rounded-full bg-navy/25 blur-xl"
+      />
+    </div>
+  );
 };
+
+export default DeviceMockup;

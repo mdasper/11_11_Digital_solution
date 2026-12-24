@@ -1,15 +1,71 @@
 import React, { useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import { SERVICES } from '@/data/services';
 import { FAQS } from '@/data/faqs';
 import { PageHero } from '@/components/layout/PageHero';
-import { Accordion } from '@/components/ui/Accordion';
 import { FreeAuditCTA } from '@/components/motion/FreeAuditCTA';
+import { FadeUp } from '@/components/motion/FadeUp';
+import { LetterStream } from '@/components/motion/LetterStream';
+import { StaggerGroup, StaggerItem } from '@/components/motion/StaggerGroup';
+import { Magnetic } from '@/components/motion/Magnetic';
+import { TiltCard } from '@/components/motion/TiltCard';
+import { FaqAccordion } from '@/components/services/ServiceDetailSections';
+import { useReducedMotion } from '@/hooks/useReducedMotion';
+import heroTeamImg from '@/assets/stock/hero-team.jpg';
+import webDesignImg from '@/assets/stock/web-design.jpg';
+import webCodeImg from '@/assets/stock/web-code.jpg';
+import designDeskImg from '@/assets/stock/design-desk.jpg';
+import marketingImg from '@/assets/stock/marketing.jpg';
+import marketingAnalyticsImg from '@/assets/stock/marketing-analytics.jpg';
+import consultantImg from '@/assets/stock/consultant.jpg';
+import reelsFilmingImg from '@/assets/stock/reels-filming.jpg';
+import podcastReelsImg from '@/assets/stock/podcast-reels.jpg';
+import clapperboardImg from '@/assets/stock/clapperboard.jpg';
+import studioCameraImg from '@/assets/stock/studio-camera.jpg';
+
+/* Real photography per discipline (hero header + supporting duo).
+   The original craft artwork stays as the second supporting frame. */
+const SERVICE_IMAGERY = {
+  websites: {
+    hero: webDesignImg,
+    heroAlt: 'Designer sketching website wireframes at a desk',
+    duo: [
+      { src: webCodeImg, alt: 'Developer writing website code on a laptop' },
+      { src: designDeskImg, alt: 'Designer workspace with colour swatches and sketches' },
+    ],
+  },
+  marketing: {
+    hero: marketingImg,
+    heroAlt: 'Marketer planning a digital campaign on a laptop',
+    duo: [
+      { src: marketingAnalyticsImg, alt: 'Campaign analytics and growth charts on screen' },
+      { src: consultantImg, alt: 'Consultant reviewing campaign results on a laptop' },
+    ],
+  },
+  reels: {
+    hero: reelsFilmingImg,
+    heroAlt: 'Film crew shooting vertical reels content on set',
+    duo: [
+      { src: podcastReelsImg, alt: 'Creator recording short-form video with a studio microphone' },
+      { src: clapperboardImg, alt: 'Clapperboard on a video production set' },
+    ],
+  },
+  editing: {
+    hero: studioCameraImg,
+    heroAlt: 'Cinema camera on a studio production set',
+    duo: [
+      { src: clapperboardImg, alt: 'Clapperboard marking a take before the edit' },
+      { src: reelsFilmingImg, alt: 'Raw production footage ready for post-production' },
+    ],
+  },
+};
 
 const Services = () => {
   const [activeId, setActiveId] = useState(SERVICES[0]?.id || 'websites');
+  const reduced = useReducedMotion();
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -35,17 +91,17 @@ const Services = () => {
     if (window.lenis && typeof window.lenis.scrollTo === 'function') {
       window.lenis.scrollTo(el, { offset: -120 });
     } else {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
     }
   };
 
   return (
     <>
       <Helmet>
-        <title>Services | 11 11 Digital Solutions</title>
+        <title>Our Services | 11 11 Digital Solutions</title>
         <meta
           name="description"
-          content="Website development, digital marketing, reels production, and video editing tailored for growing businesses."
+          content="Websites, digital marketing, reels and video editing, all from one team, made simple for growing businesses."
         />
       </Helmet>
 
@@ -54,15 +110,18 @@ const Services = () => {
           { label: 'Home', href: '/' },
           { label: 'Services' },
         ]}
-        eyebrow="Our Services"
-        title="Four disciplines built to work together."
-        intro="From custom websites to targeted campaigns, reels production, and post-production—everything is planned and delivered by one team."
+        eyebrow="What We Do"
+        title="Four services. One team. Zero confusion."
+        intro="Your website, your ads, your reels and your videos, planned together and made by one team, so everything looks and sounds like you."
         shape="ribbon"
+        image={heroTeamImg}
+        imageAlt="The 11 11 Digital Solutions team collaborating around a table"
+        imageCaption="One team · Four services"
       />
 
-      {/* Sticky Tab Row */}
-      <div className="sticky top-16 sm:top-20 z-30 bg-surface/95 backdrop-blur-md border-y border-navy/10">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12 py-3 flex items-center gap-2 overflow-x-auto no-scrollbar">
+      {/* Sticky tab row */}
+      <div className="sticky top-[4.75rem] z-30 border-y border-navy/10 bg-surface/90 shadow-[0_18px_40px_-30px_rgba(14,34,56,0.55)] backdrop-blur-xl sm:top-[5.5rem]">
+        <div className="flex w-full items-center gap-2 overflow-x-auto px-[clamp(1.25rem,4vw,4.5rem)] py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {SERVICES.map((service) => {
             const isActive = activeId === service.id;
             return (
@@ -70,109 +129,183 @@ const Services = () => {
                 key={service.id}
                 type="button"
                 onClick={() => scrollToService(service.id)}
-                className={`shrink-0 min-h-[40px] rounded-full px-4 py-1.5 font-body text-xs sm:text-sm font-semibold transition-colors ${
-                  isActive
-                    ? 'bg-navy text-white'
-                    : 'bg-cloud text-navy/80 hover:bg-steel/30'
+                aria-current={isActive ? 'true' : undefined}
+                className={`relative min-h-[44px] shrink-0 rounded-full px-4 py-2 font-body text-xs font-semibold transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2 sm:text-sm ${
+                  isActive ? 'text-white' : 'bg-cloud text-navy/80 hover:bg-steel/30 hover:text-navy'
                 }`}
               >
-                {service.number} · {service.title}
+                {isActive && (
+                  <motion.span
+                    layoutId="servicesTabPill"
+                    transition={reduced ? { duration: 0 } : { type: 'spring', stiffness: 380, damping: 34 }}
+                    className="absolute inset-0 rounded-full bg-[linear-gradient(135deg,#146C7E,#1D3550)] shadow-[0_14px_30px_-14px_rgba(29,53,80,0.85)]"
+                  />
+                )}
+                <span className="relative z-10">
+                  <span className={isActive ? 'text-steel' : 'text-teal'}>{service.number}</span>
+                  {' · '}
+                  {service.title}
+                </span>
               </button>
             );
           })}
         </div>
       </div>
 
-      {/* Alternating Service Blocks */}
-      <div className="bg-surface divide-y divide-navy/10">
+      {/* Alternating service blocks */}
+      <div className="bg-surface">
         {SERVICES.map((service, idx) => {
           const isReversed = idx % 2 === 1;
+          const imagery = SERVICE_IMAGERY[service.id];
           return (
             <section
               key={service.id}
               id={`service-${service.id}`}
               data-service-section={service.id}
               data-theme="light"
-              className="py-16 sm:py-24"
+              className={`relative scroll-mt-36 overflow-hidden py-16 sm:py-24 ${
+                idx > 0 ? 'border-t border-navy/10' : ''
+              } ${isReversed ? 'bg-cloud/50' : ''}`}
             >
-              <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12">
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-                  {/* Image */}
-                  <div className={`lg:col-span-5 ${isReversed ? 'lg:order-2' : ''}`}>
-                    <div className="aspect-[4/3] rounded-3xl overflow-hidden border border-navy/10 bg-cloud shadow-md">
-                      <img
-                        src={service.image}
-                        alt={service.title}
-                        loading="lazy"
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Content */}
-                  <div className={`lg:col-span-7 space-y-6 ${isReversed ? 'lg:order-1' : ''}`}>
-                    <div className="flex items-center gap-3">
-                      <span className="font-mono text-sm font-bold text-teal">
-                        {service.number}
-                      </span>
-                      <span className="h-px w-8 bg-navy/20" />
-                      <span className="font-body text-xs font-semibold uppercase tracking-widest text-navy/70">
-                        {service.tagline}
-                      </span>
-                    </div>
-
-                    <h2 className="font-heading text-3xl sm:text-4xl font-bold text-navy tracking-tight">
-                      {service.title}
-                    </h2>
-
-                    <p className="font-body text-base sm:text-lg text-navy/80 leading-relaxed">
-                      {service.fullDescription}
-                    </p>
-
-                    {/* Deliverables */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                      {service.deliverables.map((item) => (
-                        <div key={item} className="flex items-start gap-2 text-sm font-body text-navy/85">
-                          <CheckCircle2 className="w-4 h-4 text-teal shrink-0 mt-0.5" />
-                          <span>{item}</span>
-                        </div>
-                      ))}
-                    </div>
-
-                    {/* 4-Step Workflow */}
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
-                      {service.process.map((step) => (
-                        <div
-                          key={step.step}
-                          className="rounded-2xl bg-cloud border border-steel/40 p-3.5"
-                        >
-                          <span className="font-mono text-[11px] font-bold text-teal block mb-1">
-                            {step.step}
-                          </span>
-                          <div className="font-heading text-sm font-bold text-navy">
-                            {step.title}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-
-                    {/* Actions */}
-                    <div className="flex flex-wrap items-center gap-3 pt-2">
+              <span
+                aria-hidden="true"
+                className={`pointer-events-none absolute top-8 select-none font-display text-[10rem] font-extrabold leading-none tracking-tighter text-navy/[0.045] ${
+                  isReversed ? 'left-2' : 'right-2'
+                }`}
+              >
+                {service.number}
+              </span>
+              <div className="relative w-full px-[clamp(1.25rem,4vw,4.5rem)]">
+                <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
+                  <FadeUp className={`lg:col-span-5 ${isReversed ? 'lg:order-2' : ''}`}>
+                    <TiltCard maxTilt={4}>
                       <Link
                         to={service.href}
-                        className="inline-flex items-center gap-2 rounded-full bg-navy text-white px-5 py-2.5 font-body text-sm font-semibold hover:bg-midnight transition-colors"
+                        aria-label={`Explore ${service.title}`}
+                        className="group relative block aspect-[16/11] overflow-hidden rounded-[32px] border border-navy/10 bg-midnight shadow-[0_40px_80px_-38px_rgba(14,34,56,0.7)] ring-1 ring-white/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2 lg:aspect-[10/9]"
                       >
-                        Explore {service.title}
-                        <ArrowRight className="w-4 h-4" />
+                        <img
+                          src={imagery?.hero || service.image}
+                          alt={imagery?.heroAlt || service.title}
+                          loading="lazy"
+                          decoding="async"
+                          className="h-full w-full object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.07] motion-reduce:transform-none motion-reduce:transition-none"
+                        />
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,transparent_45%,rgba(14,34,56,0.78)_100%)] opacity-90 transition-opacity duration-500 group-hover:opacity-100 motion-reduce:transition-none"
+                        />
+                        <span className="absolute left-5 top-5 rounded-full bg-white/15 px-3.5 py-1.5 font-mono text-[11px] font-bold tracking-[0.18em] text-white ring-1 ring-white/30 backdrop-blur-md">
+                          {service.number}
+                        </span>
+                        <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-6 text-white">
+                          <span>
+                            <span className="block font-body text-[11px] font-semibold uppercase tracking-[0.18em] text-steel">
+                              {service.tagline}
+                            </span>
+                            <span className="mt-1 block font-display text-2xl font-bold tracking-[-0.02em]">
+                              {service.title}
+                            </span>
+                          </span>
+                          <span
+                            aria-hidden="true"
+                            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-navy transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:rotate-45 group-hover:bg-teal group-hover:text-white motion-reduce:transform-none motion-reduce:transition-none"
+                          >
+                            <ArrowUpRight className="h-5 w-5" />
+                          </span>
+                        </span>
                       </Link>
-                      <Link
-                        to="/contact"
-                        className="inline-flex items-center gap-2 rounded-full border border-navy/20 px-5 py-2.5 font-body text-sm font-semibold text-navy hover:bg-cloud transition-colors"
-                      >
-                        Start a Project
-                        <ArrowUpRight className="w-4 h-4" />
-                      </Link>
-                    </div>
+                    </TiltCard>
+
+                    {imagery && (
+                      <div className="mt-3 grid grid-cols-2 gap-3">
+                        {imagery.duo.map((frame) => (
+                          <div
+                            key={frame.alt}
+                            className="group relative aspect-[16/10] overflow-hidden rounded-[22px] border border-navy/10 bg-midnight shadow-[0_24px_48px_-28px_rgba(14,34,56,0.65)]"
+                          >
+                            <img
+                              src={frame.src}
+                              alt={frame.alt}
+                              loading="lazy"
+                              decoding="async"
+                              className="h-full w-full object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.08] motion-reduce:transform-none motion-reduce:transition-none"
+                            />
+                            <span
+                              aria-hidden="true"
+                              className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,rgba(14,34,56,0.45)_100%)] opacity-80 transition-opacity duration-500 group-hover:opacity-100 motion-reduce:transition-none"
+                            />
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </FadeUp>
+
+                  <div className={`lg:col-span-7 ${isReversed ? 'lg:order-1' : ''}`}>
+                    <FadeUp>
+                      <div className="flex flex-wrap items-center gap-3">
+                        <span className="font-mono text-sm font-bold tracking-[0.18em] text-teal">
+                          {service.number}
+                        </span>
+                        <span className="h-px w-10 bg-[linear-gradient(90deg,#146C7E,#A9CBDD)]" aria-hidden="true" />
+                        <span className="font-body text-xs font-semibold uppercase tracking-[0.18em] text-navy/70">
+                          {service.tagline}
+                        </span>
+                      </div>
+                      <LetterStream as="h2" className="mt-4 font-display text-3xl font-bold leading-[1.05] tracking-[-0.03em] text-navy sm:text-4xl lg:text-[2.75rem]">
+                        {service.title}
+                      </LetterStream>
+                      <p className="mt-4 max-w-2xl font-body text-base leading-relaxed text-navy/80 sm:text-lg">
+                        {service.fullDescription}
+                      </p>
+                    </FadeUp>
+
+                    <StaggerGroup className="mt-7 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                      {service.deliverables.map((item) => (
+                        <StaggerItem key={item} className="h-full">
+                          <div className="group flex h-full items-start gap-2.5 rounded-2xl border border-navy/[0.08] bg-white/80 px-4 py-3 font-body text-sm font-medium text-navy/90 shadow-[0_10px_28px_-22px_rgba(14,34,56,0.5)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:border-teal/40 motion-reduce:transform-none motion-reduce:transition-none">
+                            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-teal transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none" aria-hidden="true" />
+                            <span>{item}</span>
+                          </div>
+                        </StaggerItem>
+                      ))}
+                    </StaggerGroup>
+
+                    <StaggerGroup className="relative mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                      {service.process.map((step) => (
+                        <StaggerItem key={step.step} className="h-full">
+                          <div className="group h-full rounded-[20px] border border-steel/40 bg-cloud/80 p-4 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-teal/50 hover:bg-white hover:shadow-[0_20px_40px_-26px_rgba(29,53,80,0.6)] motion-reduce:transform-none motion-reduce:transition-none">
+                            <span className="mb-2.5 flex h-8 w-8 items-center justify-center rounded-lg bg-white font-mono text-[11px] font-bold text-teal shadow-[0_8px_18px_-10px_rgba(29,53,80,0.6)] transition-all duration-300 group-hover:bg-[linear-gradient(135deg,#146C7E,#1D3550)] group-hover:text-white motion-reduce:transition-none">
+                              {step.step}
+                            </span>
+                            <div className="font-display text-sm font-bold tracking-[-0.01em] text-navy">
+                              {step.title}
+                            </div>
+                          </div>
+                        </StaggerItem>
+                      ))}
+                    </StaggerGroup>
+
+                    <FadeUp delay={0.08} className="mt-8 flex flex-wrap items-center gap-3">
+                      <Magnetic>
+                        <Link
+                          to={service.href}
+                          className="group inline-flex min-h-[48px] items-center gap-2 rounded-full bg-[linear-gradient(135deg,#146C7E,#1D3550)] px-6 py-3 font-body text-sm font-semibold text-white shadow-[0_18px_40px_-18px_rgba(29,53,80,0.9)] transition-all duration-300 hover:shadow-[0_24px_48px_-18px_rgba(29,53,80,0.95)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2 active:scale-[0.98] motion-reduce:transition-none"
+                        >
+                          Explore {service.title}
+                          <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden="true" />
+                        </Link>
+                      </Magnetic>
+                      <Magnetic>
+                        <Link
+                          to="/contact"
+                          className="group inline-flex min-h-[48px] items-center gap-2 rounded-full border border-navy/20 bg-white/80 px-6 py-3 font-body text-sm font-semibold text-navy transition-all duration-300 hover:border-teal/60 hover:bg-cloud focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2 active:scale-[0.98] motion-reduce:transition-none"
+                        >
+                          Start Your Project
+                          <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none" aria-hidden="true" />
+                        </Link>
+                      </Magnetic>
+                    </FadeUp>
                   </div>
                 </div>
               </div>
@@ -181,15 +314,7 @@ const Services = () => {
         })}
       </div>
 
-      {/* FAQs */}
-      <section data-theme="light" className="py-16 sm:py-24 bg-cloud border-t border-navy/10">
-        <div className="max-w-4xl mx-auto px-5 sm:px-8">
-          <h2 className="font-heading text-3xl sm:text-4xl font-bold text-navy tracking-tight mb-8 text-center">
-            Frequently Asked Questions
-          </h2>
-          <Accordion items={FAQS} />
-        </div>
-      </section>
+      <FaqAccordion items={FAQS} eyebrow="Good to Know" title="Questions? Answered." />
 
       <FreeAuditCTA />
     </>

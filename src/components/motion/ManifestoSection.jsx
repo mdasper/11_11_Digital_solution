@@ -2,6 +2,37 @@ import { useEffect, useRef } from 'react';
 import { gsap } from '@/lib/gsap';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { MANIFESTO_DATA } from '@/data/manifesto';
+import { AmbientBackground, Eyebrow } from '@/components/home/premium';
+import webDesign from '@/assets/stock/web-design.jpg';
+import reelsFilming from '@/assets/stock/reels-filming.jpg';
+import studioCamera from '@/assets/stock/studio-camera.jpg';
+import teamMeeting from '@/assets/stock/team-meeting.jpg';
+import designDesk from '@/assets/stock/design-desk.jpg';
+import marketing from '@/assets/stock/marketing.jpg';
+
+/* Real photography in the inline pills, in segment order, replacing the
+   flat craft/SVG-style artwork that came from the data file. */
+const PILL_IMAGES = [webDesign, reelsFilming, studioCamera];
+
+const STRIP_PHOTOS = [
+  {
+    src: teamMeeting,
+    label: 'Planning together',
+    alt: 'Team planning a project around a table with laptops, seen from above',
+  },
+  {
+    src: designDesk,
+    label: 'Design with care',
+    alt: 'Designer desk seen from above with sketches, colour swatches and tools',
+  },
+  {
+    src: marketing,
+    label: 'Ads that work',
+    alt: 'Online marketing campaign being reviewed on a tablet',
+  },
+];
+
+const HIGHLIGHT_WORDS = new Set(['great', 'noticed,', 'customers.']);
 
 export default function ManifestoSection() {
   const sectionRef = useRef(null);
@@ -13,32 +44,34 @@ export default function ManifestoSection() {
 
     const ctx = gsap.context(() => {
       const words = statementRef.current.querySelectorAll('.manifesto-word');
+      const highlights = statementRef.current.querySelectorAll('.manifesto-word-highlight');
       const pills = statementRef.current.querySelectorAll('.manifesto-pill');
 
-      gsap.set(words, { color: '#A8C4DB' });
-      gsap.set(pills, { width: '1.2rem', opacity: 0.65 });
+      gsap.set(words, { color: 'rgba(159,179,200,0.55)' });
+      gsap.set(pills, { width: '1.4rem', opacity: 0.5, rotate: -4 });
 
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: sectionRef.current,
-          start: 'top 75%',
+          start: 'top 78%',
           end: 'bottom 55%',
           scrub: 0.8,
         },
       });
 
-      tl.to(words, {
-        color: '#2C3E5D',
-        stagger: 0.04,
-        ease: 'none',
-      }, 0);
-
-      tl.to(pills, {
-        width: '4.5rem',
-        opacity: 1,
-        stagger: 0.15,
-        ease: 'power2.out',
-      }, 0.08);
+      tl.to(words, { color: '#0E2238', stagger: 0.035, ease: 'none' }, 0);
+      tl.to(highlights, { color: '#146C7E', stagger: 0.035, ease: 'none' }, 0.02);
+      tl.to(
+        pills,
+        {
+          width: window.innerWidth < 640 ? '5rem' : '7.5rem',
+          opacity: 1,
+          rotate: 0,
+          stagger: 0.15,
+          ease: 'power2.out',
+        },
+        0.06
+      );
     }, sectionRef);
 
     return () => ctx.revert();
@@ -48,65 +81,84 @@ export default function ManifestoSection() {
     <section
       ref={sectionRef}
       data-theme="light"
-      className="relative bg-surface pt-16 pb-20 sm:pt-24 sm:pb-28 md:pt-28 md:pb-32 overflow-x-clip"
+      className="relative overflow-x-clip bg-gradient-to-b from-white via-cloud/60 to-white pb-24 pt-20 sm:pb-32 sm:pt-28 md:pb-36"
     >
-      {/* Curved top transition edge */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-6 left-0 right-0 h-8 rounded-t-[2rem] sm:rounded-t-[3rem] bg-surface"
-      />
-
-      <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12">
-        <div className="mb-6 sm:mb-8">
-          <span className="inline-flex items-center gap-2 rounded-full border border-steel/40 bg-cloud px-4 py-1.5 font-body text-xs font-semibold uppercase tracking-[0.18em] text-teal">
-            <span className="h-1.5 w-1.5 rounded-full bg-teal" />
-            {MANIFESTO_DATA.eyebrow}
-          </span>
+      <AmbientBackground variant="light" />
+      <div className="relative w-full px-[clamp(1.25rem,4vw,4.5rem)]">
+        <div className="mb-8 sm:mb-10">
+          <Eyebrow>{MANIFESTO_DATA.eyebrow}</Eyebrow>
         </div>
 
-        {/* Accessible single sentence for screen readers */}
         <p className="sr-only">{MANIFESTO_DATA.fullSentence}</p>
 
-        {/* Visual scrubbed statement */}
         <div
           ref={statementRef}
           aria-hidden="true"
-          className="font-heading text-2xl sm:text-4xl md:text-5xl lg:text-[3.35rem] font-bold leading-[1.22] tracking-tight"
+          className="font-display text-[1.7rem] font-extrabold leading-[1.28] tracking-[-0.02em] sm:text-4xl sm:leading-[1.24] md:text-5xl lg:text-[3.6rem]"
         >
           {MANIFESTO_DATA.segments.map((segment, segIdx) => {
             if (segment.type === 'pill') {
+              const pillIdx = MANIFESTO_DATA.segments
+                .slice(0, segIdx)
+                .filter((seg) => seg.type === 'pill').length;
               return (
                 <span
                   key={`pill-${segIdx}`}
-                  className="manifesto-pill inline-flex align-middle mx-2 sm:mx-3 h-7 sm:h-10 md:h-12 w-12 sm:w-18 rounded-full overflow-hidden border border-steel/40 shadow-sm bg-cloud"
+                  className="manifesto-pill mx-2 inline-flex h-10 w-20 align-middle overflow-hidden rounded-full bg-cloud shadow-[0_14px_32px_-12px_rgba(29,53,80,0.55)] ring-1 ring-navy/10 sm:mx-3 sm:h-14 sm:w-[7.5rem] md:h-16"
                 >
                   <img
-                    src={segment.src}
+                    src={PILL_IMAGES[pillIdx] || segment.image}
                     alt=""
                     loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover"
                   />
                 </span>
               );
             }
-
-            const words = segment.value.split(' ');
             return (
               <span key={`text-${segIdx}`}>
-                {words.map((word, wordIdx) => (
-                  <span key={`${segIdx}-${wordIdx}`}>
-                    <span
-                      className={`manifesto-word inline-block transition-colors duration-150 ${
-                        reducedMotion ? 'text-navy' : 'text-steel'
-                      }`}
-                    >
-                      {word}
-                    </span>{' '}
-                  </span>
-                ))}
+                {segment.value.split(' ').map((word, wordIdx) => {
+                  const isHighlight = HIGHLIGHT_WORDS.has(word.toLowerCase());
+                  return (
+                    <span key={`${segIdx}-${wordIdx}`}>
+                      <span
+                        className={`manifesto-word inline-block ${
+                          isHighlight ? 'manifesto-word-highlight' : ''
+                        } ${reducedMotion ? (isHighlight ? 'text-teal' : 'text-midnight') : ''}`}
+                      >
+                        {word}
+                      </span>{' '}
+                    </span>
+                  );
+                })}
               </span>
             );
           })}
+        </div>
+
+        {/* Supporting photo strip */}
+        <div className="mt-14 grid grid-cols-1 gap-4 sm:mt-16 sm:grid-cols-3 sm:gap-5">
+          {STRIP_PHOTOS.map((photo, i) => (
+            <figure
+              key={photo.label}
+              className={`group relative aspect-[16/10] overflow-hidden rounded-[24px] bg-midnight ring-1 ring-navy/10 shadow-[0_26px_52px_-24px_rgba(14,34,56,0.55)] sm:aspect-[4/3] ${
+                i === 1 ? 'sm:-translate-y-4' : ''
+              }`}
+            >
+              <img
+                src={photo.src}
+                alt={photo.alt}
+                loading="lazy"
+                decoding="async"
+                className="h-full w-full object-cover transition-transform duration-[1100ms] ease-out motion-safe:group-hover:scale-110"
+              />
+              <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-midnight/80 via-transparent to-transparent" />
+              <figcaption className="absolute bottom-3.5 left-3.5 rounded-full bg-midnight/55 px-3 py-1 font-body text-[10px] font-bold uppercase tracking-[0.18em] text-steel backdrop-blur-md">
+                {photo.label}
+              </figcaption>
+            </figure>
+          ))}
         </div>
       </div>
     </section>

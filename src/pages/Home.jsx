@@ -13,23 +13,29 @@ const ProcessSection = lazy(() => import('@/components/motion/ProcessSection'));
 const TestimonialsCarousel = lazy(() => import('@/components/motion/TestimonialsCarousel'));
 const FreeAuditCTA = lazy(() => import('@/components/motion/FreeAuditCTA'));
 
+/* Reserved-height placeholder with a soft brand shimmer while a section loads. */
 const SectionFallback = ({ minHeight = 'min-h-[320px]' }) => (
-  <div className={`${minHeight} w-full bg-surface`} aria-hidden="true" />
+  <div
+    className={`${minHeight} relative w-full overflow-hidden bg-gradient-to-b from-cloud to-white`}
+    aria-hidden="true"
+  >
+    <div className="absolute inset-0 animate-pulse bg-[radial-gradient(ellipse_55%_60%_at_50%_40%,rgba(159,179,200,0.35),transparent_70%)]" />
+  </div>
 );
 
 const Home = () => {
   return (
     <>
       <Helmet>
-        <title>11 11 Digital Solutions | Websites, Marketing and Reels</title>
+        <title>11 11 Digital Solutions | Websites, Ads and Videos That Grow Your Business</title>
         <meta
           name="description"
-          content="11 11 Digital Solutions builds custom websites, targeted digital marketing, and short-form reels for growing businesses."
+          content="We build websites that bring you customers, run ads that reach the right people, and make short videos people actually watch."
         />
       </Helmet>
 
-      <div className="relative">
-        {/* 02 Hero Section (Eager) */}
+      <div className="relative overflow-x-clip">
+        {/* Hero (eager) */}
         <section id="section-hero">
           <HeroSection />
         </section>

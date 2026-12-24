@@ -1,139 +1,217 @@
-import React, { useEffect, useState } from 'react';
-import { ChevronLeft, ChevronRight, ChevronDown, Quote } from 'lucide-react';
+import React, { useCallback, useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ChevronLeft, ChevronRight, ChevronDown, Quote, Star } from 'lucide-react';
 import { TESTIMONIALS } from '@/data/testimonials';
+import { useReducedMotion } from '@/hooks/useReducedMotion';
+import { AmbientBackground, Eyebrow, GRADIENT_TEXT, CARD_SHADOW } from '@/components/home/premium';
+import { FadeUp } from '@/components/motion/FadeUp';
+import { LetterStream } from '@/components/motion/LetterStream';
+import { EASE } from '@/lib/motion';
+import consultantImg from '@/assets/stock/consultant.jpg';
+import handshakeImg from '@/assets/stock/handshake.jpg';
 
 export const TestimonialsCarousel = () => {
   const verified = TESTIMONIALS.filter((t) => !t.isPlaceholder);
   const [activeIndex, setActiveIndex] = useState(0);
   const [expanded, setExpanded] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const [direction, setDirection] = useState(1);
+  const reducedMotion = useReducedMotion();
 
   const hasMultiple = verified.length > 1;
   const current = verified[activeIndex] || verified[0];
 
-  useEffect(() => {
-    if (!hasMultiple) return;
-    const timer = setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % verified.length);
+  const goTo = useCallback(
+    (next, dir = 1) => {
+      setDirection(dir);
+      setActiveIndex(((next % verified.length) + verified.length) % verified.length);
       setExpanded(false);
-    }, 7000);
+    },
+    [verified.length]
+  );
+
+  useEffect(() => {
+    if (!hasMultiple || paused || reducedMotion) return;
+    const timer = setInterval(() => goTo(activeIndex + 1, 1), 7000);
     return () => clearInterval(timer);
-  }, [hasMultiple, verified.length]);
+  }, [hasMultiple, paused, reducedMotion, activeIndex, goTo]);
 
   if (!current) return null;
-
-  const handlePrev = () => {
-    setActiveIndex((prev) => (prev - 1 + verified.length) % verified.length);
-    setExpanded(false);
-  };
-
-  const handleNext = () => {
-    setActiveIndex((prev) => (prev + 1) % verified.length);
-    setExpanded(false);
-  };
 
   return (
     <section
       data-theme="light"
-      className="py-20 sm:py-28 bg-cloud relative overflow-hidden"
+      className="relative overflow-x-clip bg-gradient-to-b from-white via-cloud to-white py-20 sm:py-28"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
     >
-      <div className="max-w-5xl mx-auto px-5 sm:px-8 lg:px-12">
-        <div className="mb-10 sm:mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-steel/50 bg-white px-4 py-1.5 font-body text-xs font-semibold uppercase tracking-[0.18em] text-teal mb-4">
-              <span className="h-1.5 w-1.5 rounded-full bg-teal" />
-              Client Story
-            </span>
-            <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-navy tracking-tight">
-              Trusted by real founders.
-            </h2>
-          </div>
+      <AmbientBackground variant="light" />
+      <div className="relative w-full px-[clamp(1.25rem,4vw,4.5rem)]">
+        <div className="mb-10 flex flex-col justify-between gap-5 sm:mb-12 sm:flex-row sm:items-end">
+          <FadeUp>
+            <Eyebrow className="mb-4">Client Stories</Eyebrow>
+            <LetterStream as="h2" className="font-display text-3xl font-extrabold tracking-[-0.025em] text-midnight sm:text-4xl md:text-5xl">
+              Loved by <span className={GRADIENT_TEXT}>real business owners.</span>
+            </LetterStream>
+          </FadeUp>
 
           {hasMultiple && (
             <div className="flex items-center gap-2">
               <button
                 type="button"
-                onClick={handlePrev}
+                onClick={() => goTo(activeIndex - 1, -1)}
                 aria-label="Previous testimonial"
-                className="w-10 h-10 rounded-full border border-navy/15 bg-white text-navy flex items-center justify-center hover:bg-navy hover:text-white transition-colors"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-navy/15 bg-white text-navy shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-navy hover:text-white"
               >
-                <ChevronLeft className="w-4 h-4" />
+                <ChevronLeft className="h-4 w-4" />
               </button>
               <button
                 type="button"
-                onClick={handleNext}
+                onClick={() => goTo(activeIndex + 1, 1)}
                 aria-label="Next testimonial"
-                className="w-10 h-10 rounded-full border border-navy/15 bg-white text-navy flex items-center justify-center hover:bg-navy hover:text-white transition-colors"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-navy/15 bg-white text-navy shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-navy hover:text-white"
               >
-                <ChevronRight className="w-4 h-4" />
+                <ChevronRight className="h-4 w-4" />
               </button>
             </div>
           )}
         </div>
 
-        {/* Editorial Quote Card */}
-        <article className="rounded-3xl bg-white border border-navy/10 p-7 sm:p-10 md:p-12 shadow-sm">
-          <div className="flex items-center justify-between gap-4 mb-6">
-            <Quote className="w-9 h-9 text-teal/60" aria-hidden="true" />
-            <span className="rounded-full bg-cloud border border-steel/40 px-3.5 py-1 font-body text-xs font-semibold uppercase tracking-wider text-teal">
-              {current.serviceTag}
-            </span>
-          </div>
-
-          <blockquote className="font-heading text-xl sm:text-2xl md:text-3xl font-semibold text-navy leading-snug tracking-tight mb-6">
-            “{expanded ? current.quote : current.shortQuote}”
-          </blockquote>
-
-          {current.quote && current.quote !== current.shortQuote && (
-            <button
-              type="button"
-              onClick={() => setExpanded((prev) => !prev)}
-              aria-expanded={expanded}
-              className="inline-flex items-center gap-1.5 font-body text-sm font-semibold text-teal hover:text-navy transition-colors mb-8"
-            >
-              <span>{expanded ? 'Show less' : 'Read full story'}</span>
-              <ChevronDown
-                className={`w-4 h-4 transition-transform duration-300 ${
-                  expanded ? 'rotate-180' : ''
-                }`}
-              />
-            </button>
-          )}
-
-          <div className="pt-6 border-t border-navy/10 flex items-center gap-4">
-            {current.clientImage && (
+        <div className="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-[0.82fr_1.18fr] lg:gap-6">
+          {/* Supporting imagery — illustrative only, not the quoted client */}
+          <FadeUp y={32} className="h-full">
+            <figure className="relative h-full min-h-[240px] overflow-hidden rounded-[30px] shadow-[0_36px_80px_-36px_rgba(14,34,56,0.65)] ring-1 ring-navy/10">
               <img
-                src={current.clientImage}
-                alt={current.company}
+                src={consultantImg}
+                alt="A consultant discussing a digital project at a desk"
                 loading="lazy"
-                className="w-12 h-12 rounded-full object-contain bg-cloud border border-steel/30 p-1"
+                decoding="async"
+                className="absolute inset-0 h-full w-full object-cover object-center"
               />
-            )}
-            <div>
-              <div className="font-heading text-base sm:text-lg font-bold text-navy">
-                {current.name}
-              </div>
-              <div className="font-body text-sm text-navy/70">
-                {current.role}, {current.company}
-              </div>
-            </div>
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-[linear-gradient(200deg,rgba(20,108,126,0.08)_0%,transparent_42%,rgba(10,26,44,0.78)_100%)]"
+              />
+              <img
+                src={handshakeImg}
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+                decoding="async"
+                className="absolute bottom-20 right-5 hidden aspect-[4/3] w-32 rotate-3 rounded-2xl border-2 border-white/85 object-cover shadow-[0_24px_48px_-20px_rgba(0,0,0,0.75)] sm:block lg:w-36"
+              />
+              <figcaption className="absolute inset-x-0 bottom-0 flex flex-wrap items-center gap-2 p-5 sm:p-6">
+                {['Websites', 'Marketing', 'Reels'].map((label) => (
+                  <span
+                    key={label}
+                    className="rounded-full border border-white/35 bg-midnight/45 px-3 py-1 font-body text-[11px] font-bold uppercase tracking-[0.14em] text-white backdrop-blur-md"
+                  >
+                    {label}
+                  </span>
+                ))}
+              </figcaption>
+              {/* Fixed aspect on mobile so the panel never collapses or shifts */}
+              <span aria-hidden="true" className="block aspect-[16/10] lg:hidden" />
+            </figure>
+          </FadeUp>
+
+        <FadeUp y={32} className="h-full">
+          {/* Gradient border shell */}
+          <div className={`relative h-full rounded-[30px] bg-gradient-to-br from-steel/70 via-white to-teal/50 p-px ${CARD_SHADOW}`}>
+            <article className="relative h-full overflow-hidden rounded-[29px] bg-white/95 p-7 backdrop-blur-md sm:p-10 md:p-12">
+              <Quote
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-4 -top-4 h-36 w-36 rotate-12 text-cloud"
+              />
+              <AnimatePresence mode="wait" custom={direction}>
+                <motion.div
+                  key={current.id}
+                  custom={direction}
+                  initial={reducedMotion ? false : { opacity: 0, x: 44 * direction, filter: 'blur(4px)' }}
+                  animate={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
+                  exit={reducedMotion ? undefined : { opacity: 0, x: -44 * direction, filter: 'blur(4px)' }}
+                  transition={{ duration: 0.5, ease: EASE.out }}
+                  className="relative"
+                >
+                  <div className="mb-7 flex flex-wrap items-center justify-between gap-4">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-teal to-navy text-white shadow-[0_14px_30px_-10px_rgba(29,53,80,0.7)]">
+                      <Quote className="h-5 w-5 fill-white" aria-hidden="true" />
+                    </span>
+                    <span className="rounded-full border border-steel/50 bg-cloud px-3.5 py-1 font-body text-[11px] font-bold uppercase tracking-[0.16em] text-teal">
+                      {current.serviceTag}
+                    </span>
+                  </div>
+
+                  {current.rating > 0 && (
+                    <div className="mb-5 flex gap-1" aria-label={`Rated ${current.rating} out of 5`}>
+                      {Array.from({ length: current.rating }).map((_, i) => (
+                        <Star key={i} className="h-[18px] w-[18px] fill-teal text-teal" aria-hidden="true" />
+                      ))}
+                    </div>
+                  )}
+
+                  <blockquote className="mb-6 font-display text-xl font-bold leading-snug tracking-tight text-navy sm:text-2xl md:text-[1.85rem] md:leading-[1.35]">
+                    “{expanded ? current.quote : current.shortQuote}”
+                  </blockquote>
+
+                  {current.quote && current.quote !== current.shortQuote && (
+                    <button
+                      type="button"
+                      onClick={() => setExpanded((prev) => !prev)}
+                      aria-expanded={expanded}
+                      className="group mb-8 inline-flex items-center gap-1.5 font-body text-sm font-bold text-teal transition-colors hover:text-navy"
+                    >
+                      <span>{expanded ? 'Show less' : 'Read the full story'}</span>
+                      <ChevronDown
+                        className={`h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5 ${expanded ? 'rotate-180' : ''}`}
+                      />
+                    </button>
+                  )}
+
+                  <div className="flex items-center gap-4 border-t border-navy/10 pt-6">
+                    {current.clientImage && (
+                      <img
+                        src={current.clientImage}
+                        alt={current.company}
+                        loading="lazy"
+                        className="h-14 w-14 rounded-full border border-steel/40 bg-cloud object-contain p-1.5 shadow-sm"
+                      />
+                    )}
+                    <div>
+                      <div className="font-display text-base font-extrabold text-navy sm:text-lg">
+                        {current.name}
+                      </div>
+                      <div className="font-body text-sm text-navy/70">
+                        {current.role}, {current.company}
+                      </div>
+                    </div>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+            </article>
           </div>
-        </article>
+        </FadeUp>
+        </div>
 
         {hasMultiple && (
-          <div className="flex justify-center gap-2 mt-6">
+          <div className="mt-7 flex justify-center gap-2">
             {verified.map((item, idx) => (
               <button
                 key={item.id}
                 type="button"
                 aria-label={`View testimonial ${idx + 1}`}
-                onClick={() => {
-                  setActiveIndex(idx);
-                  setExpanded(false);
-                }}
-                className={`h-2 rounded-full transition-all ${
-                  idx === activeIndex ? 'w-6 bg-navy' : 'w-2 bg-steel'
-                }`}
-              />
+                aria-current={idx === activeIndex}
+                onClick={() => goTo(idx, idx > activeIndex ? 1 : -1)}
+                className="py-1.5"
+              >
+                <span
+                  className={`block h-2 rounded-full transition-all duration-500 ${
+                    idx === activeIndex ? 'w-8 bg-gradient-to-r from-teal to-navy' : 'w-2 bg-steel hover:bg-teal/60'
+                  }`}
+                />
+              </button>
             ))}
           </div>
         )}

@@ -1,13 +1,13 @@
 export const EDITING_DATA = {
   hero: {
     eyebrow: 'Video Editing',
-    title: 'Clean cuts, balanced colour, and sharp pacing.',
+    title: 'Send us footage. Get back a finished film.',
     intro:
-      'We turn raw footage into polished brand films, YouTube episodes, and commercial edits with DaVinci Resolve grading and sound design.',
+      'We turn your raw videos into polished brand films, YouTube episodes and ads, with rich colour and clean, balanced sound.',
   },
   timelineTracks: [
-    { label: 'Video A', clips: ['Intro Hook', 'Main Story', 'B-Roll Cut', 'Outro'] },
-    { label: 'Colour & Grade', clips: ['LOG -> Rec.709', 'Skin Tone Balance', 'Film Look'] },
-    { label: 'Audio & SFX', clips: ['Dialogue Clean', 'Ambient Bed', 'Transition SFX'] },
+    { label: 'Video', clips: ['Strong Start', 'Main Story', 'Extra Shots', 'Ending'] },
+    { label: 'Colour', clips: ['Flat to Rich', 'Natural Skin', 'Film Look'] },
+    { label: 'Sound', clips: ['Clear Voices', 'Background Music', 'Sound Effects'] },
   ],
 };

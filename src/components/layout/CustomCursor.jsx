@@ -72,8 +72,8 @@ export const CustomCursor = () => {
             y: ringY,
             width: cursorText ? 80 : isPointer ? 56 : 36,
             height: cursorText ? 80 : isPointer ? 56 : 36,
-            backgroundColor: cursorText ? '#507F91' : isPointer ? 'rgba(80, 127, 145, 0.15)' : 'transparent',
-            border: cursorText ? 'none' : '1.5px solid rgba(80, 127, 145, 0.5)',
+            backgroundColor: cursorText ? '#146C7E' : isPointer ? 'rgba(27, 154, 170, 0.15)' : 'transparent',
+            border: cursorText ? 'none' : '1.5px solid rgba(27, 154, 170, 0.5)',
             backdropFilter: cursorText ? 'blur(4px)' : 'none',
         }}>
         {cursorText && (<span className="text-[11px] font-bold uppercase tracking-wider text-white">

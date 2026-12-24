@@ -1,23 +1,59 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { Link } from 'react-router-dom';
-import { CheckCircle2, ArrowRight, X } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { Play, X } from 'lucide-react';
 import { REELS_DATA } from '@/data/reels';
+import { SERVICES } from '@/data/services';
 import { PRICING_PACKAGES } from '@/data/packages';
+import { FAQS } from '@/data/faqs';
 import { PageHero } from '@/components/layout/PageHero';
 import { FreeAuditCTA } from '@/components/motion/FreeAuditCTA';
+import { StaggerGroup, StaggerItem } from '@/components/motion/StaggerGroup';
+import { TiltCard } from '@/components/motion/TiltCard';
+import {
+  DeliverablesBento,
+  FaqAccordion,
+  PackageCards,
+  ProcessSteps,
+  SectionHeader,
+} from '@/components/services/ServiceDetailSections';
+import { EASE } from '@/lib/motion';
+import { useReducedMotion } from '@/hooks/useReducedMotion';
+import reelsFilmingImg from '@/assets/stock/reels-filming.jpg';
+import podcastReelsImg from '@/assets/stock/podcast-reels.jpg';
+import studioCameraImg from '@/assets/stock/studio-camera.jpg';
+import clapperboardImg from '@/assets/stock/clapperboard.jpg';
+
+/* Real production photography for the phone frames, in sample order. */
+const SAMPLE_POSTERS = [podcastReelsImg, reelsFilmingImg, studioCameraImg];
+const samplePoster = (sample, idx) => SAMPLE_POSTERS[idx % SAMPLE_POSTERS.length] || sample.poster;
 
 const Reels = () => {
   const [selectedSample, setSelectedSample] = useState(null);
-  const reelsPackages = PRICING_PACKAGES.reels || [];
+  const reduced = useReducedMotion();
+  const service = SERVICES.find((s) => s.id === 'reels');
+  const faqs = FAQS.filter((f) => ['faq-8', 'faq-7', 'faq-6', 'faq-2'].includes(f.id));
+
+  useEffect(() => {
+    if (!selectedSample) return;
+    if (window.lenis && typeof window.lenis.stop === 'function') window.lenis.stop();
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setSelectedSample(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      if (window.lenis && typeof window.lenis.start === 'function') window.lenis.start();
+    };
+  }, [selectedSample]);
 
   return (
     <>
       <Helmet>
-        <title>Reels Production | 11 11 Digital Solutions</title>
+        <title>Short Videos People Actually Watch | 11 11 Digital Solutions</title>
         <meta
           name="description"
-          content="Short-form 9:16 vertical reels production for brands."
+          content="We plan, film and edit reels with a strong start, so people stop, watch and remember your brand."
         />
       </Helmet>
 
@@ -31,140 +67,172 @@ const Reels = () => {
         title={REELS_DATA.hero.title}
         intro={REELS_DATA.hero.intro}
         shape="orbit"
+        image={reelsFilmingImg}
+        imageAlt="Film crew shooting vertical reels content on set"
+        imageCaption="Plan · Film · Post"
       />
 
-      {/* Phone Frames Row */}
-      <section data-theme="dark" className="py-16 sm:py-24 bg-midnight text-white">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12">
-          <div className="max-w-2xl mb-12">
-            <span className="font-body text-xs font-semibold uppercase tracking-[0.18em] text-steel block mb-3">
-              Vertical Formats
-            </span>
-            <h2 className="font-heading text-3xl sm:text-4xl font-bold tracking-tight">
-              Tap any frame to preview.
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8">
-            {REELS_DATA.samples.map((sample, idx) => (
-              <button
-                key={sample.id}
-                type="button"
-                onClick={() => setSelectedSample(sample)}
-                className={`group text-left rounded-[2rem] border border-steel/25 bg-navy/60 p-3 shadow-xl transition-transform duration-300 hover:-translate-y-2 ${
-                  idx === 1 ? 'sm:translate-y-4' : ''
-                }`}
-              >
-                <div className="aspect-[9/16] rounded-[1.5rem] overflow-hidden bg-midnight relative">
-                  <img
-                    src={sample.poster}
-                    alt={sample.title}
-                    loading="lazy"
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-midnight/90 via-transparent to-transparent flex flex-col justify-end p-5">
-                    <span className="text-[11px] font-mono uppercase tracking-wider text-steel">
-                      {sample.format}
-                    </span>
-                    <span className="font-heading text-xl font-bold text-white">
-                      {sample.title}
-                    </span>
-                  </div>
-                </div>
-              </button>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Enlarged Modal */}
-      {selectedSample && (
+      {/* Phone frames */}
+      <section data-theme="dark" className="relative overflow-hidden bg-midnight py-16 text-white sm:py-24">
+        <img
+          src={clapperboardImg}
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          decoding="async"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20"
+        />
         <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={selectedSample.title}
-          className="fixed inset-0 z-50 bg-midnight/90 backdrop-blur-md flex items-center justify-center p-4"
-          onClick={() => setSelectedSample(null)}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(10,25,42,0.94)_0%,rgba(14,34,56,0.84)_55%,rgba(10,25,42,0.96)_100%)]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 top-0 h-80 w-[44rem] max-w-none -translate-x-1/2 rounded-full bg-teal/20 blur-3xl"
+        />
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-6 top-10 select-none font-display text-[9rem] font-extrabold leading-none tracking-tighter text-white/[0.04]"
         >
-          <div
-            className="relative max-w-sm w-full rounded-[2rem] bg-navy border border-steel/30 p-4 shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              type="button"
-              onClick={() => setSelectedSample(null)}
-              aria-label="Close preview"
-              className="absolute top-6 right-6 z-10 w-10 h-10 rounded-full bg-midnight/80 text-white flex items-center justify-center hover:bg-teal transition-colors"
-            >
-              <X className="w-5 h-5" />
-            </button>
-            <div className="aspect-[9/16] rounded-[1.5rem] overflow-hidden bg-midnight">
-              <img
-                src={selectedSample.poster}
-                alt={selectedSample.title}
-                className="w-full h-full object-cover"
-              />
-            </div>
-            <div className="pt-4 px-2">
-              <div className="text-xs font-mono text-steel">{selectedSample.format}</div>
-              <div className="font-heading text-xl font-bold text-white">{selectedSample.title}</div>
-            </div>
-          </div>
-        </div>
-      )}
+          9:16
+        </span>
+        <div className="relative w-full px-[clamp(1.25rem,4vw,4.5rem)]">
+          <SectionHeader eyebrow="Made for Phones" title="Tap any video to see it bigger." dark />
 
-      {/* Packages */}
-      <section data-theme="light" className="py-16 sm:py-24 bg-cloud">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12">
-          <h2 className="font-heading text-3xl sm:text-4xl font-bold text-navy tracking-tight mb-10">
-            Reels Packages
-          </h2>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {reelsPackages.map((pkg) => (
-              <article
-                key={pkg.id}
-                className={`rounded-3xl border p-7 flex flex-col justify-between gap-6 ${
-                  pkg.isPopular
-                    ? 'bg-navy text-white border-navy shadow-xl'
-                    : 'bg-white text-navy border-navy/10 shadow-sm'
-                }`}
-              >
-                <div className="space-y-4">
-                  <h3 className="font-heading text-2xl font-bold">{pkg.name}</h3>
-                  <div className="font-heading text-3xl font-extrabold">
-                    ₹{pkg.priceINR.toLocaleString('en-IN')}
-                    {pkg.period ? <span className="text-sm font-normal opacity-75"> / {pkg.period}</span> : null}
-                  </div>
-                  <p className={`font-body text-sm ${pkg.isPopular ? 'text-steel' : 'text-navy/75'}`}>
-                    {pkg.tagline}
-                  </p>
-                  <ul className="space-y-2 pt-2">
-                    {pkg.features.map((feat) => (
-                      <li key={feat} className="flex items-start gap-2 text-sm font-body">
-                        <CheckCircle2 className={`w-4 h-4 shrink-0 mt-0.5 ${pkg.isPopular ? 'text-steel' : 'text-teal'}`} />
-                        <span>{feat}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <Link
-                  to={`/contact?package=${pkg.id}`}
-                  className={`inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 font-body text-sm font-semibold transition-colors ${
-                    pkg.isPopular
-                      ? 'bg-white text-navy hover:bg-cloud'
-                      : 'bg-navy text-white hover:bg-midnight'
-                  }`}
-                >
-                  {pkg.ctaText || `Choose ${pkg.name}`}
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </article>
+          <StaggerGroup className="grid grid-cols-1 gap-6 sm:grid-cols-3 sm:gap-8">
+            {REELS_DATA.samples.map((sample, idx) => (
+              <StaggerItem key={sample.id} className={idx === 1 ? 'sm:mt-10' : ''}>
+                <TiltCard maxTilt={5}>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedSample(sample)}
+                    aria-label={`Preview ${sample.title}`}
+                    aria-haspopup="dialog"
+                    className="group block w-full rounded-[2.2rem] border border-steel/25 bg-navy/60 p-3 text-left shadow-[0_40px_84px_-38px_rgba(0,0,0,0.9)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-2 hover:border-steel/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-steel focus-visible:ring-offset-2 focus-visible:ring-offset-midnight active:scale-[0.99] motion-reduce:transform-none motion-reduce:transition-none"
+                  >
+                    <span className="relative block aspect-[9/16] overflow-hidden rounded-[1.7rem] bg-midnight">
+                      <img
+                        src={samplePoster(sample, idx)}
+                        alt={sample.title}
+                        loading="lazy"
+                        className="h-full w-full object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.08] motion-reduce:transform-none motion-reduce:transition-none"
+                      />
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(14,34,56,0.25)_0%,transparent_35%,transparent_50%,rgba(14,34,56,0.92)_100%)]"
+                      />
+                      <span
+                        aria-hidden="true"
+                        className="absolute left-1/2 top-3 h-[22px] w-24 -translate-x-1/2 rounded-full bg-black/85 ring-1 ring-white/15"
+                      />
+                      <span
+                        aria-hidden="true"
+                        className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 scale-90 items-center justify-center rounded-full bg-white/15 text-white opacity-0 ring-1 ring-white/40 backdrop-blur-md transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-100 group-hover:opacity-100 motion-reduce:transform-none motion-reduce:opacity-100 motion-reduce:transition-none"
+                      >
+                        <Play className="ml-1 h-6 w-6 fill-current" />
+                      </span>
+                      <span className="absolute inset-x-0 bottom-0 flex flex-col p-5">
+                        <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-steel">
+                          {sample.format}
+                        </span>
+                        <span className="mt-1 font-display text-xl font-bold tracking-[-0.02em] text-white">
+                          {sample.title}
+                        </span>
+                      </span>
+                    </span>
+                  </button>
+                </TiltCard>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGroup>
         </div>
       </section>
+
+      {/* Enlarged preview */}
+      <AnimatePresence>
+        {selectedSample && (
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label={selectedSample.title}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: reduced ? 0 : 0.3 }}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-midnight/90 p-4 backdrop-blur-md"
+            onClick={() => setSelectedSample(null)}
+          >
+            <motion.div
+              initial={reduced ? false : { opacity: 0, y: 40, scale: 0.94 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={reduced ? { opacity: 0 } : { opacity: 0, y: 28, scale: 0.96 }}
+              transition={{ duration: reduced ? 0 : 0.45, ease: EASE.out }}
+              className="relative w-full max-w-sm rounded-[2.2rem] border border-steel/30 bg-navy p-4 shadow-[0_48px_100px_-40px_rgba(0,0,0,0.95)]"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                type="button"
+                onClick={() => setSelectedSample(null)}
+                aria-label="Close preview"
+                className="absolute right-6 top-6 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-midnight/80 text-white ring-1 ring-white/25 backdrop-blur-md transition-all duration-300 hover:rotate-90 hover:bg-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white active:scale-95 motion-reduce:transform-none motion-reduce:transition-none"
+              >
+                <X className="h-5 w-5" aria-hidden="true" />
+              </button>
+              <div className="relative aspect-[9/16] overflow-hidden rounded-[1.7rem] bg-midnight">
+                <img
+                  src={samplePoster(
+                    selectedSample,
+                    Math.max(0, REELS_DATA.samples.findIndex((item) => item.id === selectedSample.id))
+                  )}
+                  alt={selectedSample.title}
+                  className="h-full w-full object-cover"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,rgba(14,34,56,0.85)_100%)]"
+                />
+                <span
+                  aria-hidden="true"
+                  className="absolute left-1/2 top-3 h-[22px] w-24 -translate-x-1/2 rounded-full bg-black/85 ring-1 ring-white/15"
+                />
+              </div>
+              <div className="px-2 pb-1 pt-4">
+                <div className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-steel">
+                  {selectedSample.format}
+                </div>
+                <div className="mt-1 font-display text-xl font-bold tracking-[-0.02em] text-white">
+                  {selectedSample.title}
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <DeliverablesBento
+        items={service?.deliverables || []}
+        eyebrow="What You Get"
+        title="All of this comes with your reels."
+        image={podcastReelsImg}
+        imageAlt="Creator recording short-form video with a studio microphone"
+      />
+
+      <ProcessSteps
+        steps={service?.process || []}
+        eyebrow="How We Work"
+        title={service?.tagline || 'Short videos people actually watch'}
+        dark
+        image={studioCameraImg}
+      />
+
+      <PackageCards
+        packages={PRICING_PACKAGES.reels || []}
+        eyebrow="Simple Pricing"
+        title="Reels plans and prices"
+        popularLabel="Most Popular"
+      />
+
+      <FaqAccordion items={faqs} eyebrow="Good to Know" title="Questions? Answered." />
 
       <FreeAuditCTA />
     </>

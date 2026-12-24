@@ -1,14 +1,14 @@
 export const MARKETING_DATA = {
   hero: {
     eyebrow: 'Digital Marketing',
-    title: 'Reach the right audience with clear campaigns.',
+    title: 'Ads that reach the right people.',
     intro:
-      'We plan and manage Meta and Google ad campaigns paired with focused landing pages so your budget works with purpose.',
+      'We plan and run your Facebook, Instagram and Google ads, and send people to a simple page made to get enquiries. Every rupee has a job to do.',
   },
   flow: [
-    { step: '01', label: 'Audience', desc: 'Define who needs your service and where they spend time.' },
-    { step: '02', label: 'Ad Creative', desc: 'Craft clear visuals and copy that speak to real needs.' },
-    { step: '03', label: 'Landing Page', desc: 'Send clicks to a fast, focused page built for action.' },
-    { step: '04', label: 'Enquiry', desc: 'Make it effortless to message, call, or request a quote.' },
+    { step: '01', label: 'Your Customer', desc: 'We find the people who need what you sell.' },
+    { step: '02', label: 'The Ad', desc: 'A clear picture and simple words that speak to them.' },
+    { step: '03', label: 'The Page', desc: 'Clicks land on a fast page that makes contacting you easy.' },
+    { step: '04', label: 'The Enquiry', desc: 'One tap to message, call or ask for a price.' },
   ],
 };

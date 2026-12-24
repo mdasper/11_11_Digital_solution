@@ -15,89 +15,60 @@ import {
   ChevronDown,
 } from 'lucide-react';
 import { MAIN_NAV_ITEMS, SERVICES_MEGA_MENU, CONTACT_INFO } from '@/data/navigation';
-import logoDarkBg from '@/assets/logo-dark-bg.png';
-import logoLightBg from '@/assets/logo-clean.png';
+import logoLight from '@/assets/logo-light-enhanced.png';
 import { Button } from '@/components/ui/Button';
 import { cn } from '@/lib/utils';
-import { DURATION, EASE } from '@/lib/motion';
+import { DURATION, EASE, SPRING } from '@/lib/motion';
+import { useReducedMotion } from '@/hooks/useReducedMotion';
 
+/**
+ * Flush full-width light-glass top bar matching the logo's icy ground:
+ * the navy/teal lockup (contrast-enhanced variant) sits large on
+ * white glass so it pops clearly over every section; on scroll
+ * the bar solidifies and gains shadow.
+ */
 export const Navbar = () => {
-  const [isVisible, setIsVisible] = useState(true);
   const [isScrolled, setIsScrolled] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
-  const [isOverDark, setIsOverDark] = useState(true);
   const [servicesOpen, setServicesOpen] = useState(false);
   const [hoveredServiceIdx, setHoveredServiceIdx] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(true);
+  const reducedMotion = useReducedMotion();
 
   const location = useLocation();
-  const lastScrollYRef = useRef(0);
   const servicesWrapperRef = useRef(null);
   const mobileDrawerRef = useRef(null);
   const hamburgerRef = useRef(null);
 
-  // 1. Scroll state: transparent at top, floating glass pill after 40px, hide on down / show on up, progress bar
+  // Scroll state + progress (rAF-throttled, passive)
   useEffect(() => {
-    const handleScroll = () => {
-      const currentY = window.scrollY;
-      setIsScrolled(currentY > 40);
-
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const y = window.scrollY;
+      setIsScrolled(y > 24);
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      setScrollProgress(docHeight > 0 ? Math.min(1, Math.max(0, currentY / docHeight)) : 0);
-
-      if (currentY > 120 && !servicesOpen && !mobileMenuOpen) {
-        if (currentY > lastScrollYRef.current) {
-          setIsVisible(false);
-        } else {
-          setIsVisible(true);
-        }
-      } else {
-        setIsVisible(true);
-      }
-      lastScrollYRef.current = currentY;
+      setScrollProgress(docHeight > 0 ? Math.min(1, Math.max(0, y / docHeight)) : 0);
     };
-
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [servicesOpen, mobileMenuOpen]);
-
-  // 2. IntersectionObserver for data-theme="dark" | "light" sections behind the navbar
-  useEffect(() => {
-    const themedSections = Array.from(document.querySelectorAll('[data-theme]'));
-    if (themedSections.length === 0) {
-      // Fallback: dark hero pages default to light-text at top
-      setIsOverDark(window.scrollY < 400);
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            const theme = entry.target.getAttribute('data-theme');
-            setIsOverDark(theme === 'dark');
-          }
-        }
-      },
-      {
-        rootMargin: '-10px 0px -88% 0px',
-        threshold: 0,
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
       }
-    );
-
-    themedSections.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, [location.pathname]);
 
-  // 3. Close menus on route change
+  // Close menus on route change
   useEffect(() => {
     setServicesOpen(false);
     setMobileMenuOpen(false);
   }, [location.pathname]);
 
-  // 4. Close mega menu on Escape or outside click
+  // Close mega menu on Escape or outside click
   useEffect(() => {
     if (!servicesOpen) return;
     const handleKeyDown = (e) => {
@@ -116,27 +87,22 @@ export const Navbar = () => {
     };
   }, [servicesOpen]);
 
-  // 5. Lock background scroll (including Lenis) + Focus Trap inside open mobile menu
+  // Lock background scroll (including Lenis) + focus trap in mobile menu
   useEffect(() => {
     if (!mobileMenuOpen) {
       document.body.style.overflow = '';
       window.__lenis?.start?.();
       return;
     }
-
     document.body.style.overflow = 'hidden';
     window.__lenis?.stop?.();
 
     const drawer = mobileDrawerRef.current;
     const focusableSelectors =
       'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
-
-    const focusFirst = () => {
-      if (!drawer) return;
-      const focusables = drawer.querySelectorAll(focusableSelectors);
-      if (focusables.length > 0) focusables[0].focus();
-    };
-    const t = setTimeout(focusFirst, 60);
+    const t = setTimeout(() => {
+      drawer?.querySelector(focusableSelectors)?.focus();
+    }, 60);
 
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
@@ -158,7 +124,6 @@ export const Navbar = () => {
         }
       }
     };
-
     document.addEventListener('keydown', handleKeyDown);
     return () => {
       clearTimeout(t);
@@ -169,62 +134,81 @@ export const Navbar = () => {
   }, [mobileMenuOpen]);
 
   const iconMap = {
-    Globe: <Globe className="w-4 h-4 text-steel group-hover:text-white transition-colors duration-200" />,
-    TrendingUp: <TrendingUp className="w-4 h-4 text-steel group-hover:text-white transition-colors duration-200" />,
-    Smartphone: <Smartphone className="w-4 h-4 text-steel group-hover:text-white transition-colors duration-200" />,
-    Film: <Film className="w-4 h-4 text-steel group-hover:text-white transition-colors duration-200" />,
+    Globe: <Globe className="w-4 h-4" />,
+    TrendingUp: <TrendingUp className="w-4 h-4" />,
+    Smartphone: <Smartphone className="w-4 h-4" />,
+    Film: <Film className="w-4 h-4" />,
   };
 
-  // Use light text when at top over dark sections OR inside scrolled Midnight glass pill
-  const useLightText = !isScrolled && isOverDark;
+  const linkClasses = (isActive) =>
+    cn(
+      'group relative isolate flex items-center gap-1.5 rounded-full px-4 py-2',
+      'text-sm font-semibold tracking-wide transition-colors duration-200',
+      'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-vivid focus-visible:ring-offset-2',
+      isActive ? 'text-white' : 'text-navy/85 hover:text-navy-deep'
+    );
+
+  const activePill = (
+    <motion.span
+      layoutId="navbar-active-pill"
+      transition={reducedMotion ? { duration: 0 } : SPRING.snappy}
+      className="absolute inset-0 -z-10 rounded-full bg-brand-grad shadow-brand-glow"
+      aria-hidden="true"
+    />
+  );
+  const hoverWash = (
+    <span
+      className="absolute inset-0 -z-10 rounded-full bg-cloud opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+      aria-hidden="true"
+    />
+  );
 
   return (
     <>
-      <header
-        className={cn(
-          'fixed top-0 left-0 right-0 z-[60] transition-all duration-300 ease-out',
-          isVisible ? 'translate-y-0 opacity-100' : '-translate-y-full opacity-0 pointer-events-none',
-          isScrolled ? 'px-3 sm:px-6 lg:px-10 pt-3' : 'px-0 pt-0'
-        )}
-      >
-        <nav
+      <header className="fixed inset-x-0 top-0 z-[70] w-full">
+        <motion.nav
           aria-label="Main Navigation"
+          initial={reducedMotion ? false : { y: -28, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ duration: DURATION.base, ease: EASE.out }}
           className={cn(
-            'relative mx-auto flex items-center justify-between transition-all duration-300',
+            'glass-nav relative flex w-full items-center justify-between',
+            'px-[clamp(1.25rem,4vw,4.5rem)] transition-[padding,box-shadow,background-color] duration-300 ease-brand',
             isScrolled
-              ? 'max-w-[1440px] rounded-full bg-midnight/90 backdrop-blur-xl border border-steel/20 shadow-[0_14px_40px_rgba(22,32,55,0.35)] px-4 sm:px-7 py-2 sm:py-2.5'
-              : 'w-full bg-transparent px-4 sm:px-8 lg:px-12 xl:px-16 py-4 sm:py-5'
+              ? 'glass-nav-solid py-2 shadow-lift'
+              : 'py-2.5 sm:py-3'
           )}
         >
-          {/* Thin Scroll Progress Line (Teal -> Steel gradient) */}
+          {/* Scroll progress — teal into a warm tip */}
           <div
-            className="pointer-events-none absolute bottom-0 left-6 right-6 h-[2px] overflow-hidden rounded-full"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] overflow-hidden"
             aria-hidden="true"
           >
             <div
-              className="h-full bg-gradient-to-r from-teal to-steel transition-[width] duration-100"
-              style={{ width: `${scrollProgress * 100}%` }}
+              className="h-full origin-left bg-gradient-to-r from-teal-vivid via-teal to-highlight"
+              style={{ transform: `scaleX(${scrollProgress})` }}
             />
           </div>
 
-          {/* LEFT: Official Brand Logo */}
+          {/* Brand — navy/teal logo large on light glass, always legible */}
           <Link
             to="/"
-            className="flex items-center group relative z-20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-steel rounded-xl py-0.5"
+            aria-label="11 11 Digital Solutions — home"
+            className="group relative z-20 shrink-0 rounded-xl py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-vivid"
           >
             <img
-              src={useLightText ? logoDarkBg : logoLightBg}
+              src={logoLight}
               alt="11 11 Digital Solutions"
               className={cn(
-                'w-auto object-contain transition-all duration-300 group-hover:scale-105',
-                isScrolled ? 'h-9 sm:h-10 lg:h-11' : 'h-10 sm:h-12 lg:h-14'
+                'w-auto object-contain transition-all duration-300 ease-brand group-hover:scale-[1.03]',
+                isScrolled ? 'h-12 sm:h-14' : 'h-14 sm:h-16'
               )}
             />
           </Link>
 
-          {/* RIGHT: Desktop Nav Links & Quick CTAs */}
-          <div className="hidden md:flex items-center gap-2 lg:gap-5">
-            <div className="flex items-center gap-1 lg:gap-1.5">
+          {/* Desktop links + CTA */}
+          <div className="hidden items-center gap-2 md:flex lg:gap-4">
+            <div className="flex items-center gap-0.5 lg:gap-1">
               {MAIN_NAV_ITEMS.map((item) => {
                 const isServices = item.label === 'Services';
                 const isActive = isServices
@@ -250,51 +234,40 @@ export const Navbar = () => {
                         to={item.href}
                         aria-expanded={servicesOpen}
                         aria-haspopup="true"
-                        className={cn(
-                          'relative px-4 py-2 rounded-full text-sm font-semibold tracking-wide transition-colors duration-200 flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-steel',
-                          useLightText ? 'text-white/85 hover:text-white' : 'text-navy/85 hover:text-navy'
-                        )}
+                        aria-current={isActive ? 'page' : undefined}
+                        className={linkClasses(isActive)}
                       >
-                        {isActive && (
-                          <motion.span
-                            layoutId="navbar-active-pill"
-                            transition={{ duration: DURATION.fast, ease: EASE.out }}
-                            className={cn(
-                              'absolute inset-0 rounded-full -z-10',
-                              useLightText
-                                ? 'bg-teal/30 border border-steel/35'
-                                : 'bg-steel/40 border border-teal/30'
-                            )}
-                          />
-                        )}
-                        {/* Text Roll on Hover */}
-                        <span className="relative inline-block overflow-hidden h-[1.25em] leading-[1.25em]">
-                          <span className="block transition-transform duration-300 group-hover:-translate-y-full hover:-translate-y-full">
-                            {item.label}
-                          </span>
-                        </span>
+                        {isActive ? activePill : hoverWash}
+                        <span>{item.label}</span>
                         <ChevronDown
                           className={cn(
-                            'w-3.5 h-3.5 transition-transform duration-200',
+                            'h-3.5 w-3.5 transition-transform duration-300 ease-brand',
                             servicesOpen && 'rotate-180'
                           )}
+                          aria-hidden="true"
                         />
                       </Link>
 
-                      {/* Services Mega Menu (Clip-path reveal + no gap flicker) */}
                       <AnimatePresence>
                         {servicesOpen && (
+                          <div className="absolute left-1/2 top-full z-50 w-[540px] max-w-[calc(100vw-2rem)] -translate-x-1/2 pt-3">
                           <motion.div
-                            initial={{ opacity: 0, clipPath: 'inset(0 0 100% 0)' }}
-                            animate={{ opacity: 1, clipPath: 'inset(0 0 0% 0)' }}
-                            exit={{ opacity: 0, clipPath: 'inset(0 0 100% 0)' }}
+                            initial={
+                              reducedMotion
+                                ? { opacity: 0 }
+                                : { opacity: 0, y: 10, scale: 0.985, filter: 'blur(4px)' }
+                            }
+                            animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
+                            exit={
+                              reducedMotion
+                                ? { opacity: 0 }
+                                : { opacity: 0, y: 6, scale: 0.99, filter: 'blur(3px)' }
+                            }
                             transition={{ duration: DURATION.fast, ease: EASE.out }}
-                            className="absolute top-full left-1/2 -translate-x-1/2 pt-3 w-[520px] z-50"
                           >
-                            <div className="relative rounded-2xl bg-midnight border border-steel/25 p-3 shadow-[0_24px_60px_rgba(22,32,55,0.85)] overflow-hidden grid grid-cols-12 gap-3">
-                              <div className="pointer-events-none absolute top-0 left-6 right-6 h-[1.5px] bg-gradient-to-r from-transparent via-teal to-transparent" />
+                            <div className="glass-light relative grid grid-cols-12 gap-3 overflow-hidden rounded-[24px] bg-white/[0.97] p-3 shadow-lift">
+                              <div className="hairline-grad pointer-events-none absolute inset-x-8 top-0" aria-hidden="true" />
 
-                              {/* 4 Large Service Rows */}
                               <div className="col-span-8 flex flex-col gap-1">
                                 {SERVICES_MEGA_MENU.map((service, idx) => (
                                   <Link
@@ -303,47 +276,56 @@ export const Navbar = () => {
                                     onMouseEnter={() => setHoveredServiceIdx(idx)}
                                     onFocus={() => setHoveredServiceIdx(idx)}
                                     onClick={() => setServicesOpen(false)}
-                                    className="group flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-white/[0.08] border border-transparent hover:border-steel/25 transition-all duration-200"
+                                    className="group flex items-center justify-between rounded-2xl border border-transparent px-3 py-2.5 transition-all duration-200 hover:border-steel/60 hover:bg-cloud/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-vivid"
                                   >
-                                    <div className="flex items-center gap-3 min-w-0">
-                                      <div className="w-9 h-9 rounded-lg bg-navy border border-steel/25 flex items-center justify-center shrink-0 group-hover:bg-teal group-hover:border-steel/50 transition-all duration-200">
+                                    <span className="flex min-w-0 items-center gap-3">
+                                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-cloud text-teal-deep transition-all duration-200 group-hover:bg-brand-grad group-hover:text-white group-hover:shadow-brand-glow">
                                         {iconMap[service.icon]}
-                                      </div>
-                                      <div className="min-w-0">
-                                        <span className="block text-sm font-semibold text-white group-hover:text-steel transition-colors truncate">
+                                      </span>
+                                      <span className="min-w-0">
+                                        <span className="block truncate text-sm font-semibold text-navy-deep">
                                           {service.title}
                                         </span>
-                                        <span className="block text-[11px] text-steel/75 truncate">
+                                        <span className="block truncate text-[11px] text-muted">
                                           {service.tagline}
                                         </span>
-                                      </div>
-                                    </div>
-                                    <ArrowRight className="w-3.5 h-3.5 text-steel opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 shrink-0" />
+                                      </span>
+                                    </span>
+                                    <ArrowRight
+                                      className="h-3.5 w-3.5 shrink-0 -translate-x-1 text-teal-vivid opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100"
+                                      aria-hidden="true"
+                                    />
                                   </Link>
                                 ))}
                               </div>
 
-                              {/* Small Animated Preview Pane */}
-                              <div className="col-span-4 rounded-xl bg-navy/70 border border-steel/20 p-3 flex flex-col justify-between relative overflow-hidden">
-                                <div className="w-8 h-8 rounded-lg bg-teal/30 border border-steel/30 flex items-center justify-center">
+                              {/* Preview pane */}
+                              <div className="relative col-span-4 flex flex-col justify-between overflow-hidden rounded-2xl bg-dark-grad p-3.5 text-white">
+                                <div
+                                  className="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-teal-vivid/40 blur-2xl"
+                                  aria-hidden="true"
+                                />
+                                <span className="relative flex h-8 w-8 items-center justify-center rounded-lg border border-steel/30 bg-white/10 text-steel">
                                   {iconMap[SERVICES_MEGA_MENU[hoveredServiceIdx]?.icon]}
-                                </div>
+                                </span>
                                 <motion.div
                                   key={hoveredServiceIdx}
-                                  initial={{ opacity: 0, y: 8 }}
+                                  initial={reducedMotion ? false : { opacity: 0, y: 8 }}
                                   animate={{ opacity: 1, y: 0 }}
-                                  transition={{ duration: 0.2 }}
+                                  transition={{ duration: 0.22, ease: EASE.out }}
+                                  className="relative"
                                 >
-                                  <span className="block text-[10px] font-mono uppercase tracking-wider text-steel/80 mb-1">
+                                  <span className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-highlight">
                                     {SERVICES_MEGA_MENU[hoveredServiceIdx]?.badge}
                                   </span>
-                                  <p className="text-xs text-white/85 leading-relaxed">
+                                  <p className="text-xs leading-relaxed text-white/85">
                                     {SERVICES_MEGA_MENU[hoveredServiceIdx]?.description}
                                   </p>
                                 </motion.div>
                               </div>
                             </div>
                           </motion.div>
+                          </div>
                         )}
                       </AnimatePresence>
                     </div>
@@ -354,78 +336,56 @@ export const Navbar = () => {
                   <Link
                     key={item.label}
                     to={item.href}
-                    className={cn(
-                      'group relative px-4 py-2 rounded-full text-sm font-semibold tracking-wide transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-steel',
-                      useLightText ? 'text-white/85 hover:text-white' : 'text-navy/85 hover:text-navy'
-                    )}
+                    aria-current={isActive ? 'page' : undefined}
+                    className={linkClasses(isActive)}
                   >
-                    {isActive && (
-                      <motion.span
-                        layoutId="navbar-active-pill"
-                        transition={{ duration: DURATION.fast, ease: EASE.out }}
-                        className={cn(
-                          'absolute inset-0 rounded-full -z-10',
-                          useLightText
-                            ? 'bg-teal/30 border border-steel/35'
-                            : 'bg-steel/40 border border-teal/30'
-                        )}
-                      />
-                    )}
-                    {/* Text Roll on Hover */}
-                    <span className="relative block overflow-hidden h-[1.25em] leading-[1.25em]">
-                      <span className="block transition-transform duration-300 ease-out group-hover:-translate-y-full">
-                        {item.label}
-                      </span>
-                      <span
-                        aria-hidden="true"
-                        className="block transition-transform duration-300 ease-out group-hover:-translate-y-full text-steel"
-                      >
-                        {item.label}
-                      </span>
-                    </span>
+                    {isActive ? activePill : hoverWash}
+                    <span>{item.label}</span>
                   </Link>
                 );
               })}
             </div>
 
-            {/* Right Action: CTA Button */}
-            <Link to="/contact">
-              <Button
-                variant="primary"
-                size="md"
-                className="text-xs font-bold uppercase tracking-wider shadow-brand-glow border border-steel/25"
-              >
-                <span>Get a Free Quote</span>
-                <ArrowRight className="w-3.5 h-3.5 ml-1.5" />
-              </Button>
-            </Link>
+            <Button
+              to="/contact"
+              variant="primary"
+              size="md"
+              icon={false}
+              className="px-5 py-2.5 text-xs font-bold uppercase tracking-wider"
+            >
+              <span>Get a Free Quote</span>
+              <ArrowRight
+                className="h-3.5 w-3.5 transition-transform duration-300 ease-brand group-hover:translate-x-1"
+                aria-hidden="true"
+              />
+            </Button>
           </div>
 
-          {/* Mobile Animated Hamburger Toggle */}
+          {/* Mobile toggle — dark on light glass, always visible */}
           <button
             ref={hamburgerRef}
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className={cn(
-              'md:hidden p-2 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-steel',
-              useLightText
-                ? 'text-white hover:text-steel hover:bg-white/10'
-                : 'text-navy hover:text-teal hover:bg-steel/30'
+              'flex h-11 w-11 items-center justify-center rounded-full text-navy-deep transition-colors duration-200 md:hidden',
+              'hover:bg-cloud focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-vivid',
+              mobileMenuOpen && 'bg-cloud'
             )}
             aria-label={mobileMenuOpen ? 'Close Menu' : 'Open Menu'}
             aria-expanded={mobileMenuOpen}
           >
-            <motion.div
+            <motion.span
               animate={{ rotate: mobileMenuOpen ? 90 : 0 }}
-              transition={{ duration: 0.25 }}
+              transition={reducedMotion ? { duration: 0 } : SPRING.snappy}
+              className="flex"
             >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </motion.div>
+              {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            </motion.span>
           </button>
-        </nav>
+        </motion.nav>
       </header>
 
-      {/* Mobile Full-Screen Midnight Panel with Circular Reveal */}
+      {/* Mobile full-screen panel */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
@@ -433,83 +393,149 @@ export const Navbar = () => {
             role="dialog"
             aria-modal="true"
             aria-label="Mobile Navigation"
-            initial={{ clipPath: 'circle(0% at calc(100% - 36px) 32px)' }}
-            animate={{ clipPath: 'circle(150% at calc(100% - 36px) 32px)' }}
-            exit={{ clipPath: 'circle(0% at calc(100% - 36px) 32px)' }}
-            transition={{ duration: 0.45, ease: EASE.inOut }}
-            className="fixed inset-0 z-[55] bg-midnight text-white flex flex-col justify-between pt-24 pb-8 px-6 sm:px-8 md:hidden overflow-y-auto"
+            initial={
+              reducedMotion
+                ? { opacity: 0 }
+                : { clipPath: 'circle(0% at calc(100% - 3rem) 2.75rem)' }
+            }
+            animate={
+              reducedMotion
+                ? { opacity: 1 }
+                : { clipPath: 'circle(150% at calc(100% - 3rem) 2.75rem)' }
+            }
+            exit={
+              reducedMotion
+                ? { opacity: 0 }
+                : { clipPath: 'circle(0% at calc(100% - 3rem) 2.75rem)' }
+            }
+            transition={{ duration: reducedMotion ? 0.15 : 0.5, ease: EASE.inOut }}
+            className="noise fixed inset-0 z-[65] flex w-full flex-col justify-between overflow-y-auto bg-dark-grad px-[clamp(1.25rem,4vw,4.5rem)] pb-8 pt-28 text-white md:hidden"
           >
+            <div
+              className="animate-orb pointer-events-none absolute -right-24 top-16 h-64 w-64 rounded-full bg-teal-vivid/30 blur-3xl"
+              aria-hidden="true"
+            />
+            <div
+              className="pointer-events-none absolute -left-24 bottom-24 h-56 w-56 rounded-full bg-highlight/15 blur-3xl"
+              aria-hidden="true"
+            />
+
             <div className="relative z-10 flex flex-col gap-4">
-              <div className="flex items-center justify-between pb-3 border-b border-steel/15">
-                <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-steel font-bold">
-                  || Navigation
+              <div className="flex items-center justify-between border-b border-steel/15 pb-4">
+                <span className="inline-flex rounded-2xl bg-white px-3 py-1.5 shadow-lift">
+                  <img
+                    src={logoLight}
+                    alt="11 11 Digital Solutions"
+                    className="h-11 w-auto object-contain"
+                  />
                 </span>
-                <span className="text-[10px] font-mono text-white/50">11 11 DIGITAL</span>
+                <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-steel/80">
+                  Navigation
+                </span>
               </div>
 
-              <nav className="flex flex-col space-y-1">
+              <nav className="flex flex-col" aria-label="Mobile">
                 {MAIN_NAV_ITEMS.map((item, idx) => {
                   const isServices = item.label === 'Services';
+                  const isActive = isServices
+                    ? location.pathname.startsWith('/services')
+                    : location.pathname === item.href;
+
                   if (isServices) {
                     return (
-                      <div key={item.href} className="py-2 border-y border-white/10 my-1">
+                      <motion.div
+                        key={item.href}
+                        initial={reducedMotion ? false : { opacity: 0, y: 16 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.1 + idx * 0.06, duration: 0.35, ease: EASE.out }}
+                        className="my-1 border-y border-white/10 py-2"
+                      >
                         <button
                           type="button"
                           onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
-                          className="w-full py-1 text-xl font-display font-bold text-white hover:text-steel transition-colors flex items-center justify-between text-left"
+                          aria-expanded={mobileServicesOpen}
+                          className="flex w-full items-center justify-between py-1.5 text-left font-heading text-[1.65rem] font-bold text-white transition-colors hover:text-steel focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-steel"
                         >
-                          <span className="flex items-center gap-2">
+                          <span className="flex items-center gap-2.5">
                             {item.label}
-                            <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-teal/30 text-steel font-bold">
+                            <span className="rounded-full bg-teal-vivid/25 px-2 py-0.5 text-[10px] font-bold tracking-wider text-[#8FD8E2]">
                               4 CRAFTS
                             </span>
                           </span>
                           <ChevronDown
                             className={cn(
-                              'w-5 h-5 text-white/60 transition-transform duration-200',
-                              mobileServicesOpen && 'rotate-180 text-steel'
+                              'h-5 w-5 text-white/60 transition-transform duration-300 ease-brand',
+                              mobileServicesOpen && 'rotate-180 text-highlight'
                             )}
+                            aria-hidden="true"
                           />
                         </button>
 
-                        {mobileServicesOpen && (
-                          <div className="grid grid-cols-1 gap-2 pt-3 pl-1">
-                            {SERVICES_MEGA_MENU.map((service) => (
-                              <Link
-                                key={service.href}
-                                to={service.href}
-                                onClick={() => setMobileMenuOpen(false)}
-                                className="p-3 rounded-xl bg-white/[0.04] border border-white/10 hover:border-steel/40 text-xs font-semibold text-white/90 hover:text-white transition-all flex items-center justify-between"
-                              >
-                                <div className="flex items-center gap-3">
-                                  <span className="w-7 h-7 rounded-lg bg-navy border border-steel/25 flex items-center justify-center text-steel">
-                                    {iconMap[service.icon]}
-                                  </span>
-                                  <span className="text-sm font-medium">{service.title}</span>
-                                </div>
-                                <ArrowRight className="w-3.5 h-3.5 text-steel" />
-                              </Link>
-                            ))}
-                          </div>
-                        )}
-                      </div>
+                        <AnimatePresence initial={false}>
+                          {mobileServicesOpen && (
+                            <motion.div
+                              initial={{ height: 0, opacity: 0 }}
+                              animate={{ height: 'auto', opacity: 1 }}
+                              exit={{ height: 0, opacity: 0 }}
+                              transition={{ duration: reducedMotion ? 0 : 0.35, ease: EASE.out }}
+                              className="overflow-hidden"
+                            >
+                              <div className="grid grid-cols-1 gap-2 pb-2 pt-3">
+                                {SERVICES_MEGA_MENU.map((service, sIdx) => (
+                                  <motion.div
+                                    key={service.href}
+                                    initial={reducedMotion ? false : { opacity: 0, x: -12 }}
+                                    animate={{ opacity: 1, x: 0 }}
+                                    transition={{ delay: sIdx * 0.05, duration: 0.3, ease: EASE.out }}
+                                  >
+                                    <Link
+                                      to={service.href}
+                                      onClick={() => setMobileMenuOpen(false)}
+                                      className="flex items-center justify-between rounded-2xl border border-white/10 bg-white/[0.05] p-3 text-sm font-semibold text-navy-deep/90 transition-all duration-200 hover:border-steel/40 hover:bg-white/[0.09] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-steel"
+                                    >
+                                      <span className="flex items-center gap-3">
+                                        <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-steel/25 bg-navy text-steel">
+                                          {iconMap[service.icon]}
+                                        </span>
+                                        {service.title}
+                                      </span>
+                                      <ArrowRight className="h-3.5 w-3.5 text-steel" aria-hidden="true" />
+                                    </Link>
+                                  </motion.div>
+                                ))}
+                              </div>
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+                      </motion.div>
                     );
                   }
 
                   return (
                     <motion.div
                       key={item.href}
-                      initial={{ opacity: 0, x: -16 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: 0.08 + idx * 0.05, duration: 0.3 }}
+                      initial={reducedMotion ? false : { opacity: 0, y: 16 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.1 + idx * 0.06, duration: 0.35, ease: EASE.out }}
                     >
                       <Link
                         to={item.href}
                         onClick={() => setMobileMenuOpen(false)}
-                        className="py-2.5 text-xl font-display font-bold text-white hover:text-steel transition-colors flex items-center justify-between"
+                        aria-current={isActive ? 'page' : undefined}
+                        className={cn(
+                          'group flex items-center justify-between rounded-2xl px-3 py-3 font-heading text-[1.65rem] font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-steel',
+                          isActive ? 'bg-white/[0.08] text-white' : 'text-white/90 hover:bg-white/[0.05] hover:text-white'
+                        )}
                       >
-                        <span>{item.label}</span>
-                        <span className="text-xs font-mono text-white/35">0{idx + 1}</span>
+                        <span className="flex items-center gap-3">
+                          {isActive && (
+                            <span className="h-2 w-2 rounded-full bg-highlight" aria-hidden="true" />
+                          )}
+                          {item.label}
+                        </span>
+                        <span className="text-xs font-semibold text-white/35 transition-colors group-hover:text-steel">
+                          0{idx + 1}
+                        </span>
                       </Link>
                     </motion.div>
                   );
@@ -517,32 +543,37 @@ export const Navbar = () => {
               </nav>
             </div>
 
-            {/* Bottom Call, WhatsApp, and Gmail Actions */}
-            <div className="relative z-10 pt-5 border-t border-white/10 flex flex-col gap-3 mt-4">
+            {/* Quick contact actions */}
+            <motion.div
+              initial={reducedMotion ? false : { opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.42, duration: 0.4, ease: EASE.out }}
+              className="relative z-10 mt-6 flex flex-col gap-3 border-t border-white/10 pt-5"
+            >
               <div className="grid grid-cols-3 gap-2">
                 <a
                   href={`tel:${CONTACT_INFO.phoneRaw}`}
-                  className="p-3 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-center gap-1.5 text-xs font-mono text-white/85 hover:text-white hover:border-steel/40 transition-all"
+                  className="flex min-h-[48px] items-center justify-center gap-1.5 rounded-2xl border border-white/10 bg-white/[0.05] p-3 text-xs font-semibold text-white/85 transition-all hover:border-steel/40 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-steel"
                 >
-                  <Phone className="w-3.5 h-3.5 text-steel" />
+                  <Phone className="h-3.5 w-3.5 text-steel" aria-hidden="true" />
                   <span>Call</span>
                 </a>
                 <a
                   href={CONTACT_INFO.whatsappInquiryUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-3 rounded-xl bg-[#25D366]/15 border border-[#25D366]/35 flex items-center justify-center gap-1 text-xs font-mono text-emerald-400 hover:bg-[#25D366]/25 transition-all font-bold"
+                  className="flex min-h-[48px] items-center justify-center gap-1 rounded-2xl border border-[#25D366]/35 bg-[#25D366]/15 p-3 text-xs font-bold text-emerald-300 transition-all hover:bg-[#25D366]/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
                 >
                   <span>WhatsApp</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
                 <a
                   href={CONTACT_INFO.gmailComposeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-3 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-center gap-1.5 text-xs font-mono text-white/85 hover:text-white hover:border-steel/40 transition-all"
+                  className="flex min-h-[48px] items-center justify-center gap-1.5 rounded-2xl border border-white/10 bg-white/[0.05] p-3 text-xs font-semibold text-white/85 transition-all hover:border-steel/40 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-steel"
                 >
-                  <Mail className="w-3.5 h-3.5 text-steel" />
+                  <Mail className="h-3.5 w-3.5 text-steel" aria-hidden="true" />
                   <span>Gmail</span>
                 </a>
               </div>
@@ -551,16 +582,22 @@ export const Navbar = () => {
                 to="/contact"
                 variant="primary"
                 size="lg"
-                className="w-full justify-center shadow-brand-glow font-bold uppercase tracking-wider text-xs py-3.5"
+                icon={false}
+                className="w-full justify-center py-3.5 text-xs font-bold uppercase tracking-wider"
                 onClick={() => setMobileMenuOpen(false)}
               >
                 <span>Start Your Project</span>
-                <ArrowRight className="w-4 h-4 ml-1.5" />
+                <ArrowRight
+                  className="h-4 w-4 transition-transform duration-300 ease-brand group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
               </Button>
-            </div>
+            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
     </>
   );
 };
+
+export default Navbar;

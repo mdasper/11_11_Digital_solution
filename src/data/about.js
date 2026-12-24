@@ -1,51 +1,51 @@
 export const ABOUT_DATA = {
   hero: {
-    eyebrow: 'About 11 11',
-    title: 'Websites, marketing, and video from one team.',
+    eyebrow: 'About Us',
+    title: 'One team for your website, ads and videos.',
     intro:
-      'Founded by Mohamed Asper in Tamil Nadu, India, 11 11 Digital Solutions brings website development, digital marketing, reels production, and video editing together under one roof.',
+      '11 11 Digital Solutions was started by Mohamed Asper in Tamil Nadu, India. Websites, digital marketing, reels and video editing, all from one friendly team.',
   },
   story: {
-    eyebrow: 'Our Story',
-    heading: 'One team, four connected disciplines.',
+    eyebrow: 'Why We Started',
+    heading: 'Everything in one place. Nothing lost in between.',
     paragraphs: [
-      'Most businesses have to coordinate separate freelancers or agencies for their website, social media reels, video editing, and ad campaigns. Things get lost in translation, and the brand feels fragmented.',
-      '11 11 Digital Solutions was built to solve that. From your website architecture to your short-form video and paid campaigns, everything is planned and produced together so your brand looks and sounds consistent everywhere.',
+      'Most businesses deal with one person for the website, another for reels, another for ads. Messages get lost, and everything starts to look different.',
+      'We started 11 11 Digital Solutions to fix that. Your website, your videos and your ads are planned together, by one team, so your business looks and sounds the same everywhere.',
     ],
   },
   values: [
     {
-      word: 'Precision',
+      word: 'Detail',
       number: '01',
       description:
-        'Clean code, clear typography, and deliberate layouts. Every element on the page has a job to do.',
+        'Clean design and clear words. Everything on the page is there for a reason.',
       bg: 'bg-cloud',
       text: 'text-navy',
       muted: 'text-navy/75',
     },
     {
-      word: 'Passion',
+      word: 'Heart',
       number: '02',
       description:
-        'We care deeply about the craft behind every website, reel, and edit—sweating the details that make a brand memorable.',
+        'We truly care about every website, reel and edit. The small details are what people remember.',
       bg: 'bg-steel',
       text: 'text-navy',
       muted: 'text-navy/80',
     },
     {
-      word: 'Clarity',
+      word: 'Honesty',
       number: '03',
       description:
-        'Plain communication, transparent pricing, and straightforward timelines from kickoff to launch.',
+        'Simple words, clear prices and honest timelines, from day one to launch day.',
       bg: 'bg-teal',
       text: 'text-white',
       muted: 'text-white/85',
     },
     {
-      word: 'Commitment',
+      word: 'Support',
       number: '04',
       description:
-        'You work directly with the founder and production team, with dependable follow-through and post-launch support.',
+        'You work directly with the founder and the team, and we stay with you after launch too.',
       bg: 'bg-navy',
       text: 'text-white',
       muted: 'text-steel',
@@ -54,14 +54,14 @@ export const ABOUT_DATA = {
   founder: {
     eyebrow: 'Founder',
     name: 'Mohamed Asper',
-    role: 'Founder & Creative Lead',
+    role: 'Founder',
     location: 'Tamil Nadu, India',
-    headline: 'Every digital touchpoint should earn trust.',
+    headline: 'First impressions decide everything.',
     quote:
-      'When someone visits your website or watches your reel, they decide in seconds whether to stay. We make sure that first impression counts.',
+      'When someone opens your website or watches your reel, they decide in seconds whether to stay. We make those seconds count.',
     letter: [
-      'When I started 11 11 Digital Solutions, my goal was simple: give growing businesses direct access to custom web development, thoughtful design, and in-house video production without agency bloat.',
-      'When you work with us, you communicate directly with me from day one—no handoffs, no confusion, and no generic templates.',
+      'When I started 11 11 Digital Solutions, my goal was simple: give growing businesses a great website, thoughtful design and in-house video, without big-agency prices and delays.',
+      'When you work with us, you talk directly to me from day one. No confusion, no passing you around, and no ready-made templates.',
     ],
   },
   tools: [

@@ -1,49 +1,97 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { cn } from '@/lib/utils';
-export const SpotlightCard = ({ children, className, tilt = true, spotlightColor = 'rgba(80, 127, 145, 0.08)', ...props }) => {
-    const cardRef = useRef(null);
-    const [coords, setCoords] = useState({ x: 0, y: 0 });
-    const [isHovered, setIsHovered] = useState(false);
-    const [transform, setTransform] = useState('');
-    const handleMouseMove = (e) => {
-        if (!cardRef.current)
-            return;
-        const rect = cardRef.current.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        setCoords({ x, y });
-        if (tilt) {
-            // 3D tilt calculation (max 6deg)
-            const centerX = rect.width / 2;
-            const centerY = rect.height / 2;
-            const rotateX = ((y - centerY) / centerY) * -5;
-            const rotateY = ((x - centerX) / centerX) * 5;
-            setTransform(`perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-2px)`);
-        }
-    };
-    const handleMouseEnter = () => {
-        setIsHovered(true);
-    };
-    const handleMouseLeave = () => {
-        setIsHovered(false);
-        setTransform('perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)');
-    };
-    return (<div ref={cardRef} onMouseMove={handleMouseMove} onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave} style={{
-            transform: isHovered ? transform : undefined,
-            transition: isHovered ? 'transform 0.1s ease-out' : 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)',
-        }} className={cn('group relative rounded-[28px] bg-white border border-black/[0.08] shadow-[0_10px_30px_rgba(44,62,93,0.05)] p-6 sm:p-8 overflow-hidden transition-all duration-300', className)} {...props}>
-      {/* Radial spotlight effect */}
-      <div className="pointer-events-none absolute -inset-px rounded-[28px] opacity-0 transition-opacity duration-300 group-hover:opacity-100" style={{
-            background: `radial-gradient(550px circle at ${coords.x}px ${coords.y}px, ${spotlightColor}, transparent 45%)`,
-        }} aria-hidden="true"/>
+import { useReducedMotion } from '@/hooks/useReducedMotion';
+import { EFFECTS_CONFIG } from '@/config/effects';
 
-      {/* Dynamic border specular shine */}
-      <div className="pointer-events-none absolute -inset-px rounded-[28px] opacity-0 transition-opacity duration-300 group-hover:opacity-100 z-10" style={{
-            border: '1px solid rgba(80, 127, 145, 0.4)',
-            maskImage: `radial-gradient(280px circle at ${coords.x}px ${coords.y}px, black, transparent)`,
-            WebkitMaskImage: `radial-gradient(280px circle at ${coords.x}px ${coords.y}px, black, transparent)`,
-        }} aria-hidden="true"/>
+/**
+ * Card with a cursor-tracked spotlight, specular border and a whisper
+ * of spring tilt. Pointer position is written to CSS variables (no
+ * re-render per mousemove); fine-pointer only, static otherwise.
+ */
+export const SpotlightCard = ({
+  children,
+  className,
+  tilt = true,
+  spotlightColor = 'rgba(23, 112, 138, 0.10)',
+  ...props
+}) => {
+  const cardRef = useRef(null);
+  const [enabled, setEnabled] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
 
+  const px = useMotionValue(0.5);
+  const py = useMotionValue(0.5);
+  const springCfg = { stiffness: 200, damping: 24, mass: 0.7 };
+  const rotateX = useSpring(useTransform(py, [0, 1], [4, -4]), springCfg);
+  const rotateY = useSpring(useTransform(px, [0, 1], [-4, 4]), springCfg);
+
+  useEffect(() => {
+    setEnabled(
+      EFFECTS_CONFIG.cardSpotlight &&
+        window.matchMedia('(hover: hover) and (pointer: fine)').matches
+    );
+  }, []);
+
+  const interactive = enabled && !prefersReducedMotion;
+
+  const handleMouseMove = (e) => {
+    if (!cardRef.current || !interactive) return;
+    const rect = cardRef.current.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    cardRef.current.style.setProperty('--spot-x', `${x}px`);
+    cardRef.current.style.setProperty('--spot-y', `${y}px`);
+    if (tilt) {
+      px.set(x / rect.width);
+      py.set(y / rect.height);
+    }
+  };
+  const handleMouseLeave = () => {
+    px.set(0.5);
+    py.set(0.5);
+  };
+
+  return (
+    <motion.div
+      ref={cardRef}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      style={
+        interactive && tilt
+          ? { rotateX, rotateY, transformPerspective: 1000, transformStyle: 'preserve-3d' }
+          : undefined
+      }
+      className={cn(
+        'group relative overflow-hidden rounded-[28px] border border-navy/[0.08] bg-white p-6 shadow-card',
+        'transition-[box-shadow,border-color] duration-300 ease-brand hover:border-teal-vivid/35 hover:shadow-lift sm:p-8',
+        className
+      )}
+      {...props}
+    >
+      {/* Radial spotlight following the cursor */}
+      <div
+        className="pointer-events-none absolute -inset-px rounded-[28px] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+        style={{
+          background: `radial-gradient(540px circle at var(--spot-x, 50%) var(--spot-y, 50%), ${spotlightColor}, transparent 45%)`,
+        }}
+        aria-hidden="true"
+      />
+      {/* Specular border shine */}
+      <div
+        className="pointer-events-none absolute -inset-px z-10 rounded-[28px] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+        style={{
+          border: '1px solid rgba(23, 112, 138, 0.45)',
+          maskImage:
+            'radial-gradient(280px circle at var(--spot-x, 50%) var(--spot-y, 50%), black, transparent)',
+          WebkitMaskImage:
+            'radial-gradient(280px circle at var(--spot-x, 50%) var(--spot-y, 50%), black, transparent)',
+        }}
+        aria-hidden="true"
+      />
       <div className="relative z-10">{children}</div>
-    </div>);
+    </motion.div>
+  );
 };
+
+export default SpotlightCard;

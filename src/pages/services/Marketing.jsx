@@ -1,38 +1,58 @@
 import React, { useEffect, useRef } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { Link } from 'react-router-dom';
-import { CheckCircle2, ArrowRight } from 'lucide-react';
 import { MARKETING_DATA } from '@/data/marketing';
+import { SERVICES } from '@/data/services';
 import { PRICING_PACKAGES } from '@/data/packages';
+import { FAQS } from '@/data/faqs';
 import { PageHero } from '@/components/layout/PageHero';
 import { FreeAuditCTA } from '@/components/motion/FreeAuditCTA';
+import { StaggerGroup, StaggerItem } from '@/components/motion/StaggerGroup';
+import {
+  DeliverablesBento,
+  FaqAccordion,
+  PackageCards,
+  ProcessSteps,
+  SectionHeader,
+} from '@/components/services/ServiceDetailSections';
 import { gsap } from '@/lib/gsap';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
+import marketingImg from '@/assets/stock/marketing.jpg';
+import marketingAnalyticsImg from '@/assets/stock/marketing-analytics.jpg';
+import consultantImg from '@/assets/stock/consultant.jpg';
+import handshakeImg from '@/assets/stock/handshake.jpg';
+
+/* Photographic header per campaign-flow step, in flow order. */
+const FLOW_IMAGERY = [
+  { src: marketingAnalyticsImg, alt: 'Audience research and campaign analytics on screen' },
+  { src: marketingImg, alt: 'Marketer setting up a digital ad campaign' },
+  { src: consultantImg, alt: 'Consultant optimising campaign performance on a laptop' },
+  { src: handshakeImg, alt: 'Handshake closing a new client enquiry' },
+];
 
 const Marketing = () => {
   const flowRef = useRef(null);
   const dotRef = useRef(null);
+  const fillRef = useRef(null);
   const reducedMotion = useReducedMotion();
-  const marketingPackages = PRICING_PACKAGES.marketing || [];
+  const service = SERVICES.find((s) => s.id === 'marketing');
+  const faqs = FAQS.filter((f) => ['faq-7', 'faq-6', 'faq-2', 'faq-5'].includes(f.id));
 
   useEffect(() => {
     if (reducedMotion || !flowRef.current || !dotRef.current) return;
 
     const ctx = gsap.context(() => {
-      gsap.fromTo(
-        dotRef.current,
-        { left: '5%' },
-        {
-          left: '95%',
-          ease: 'none',
-          scrollTrigger: {
-            trigger: flowRef.current,
-            start: 'top 75%',
-            end: 'bottom 45%',
-            scrub: 0.5,
-          },
-        }
-      );
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: flowRef.current,
+          start: 'top 75%',
+          end: 'bottom 45%',
+          scrub: 0.5,
+        },
+      });
+      tl.fromTo(dotRef.current, { left: '5%' }, { left: '95%', ease: 'none' }, 0);
+      if (fillRef.current) {
+        tl.fromTo(fillRef.current, { width: '5%' }, { width: '95%', ease: 'none' }, 0);
+      }
     }, flowRef);
 
     return () => ctx.revert();
@@ -41,10 +61,10 @@ const Marketing = () => {
   return (
     <>
       <Helmet>
-        <title>Digital Marketing | 11 11 Digital Solutions</title>
+        <title>Ads That Reach the Right People | 11 11 Digital Solutions</title>
         <meta
           name="description"
-          content="Meta and Google ad campaigns paired with focused landing pages."
+          content="Facebook, Instagram and Google ads that bring real enquiries, not just clicks."
         />
       </Helmet>
 
@@ -58,103 +78,107 @@ const Marketing = () => {
         title={MARKETING_DATA.hero.title}
         intro={MARKETING_DATA.hero.intro}
         shape="ribbon"
+        image={marketingImg}
+        imageAlt="Marketer planning a digital campaign on a laptop"
+        imageCaption="Facebook · Instagram · Google"
       />
 
-      {/* Campaign Flow */}
-      <section ref={flowRef} data-theme="light" className="py-16 sm:py-24 bg-surface border-b border-navy/10">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12">
-          <div className="max-w-2xl mb-12">
-            <span className="font-body text-xs font-semibold uppercase tracking-[0.18em] text-teal block mb-3">
-              Campaign Flow
-            </span>
-            <h2 className="font-heading text-3xl sm:text-4xl font-bold text-navy tracking-tight">
-              From audience to enquiry.
-            </h2>
-          </div>
+      {/* Campaign flow */}
+      <section
+        ref={flowRef}
+        data-theme="light"
+        className="relative overflow-hidden border-b border-navy/10 bg-surface py-16 sm:py-24"
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-44 top-0 h-96 w-96 rounded-full bg-steel/25 blur-3xl"
+        />
+        <div className="relative w-full px-[clamp(1.25rem,4vw,4.5rem)]">
+          <SectionHeader eyebrow="How Ads Work" title="From seeing your ad to sending an enquiry." />
 
           <div className="relative">
-            {/* Travelling dot track (desktop) */}
-            <div className="hidden md:block relative h-1 bg-steel/40 rounded-full mb-8">
+            {/* Travelling dot + progress fill (desktop) */}
+            <div className="relative mb-10 hidden h-1.5 rounded-full bg-steel/35 md:block" aria-hidden="true">
               <div
-                ref={dotRef}
-                className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-teal shadow-md"
+                ref={fillRef}
+                className="absolute inset-y-0 left-0 rounded-full bg-[linear-gradient(90deg,#146C7E,#1D3550)]"
+                style={{ width: reducedMotion ? '100%' : '5%' }}
               />
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-5">
-              {MARKETING_DATA.flow.map((item) => (
+              {!reducedMotion && (
                 <div
-                  key={item.step}
-                  className="rounded-3xl border border-navy/10 bg-cloud p-6 space-y-2"
-                >
-                  <span className="font-mono text-xs font-bold text-teal block">
-                    {item.step}
-                  </span>
-                  <h3 className="font-heading text-xl font-bold text-navy">
-                    {item.label}
-                  </h3>
-                  <p className="font-body text-sm text-navy/75 leading-relaxed">
-                    {item.desc}
-                  </p>
-                </div>
-              ))}
+                  ref={dotRef}
+                  className="absolute top-1/2 h-5 w-5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-teal shadow-[0_0_0_7px_rgba(27,154,170,0.2),0_12px_26px_-10px_rgba(29,53,80,0.8)] ring-2 ring-white"
+                  style={{ left: '5%' }}
+                />
+              )}
             </div>
+
+            <StaggerGroup className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-4 lg:gap-5">
+              {MARKETING_DATA.flow.map((item, idx) => (
+                <StaggerItem key={item.step} className={`h-full ${idx % 2 === 1 ? 'md:mt-8' : ''}`}>
+                  <article className="group relative h-full overflow-hidden rounded-[28px] border border-navy/10 bg-cloud/80 p-6 shadow-[0_18px_50px_-30px_rgba(14,34,56,0.5)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:border-teal/40 hover:bg-white hover:shadow-[0_34px_72px_-32px_rgba(14,34,56,0.55)] motion-reduce:transform-none motion-reduce:transition-none sm:p-7">
+                    {FLOW_IMAGERY[idx] && (
+                      <span className="relative -mx-6 -mt-6 mb-6 block aspect-[16/9] overflow-hidden bg-midnight sm:-mx-7 sm:-mt-7">
+                        <img
+                          src={FLOW_IMAGERY[idx].src}
+                          alt={FLOW_IMAGERY[idx].alt}
+                          loading="lazy"
+                          decoding="async"
+                          className="h-full w-full object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.08] motion-reduce:transform-none motion-reduce:transition-none"
+                        />
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,transparent_52%,rgba(14,34,56,0.5)_100%)]"
+                        />
+                      </span>
+                    )}
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -right-3 -top-7 select-none font-display text-[5.5rem] font-extrabold leading-none text-navy/[0.05] transition-colors duration-500 group-hover:text-teal/10 motion-reduce:transition-none"
+                    >
+                      {item.step}
+                    </span>
+                    <span className="relative mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-white font-mono text-sm font-bold text-teal shadow-[0_12px_28px_-14px_rgba(29,53,80,0.6)] transition-all duration-500 group-hover:bg-[linear-gradient(135deg,#146C7E,#1D3550)] group-hover:text-white motion-reduce:transition-none">
+                      {item.step}
+                    </span>
+                    <h3 className="relative font-display text-xl font-bold tracking-[-0.02em] text-navy">
+                      {item.label}
+                    </h3>
+                    <p className="relative mt-2 font-body text-sm leading-relaxed text-navy/75">
+                      {item.desc}
+                    </p>
+                  </article>
+                </StaggerItem>
+              ))}
+            </StaggerGroup>
           </div>
         </div>
       </section>
 
-      {/* Packages */}
-      <section data-theme="light" className="py-16 sm:py-24 bg-cloud">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12">
-          <h2 className="font-heading text-3xl sm:text-4xl font-bold text-navy tracking-tight mb-10">
-            Marketing Packages
-          </h2>
+      <DeliverablesBento
+        items={service?.deliverables || []}
+        eyebrow="What You Get"
+        title="All of this comes with your ads."
+        image={marketingAnalyticsImg}
+        imageAlt="Real-time campaign analytics and ROI reporting"
+      />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {marketingPackages.map((pkg) => (
-              <article
-                key={pkg.id}
-                className={`rounded-3xl border p-7 flex flex-col justify-between gap-6 ${
-                  pkg.isPopular
-                    ? 'bg-navy text-white border-navy shadow-xl'
-                    : 'bg-white text-navy border-navy/10 shadow-sm'
-                }`}
-              >
-                <div className="space-y-4">
-                  <h3 className="font-heading text-2xl font-bold">{pkg.name}</h3>
-                  <div className="font-heading text-3xl font-extrabold">
-                    ₹{pkg.priceINR.toLocaleString('en-IN')}
-                    {pkg.period ? <span className="text-sm font-normal opacity-75"> / {pkg.period}</span> : null}
-                  </div>
-                  <p className={`font-body text-sm ${pkg.isPopular ? 'text-steel' : 'text-navy/75'}`}>
-                    {pkg.tagline}
-                  </p>
-                  <ul className="space-y-2 pt-2">
-                    {pkg.features.map((feat) => (
-                      <li key={feat} className="flex items-start gap-2 text-sm font-body">
-                        <CheckCircle2 className={`w-4 h-4 shrink-0 mt-0.5 ${pkg.isPopular ? 'text-steel' : 'text-teal'}`} />
-                        <span>{feat}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+      <ProcessSteps
+        steps={service?.process || []}
+        eyebrow="How We Work"
+        title={service?.tagline || 'Ads that reach the right people'}
+        dark
+        image={consultantImg}
+      />
 
-                <Link
-                  to={`/contact?package=${pkg.id}`}
-                  className={`inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 font-body text-sm font-semibold transition-colors ${
-                    pkg.isPopular
-                      ? 'bg-white text-navy hover:bg-cloud'
-                      : 'bg-navy text-white hover:bg-midnight'
-                  }`}
-                >
-                  {pkg.ctaText || `Choose ${pkg.name}`}
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+      <PackageCards
+        packages={PRICING_PACKAGES.marketing || []}
+        eyebrow="Simple Pricing"
+        title="Marketing plans and prices"
+        popularLabel="Most Popular"
+      />
+
+      <FaqAccordion items={faqs} eyebrow="Good to Know" title="Questions? Answered." />
 
       <FreeAuditCTA />
     </>

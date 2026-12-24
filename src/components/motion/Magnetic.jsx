@@ -1,49 +1,57 @@
-import React, { useRef, useState, useEffect } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { motion, useMotionValue, useSpring } from 'framer-motion';
+import { SPRING } from '@/lib/motion';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
+import { EFFECTS_CONFIG } from '@/config/effects';
 
-export const Magnetic = ({
-  children,
-  strength = 0.25,
-  className = '',
-}) => {
+/**
+ * Magnetic hover — spring-physics pull toward the cursor.
+ * Fine-pointer (mouse/trackpad) devices only; static on touch
+ * and for reduced-motion visitors.
+ */
+export const Magnetic = ({ children, strength = 0.28, className = '' }) => {
   const ref = useRef(null);
-  const [position, setPosition] = useState({ x: 0, y: 0 });
-  const [isTouch, setIsTouch] = useState(false);
+  const [enabled, setEnabled] = useState(false);
   const prefersReducedMotion = useReducedMotion();
 
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+  const springX = useSpring(x, SPRING.magnetic);
+  const springY = useSpring(y, SPRING.magnetic);
+
   useEffect(() => {
-    setIsTouch(window.matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window);
+    setEnabled(
+      EFFECTS_CONFIG.magneticHover &&
+        window.matchMedia('(hover: hover) and (pointer: fine)').matches
+    );
   }, []);
 
-  if (prefersReducedMotion || isTouch) {
+  if (prefersReducedMotion || !enabled) {
     return <div className={`inline-block ${className}`}>{children}</div>;
   }
 
   const handleMouseMove = (e) => {
     if (!ref.current) return;
     const { left, top, width, height } = ref.current.getBoundingClientRect();
-    const x = (e.clientX - (left + width / 2)) * strength;
-    const y = (e.clientY - (top + height / 2)) * strength;
-    setPosition({ x, y });
+    const clamp = (v, max) => Math.max(-max, Math.min(max, v));
+    x.set(clamp((e.clientX - (left + width / 2)) * strength, 18));
+    y.set(clamp((e.clientY - (top + height / 2)) * strength, 14));
   };
-
   const handleMouseLeave = () => {
-    setPosition({ x: 0, y: 0 });
+    x.set(0);
+    y.set(0);
   };
 
   return (
-    <div
+    <motion.div
       ref={ref}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      style={{
-        transform: `translate3d(${position.x}px, ${position.y}px, 0)`,
-        transition: 'transform 0.25s cubic-bezier(0.16, 1, 0.3, 1)',
-      }}
+      style={{ x: springX, y: springY }}
       className={`inline-block ${className}`}
     >
       {children}
-    </div>
+    </motion.div>
   );
 };
 

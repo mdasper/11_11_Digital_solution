@@ -1,9 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUp, ArrowUpRight, Check, Copy, Mail, Phone, MessageCircle, Linkedin } from 'lucide-react';
-import logoImg from '@/assets/logo-dark-bg.png';
+import logoImg from '@/assets/logo-light-enhanced.png';
 import { MAIN_NAV_ITEMS, SERVICES_MEGA_MENU, CONTACT_INFO } from '@/data/navigation';
 import { gsap } from '@/lib/gsap';
+import { LetterStream } from '@/components/motion/LetterStream';
 import {
   useReducedMotion,
   getStoredReducedMotion,
@@ -92,7 +93,7 @@ export const Footer = () => {
     if (window.lenis && typeof window.lenis.scrollTo === 'function') {
       window.lenis.scrollTo(0);
     } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
     }
   };
 
@@ -104,19 +105,22 @@ export const Footer = () => {
     <footer
       ref={footerRef}
       data-theme="dark"
-      className="relative bg-midnight text-white rounded-t-[2rem] sm:rounded-t-[3rem] border-t border-steel/15 overflow-hidden"
+      className="noise relative w-full overflow-hidden bg-dark-grad text-white"
     >
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-16 sm:pt-20 pb-24 sm:pb-12">
+      <div className="hairline-grad absolute inset-x-0 top-0" aria-hidden="true" />
+      <div className="mesh-dark pointer-events-none absolute inset-0" aria-hidden="true" />
+      <div className="animate-orb pointer-events-none absolute -top-32 right-[-6rem] h-80 w-80 rounded-full bg-teal-vivid/25 blur-3xl" aria-hidden="true" />
+      <div className="pointer-events-none absolute bottom-10 left-[-7rem] h-72 w-72 rounded-full bg-highlight/10 blur-3xl" aria-hidden="true" />
+      <div className="relative z-10 w-full px-[clamp(1.25rem,4vw,4.5rem)] pb-24 pt-16 sm:pb-12 sm:pt-20">
         {/* Top: Headline + Gmail + Copy */}
         <div className="pb-12 sm:pb-16 border-b border-steel/15 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
           <div className="space-y-4">
-            <span className="inline-flex items-center gap-2 rounded-full border border-steel/30 bg-white/5 px-3.5 py-1 font-body text-xs font-semibold uppercase tracking-[0.18em] text-steel">
-              <span className="h-1.5 w-1.5 rounded-full bg-teal" />
-              Start a Conversation
+            <span className="eyebrow eyebrow-dark">
+              Say Hello
             </span>
-            <h2 className="font-heading text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight">
-              Have an idea?
-            </h2>
+            <LetterStream as="h2" className="font-heading text-4xl font-bold tracking-tight text-white sm:text-5xl md:text-6xl">
+              Have an <span className="text-gradient-light">idea? Let’s build it.</span>
+            </LetterStream>
           </div>
 
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
@@ -124,17 +128,17 @@ export const Footer = () => {
               href={CONTACT_INFO.gmailComposeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2.5 min-h-[44px] rounded-full bg-white text-navy px-5 py-2.5 font-body text-sm sm:text-base font-semibold hover:bg-cloud transition-colors"
+              className="group inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full bg-white px-5 py-2.5 font-body text-sm font-semibold text-navy-deep shadow-lift transition-all duration-300 ease-brand hover:-translate-y-0.5 hover:bg-cloud focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-highlight sm:text-base"
             >
               <Mail className="w-4 h-4 text-teal shrink-0" />
               <span className="truncate">{CONTACT_INFO.email}</span>
-              <ArrowUpRight className="w-4 h-4 shrink-0" />
+              <ArrowUpRight className="h-4 w-4 shrink-0 transition-transform duration-300 ease-brand group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
             </a>
 
             <button
               type="button"
               onClick={handleCopyEmail}
-              className="inline-flex items-center justify-center gap-2 min-h-[44px] rounded-full border border-steel/35 bg-white/5 px-5 py-2.5 font-body text-sm font-semibold text-white hover:bg-white/10 transition-colors"
+              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-steel/35 bg-white/5 px-5 py-2.5 font-body text-sm font-semibold text-white backdrop-blur transition-all duration-300 ease-brand hover:-translate-y-0.5 hover:border-steel/60 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-highlight"
             >
               {copied ? (
                 <>
@@ -144,7 +148,7 @@ export const Footer = () => {
               ) : (
                 <>
                   <Copy className="w-4 h-4 text-steel" />
-                  <span>Copy email</span>
+                  <span>Copy our email</span>
                 </>
               )}
             </button>
@@ -155,15 +159,17 @@ export const Footer = () => {
         <div className="py-12 sm:py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 border-b border-steel/15">
           {/* Brand Summary */}
           <div className="lg:col-span-4 space-y-4">
-            <Link to="/" className="inline-block">
+            <Link to="/" aria-label="11 11 Digital Solutions — home" className="inline-block rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-highlight">
+              <span className="inline-flex rounded-[20px] bg-white px-4 py-2.5 shadow-lift">
               <img
                 src={logoImg}
                 alt="11 11 Digital Solutions"
-                className="h-9 w-auto object-contain"
+                className="h-14 w-auto object-contain transition-transform duration-300 ease-brand hover:scale-[1.03] sm:h-16"
               />
+              </span>
             </Link>
             <p className="font-body text-sm sm:text-base text-steel/85 leading-relaxed max-w-sm">
-              Custom websites, targeted digital marketing, reels production, and video editing built for businesses that care about craft.
+              Websites that bring you customers, ads that reach the right people, and short videos people actually watch.
             </p>
             <p className="font-body text-xs text-steel/60">
               {CONTACT_INFO.location}
@@ -172,7 +178,7 @@ export const Footer = () => {
 
           {/* Pages */}
           <div className="lg:col-span-2 space-y-3">
-            <h3 className="font-heading text-xs font-bold uppercase tracking-widest text-steel/70">
+            <h3 className="flex items-center gap-2.5 font-heading text-xs font-bold uppercase tracking-[0.18em] text-steel/80 after:h-px after:w-6 after:bg-gradient-to-r after:from-highlight/70 after:to-transparent">
               Pages
             </h3>
             <ul className="space-y-1">
@@ -180,7 +186,7 @@ export const Footer = () => {
                 <li key={item.href}>
                   <Link
                     to={item.href}
-                    className="inline-flex items-center min-h-[44px] font-body text-sm text-white/90 hover:text-steel transition-colors"
+                    className="link-underline inline-flex min-h-[44px] items-center font-body text-[15px] text-white/85 transition-all duration-200 hover:translate-x-1 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-highlight"
                   >
                     {item.label}
                   </Link>
@@ -191,7 +197,7 @@ export const Footer = () => {
 
           {/* Services */}
           <div className="lg:col-span-3 space-y-3">
-            <h3 className="font-heading text-xs font-bold uppercase tracking-widest text-steel/70">
+            <h3 className="flex items-center gap-2.5 font-heading text-xs font-bold uppercase tracking-[0.18em] text-steel/80 after:h-px after:w-6 after:bg-gradient-to-r after:from-highlight/70 after:to-transparent">
               Services
             </h3>
             <ul className="space-y-1">
@@ -199,7 +205,7 @@ export const Footer = () => {
                 <li key={service.href}>
                   <Link
                     to={service.href}
-                    className="inline-flex items-center min-h-[44px] font-body text-sm text-white/90 hover:text-steel transition-colors"
+                    className="link-underline inline-flex min-h-[44px] items-center font-body text-[15px] text-white/85 transition-all duration-200 hover:translate-x-1 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-highlight"
                   >
                     {service.title}
                   </Link>
@@ -210,16 +216,16 @@ export const Footer = () => {
 
           {/* Contact */}
           <div className="lg:col-span-3 space-y-3">
-            <h3 className="font-heading text-xs font-bold uppercase tracking-widest text-steel/70">
+            <h3 className="flex items-center gap-2.5 font-heading text-xs font-bold uppercase tracking-[0.18em] text-steel/80 after:h-px after:w-6 after:bg-gradient-to-r after:from-highlight/70 after:to-transparent">
               Contact
             </h3>
             <ul className="space-y-1">
               <li>
                 <a
                   href={`tel:+${CONTACT_INFO.phoneRaw}`}
-                  className="inline-flex items-center gap-2.5 min-h-[44px] font-body text-sm text-white/90 hover:text-steel transition-colors"
+                  className="group inline-flex min-h-[44px] items-center gap-3 font-body text-[15px] text-white/85 transition-all duration-200 hover:translate-x-1 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-highlight"
                 >
-                  <Phone className="w-4 h-4 text-teal shrink-0" />
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-steel/25 bg-white/5 transition-colors group-hover:border-teal-vivid/60 group-hover:bg-teal-vivid/25"><Phone className="h-4 w-4 text-steel" aria-hidden="true" /></span>
                   <span>{CONTACT_INFO.phone}</span>
                 </a>
               </li>
@@ -228,9 +234,9 @@ export const Footer = () => {
                   href={CONTACT_INFO.whatsappInquiryUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 min-h-[44px] font-body text-sm text-white/90 hover:text-steel transition-colors"
+                  className="group inline-flex min-h-[44px] items-center gap-3 font-body text-[15px] text-white/85 transition-all duration-200 hover:translate-x-1 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-highlight"
                 >
-                  <MessageCircle className="w-4 h-4 text-[#25D366] shrink-0" />
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-steel/25 bg-white/5 transition-colors group-hover:border-[#25D366]/50 group-hover:bg-[#25D366]/15"><MessageCircle className="h-4 w-4 text-[#25D366]" aria-hidden="true" /></span>
                   <span>WhatsApp</span>
                 </a>
               </li>
@@ -239,9 +245,9 @@ export const Footer = () => {
                   href={CONTACT_INFO.linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 min-h-[44px] font-body text-sm text-white/90 hover:text-steel transition-colors"
+                  className="group inline-flex min-h-[44px] items-center gap-3 font-body text-[15px] text-white/85 transition-all duration-200 hover:translate-x-1 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-highlight"
                 >
-                  <Linkedin className="w-4 h-4 text-steel shrink-0" />
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-steel/25 bg-white/5 transition-colors group-hover:border-steel/60 group-hover:bg-white/10"><Linkedin className="h-4 w-4 text-steel" aria-hidden="true" /></span>
                   <span>LinkedIn</span>
                 </a>
               </li>
@@ -259,7 +265,7 @@ export const Footer = () => {
             {WORDMARK_LETTERS.map((char, idx) => (
               <span
                 key={idx}
-                className="wordmark-letter inline-block text-teal hover:text-steel transition-colors duration-200 cursor-default"
+                className="wordmark-letter inline-block cursor-default bg-gradient-to-b from-white via-steel to-teal-vivid bg-clip-text text-transparent transition-all duration-300 hover:-translate-y-1 hover:from-highlight hover:via-white hover:to-teal-vivid"
               >
                 {char === ' ' ? '\u00A0' : char}
               </span>
@@ -281,7 +287,7 @@ export const Footer = () => {
               type="button"
               onClick={() => setStoredReducedMotion(!getStoredReducedMotion())}
               aria-pressed={reducedMotion}
-              className="inline-flex items-center gap-1.5 rounded-full border border-steel/30 px-3 py-1 text-xs font-semibold text-steel hover:text-white hover:border-steel transition-colors"
+              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-steel/30 px-3.5 py-1 text-xs font-semibold text-steel transition-all duration-200 hover:border-steel hover:bg-white/5 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-highlight"
             >
               Motion: {reducedMotion ? 'Reduced' : 'On'}
             </button>
@@ -291,7 +297,7 @@ export const Footer = () => {
             type="button"
             onClick={scrollToTop}
             aria-label="Back to top"
-            className="inline-flex items-center gap-3 min-h-[44px] px-3 py-1.5 rounded-full hover:bg-white/5 transition-colors text-white"
+            className="group inline-flex min-h-[48px] items-center gap-3 rounded-full border border-transparent px-3 py-1.5 text-white transition-all duration-300 ease-brand hover:-translate-y-0.5 hover:border-steel/30 hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-highlight"
           >
             <span className="text-xs font-semibold uppercase tracking-wider text-steel">
               Back to top
@@ -312,14 +318,14 @@ export const Footer = () => {
                   cy="22"
                   r={ringRadius}
                   fill="none"
-                  stroke="#507F91"
+                  stroke="#0E5566"
                   strokeWidth="2"
                   strokeDasharray={ringCircumference}
                   strokeDashoffset={ringOffset}
                   strokeLinecap="round"
                 />
               </svg>
-              <ArrowUp className="w-4 h-4 absolute text-white" />
+              <ArrowUp className="absolute h-4 w-4 text-white transition-transform duration-300 ease-brand group-hover:-translate-y-0.5" aria-hidden="true" />
             </span>
           </button>
         </div>

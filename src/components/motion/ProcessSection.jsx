@@ -1,38 +1,53 @@
 import React, { useEffect, useRef } from 'react';
 import { gsap } from '@/lib/gsap';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
+import { AmbientBackground, Eyebrow, CARD_SHADOW } from '@/components/home/premium';
+import { FadeUp } from '@/components/motion/FadeUp';
+import { LetterStream } from '@/components/motion/LetterStream';
 import discoverSvg from '@/assets/process/discover.svg';
 import designSvg from '@/assets/process/design.svg';
 import buildSvg from '@/assets/process/build.svg';
 import launchSvg from '@/assets/process/launch.svg';
+import teamMeeting from '@/assets/stock/team-meeting.jpg';
+import designDesk from '@/assets/stock/design-desk.jpg';
+import webCode from '@/assets/stock/web-code.jpg';
+import handshake from '@/assets/stock/handshake.jpg';
 
 const STEPS = [
   {
     number: '01',
-    title: 'Discover',
+    title: 'Listen',
+    photo: teamMeeting,
+    photoAlt: 'Team discovering project goals around a table with laptops',
     description:
-      'We learn your business, audience, and goals so every design and technical decision has a clear purpose.',
+      'We listen first. We learn about your business, your customers and your goals.',
     icon: discoverSvg,
   },
   {
     number: '02',
     title: 'Design',
+    photo: designDesk,
+    photoAlt: 'Designer desk with sketches and design tools seen from above',
     description:
-      'We craft the visual system, layout hierarchy, and motion direction tailored to your brand.',
+      'We design the look, the words and the movement, made to fit your brand.',
     icon: designSvg,
   },
   {
     number: '03',
     title: 'Build',
+    photo: webCode,
+    photoAlt: 'Developer building the website on a laptop beside a phone',
     description:
-      'We engineer responsive, accessible code and produce cohesive video and marketing assets.',
+      'We build your website, videos and ads, all in one consistent style.',
     icon: buildSvg,
   },
   {
     number: '04',
-    title: 'Launch',
+    title: 'Launch and Grow',
+    photo: handshake,
+    photoAlt: 'Shaking hands with the client at launch',
     description:
-      'We test across devices, deploy cleanly, and support you as your business grows.',
+      'We test everything, go live, and stay with you as you grow.',
     icon: launchSvg,
   },
 ];
@@ -40,19 +55,15 @@ const STEPS = [
 export const ProcessSection = () => {
   const sectionRef = useRef(null);
   const pathRef = useRef(null);
+  const mobileLineRef = useRef(null);
   const reducedMotion = useReducedMotion();
 
   useEffect(() => {
     if (reducedMotion || !sectionRef.current) return;
-
     const ctx = gsap.context(() => {
       if (pathRef.current) {
         const length = pathRef.current.getTotalLength();
-        gsap.set(pathRef.current, {
-          strokeDasharray: length,
-          strokeDashoffset: length,
-        });
-
+        gsap.set(pathRef.current, { strokeDasharray: length, strokeDashoffset: length });
         gsap.to(pathRef.current, {
           strokeDashoffset: 0,
           ease: 'none',
@@ -64,72 +75,98 @@ export const ProcessSection = () => {
           },
         });
       }
-
-      const cards = sectionRef.current.querySelectorAll('.process-card');
-      cards.forEach((card, idx) => {
-        const fromX = idx % 2 === 0 ? -24 : 24;
+      if (mobileLineRef.current) {
+        gsap.fromTo(
+          mobileLineRef.current,
+          { scaleY: 0 },
+          {
+            scaleY: 1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: 'top 65%',
+              end: 'bottom 75%',
+              scrub: 0.6,
+            },
+          }
+        );
+      }
+      sectionRef.current.querySelectorAll('.process-card').forEach((card, idx) => {
         gsap.from(card, {
-          x: fromX,
+          x: idx % 2 === 0 ? -36 : 36,
+          y: 16,
           opacity: 0,
-          duration: 0.6,
-          ease: 'power2.out',
-          scrollTrigger: {
-            trigger: card,
-            start: 'top 85%',
-            once: true,
-          },
+          duration: 0.75,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: card, start: 'top 86%', once: true },
+        });
+      });
+      sectionRef.current.querySelectorAll('.process-node').forEach((node) => {
+        gsap.from(node, {
+          scale: 0.4,
+          opacity: 0,
+          duration: 0.55,
+          ease: 'back.out(2.2)',
+          scrollTrigger: { trigger: node, start: 'top 86%', once: true },
         });
       });
     }, sectionRef);
-
     return () => ctx.revert();
   }, [reducedMotion]);
 
   return (
     <section
       ref={sectionRef}
-      data-theme="light"
-      className="py-20 sm:py-28 bg-surface relative overflow-hidden border-b border-navy/10"
+      data-theme="dark"
+      className="mesh-dark noise relative overflow-x-clip border-b border-white/10 bg-gradient-to-b from-midnight via-navy to-navy-deep py-20 text-white sm:py-28"
     >
-      <div className="max-w-5xl mx-auto px-5 sm:px-8 lg:px-12 relative">
-        <div className="text-center max-w-2xl mx-auto mb-14 sm:mb-20">
-          <span className="inline-flex items-center gap-2 rounded-full border border-steel/50 bg-cloud px-4 py-1.5 font-body text-xs font-semibold uppercase tracking-[0.18em] text-teal mb-4">
-            <span className="h-1.5 w-1.5 rounded-full bg-teal" />
-            How We Work
-          </span>
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-navy tracking-tight">
-            From idea to launch, step by step.
-          </h2>
-        </div>
+      <AmbientBackground variant="dark" />
+      <div className="relative w-full px-[clamp(1.25rem,4vw,4.5rem)]">
+        <FadeUp className="mx-auto mb-14 max-w-2xl text-center sm:mb-20">
+          <Eyebrow dark className="mb-5">How We Work</Eyebrow>
+          <LetterStream as="h2" className="font-display text-3xl font-extrabold tracking-[-0.025em] text-white sm:text-4xl md:text-5xl">
+            From first call to launch day, <span className="serif-accent bg-gradient-to-r from-[#A9CBDD] to-[#57C4CE] bg-clip-text text-[1.08em] text-transparent">simple and clear.</span>
+          </LetterStream>
+        </FadeUp>
 
         <div className="relative">
-          {/* Mobile straight vertical line */}
+          {/* Mobile line: track + scrubbed progress */}
+          <div aria-hidden="true" className="absolute bottom-4 left-5 top-4 w-0.5 rounded-full bg-white/15 md:hidden" />
           <div
+            ref={mobileLineRef}
             aria-hidden="true"
-            className="md:hidden absolute left-5 top-4 bottom-4 w-0.5 bg-steel/40"
+            className="absolute bottom-4 left-5 top-4 w-0.5 origin-top rounded-full bg-gradient-to-b from-teal to-navy md:hidden"
+            style={reducedMotion ? undefined : { transform: 'scaleY(0)' }}
           />
 
-          {/* Desktop flowing ribbon SVG path */}
+          {/* Desktop flowing ribbon */}
           <svg
             aria-hidden="true"
             viewBox="0 0 120 800"
             preserveAspectRatio="none"
-            className="hidden md:block absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-28 h-full pointer-events-none"
+            className="pointer-events-none absolute bottom-0 left-1/2 top-0 hidden h-full w-28 -translate-x-1/2 md:block"
           >
+            <defs>
+              <linearGradient id="processLineGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#146C7E" />
+                <stop offset="100%" stopColor="#1D3550" />
+              </linearGradient>
+            </defs>
             <path
               d="M60 0 C105 130, 15 260, 60 400 C105 540, 15 670, 60 800"
               fill="none"
-              stroke="#A8C4DB"
-              strokeOpacity="0.35"
+              stroke="#A9CBDD"
+              strokeOpacity="0.4"
               strokeWidth="3"
             />
             <path
               ref={pathRef}
               d="M60 0 C105 130, 15 260, 60 400 C105 540, 15 670, 60 800"
               fill="none"
-              stroke="#507F91"
-              strokeWidth="3"
+              stroke="url(#processLineGrad)"
+              strokeWidth="3.5"
               strokeLinecap="round"
+              style={{ filter: 'drop-shadow(0 2px 6px rgba(27,154,170,0.45))' }}
             />
           </svg>
 
@@ -143,30 +180,48 @@ export const ProcessSection = () => {
                     isLeft ? 'md:flex-row' : 'md:flex-row-reverse'
                   }`}
                 >
-                  {/* Node */}
-                  <div className="absolute left-5 md:left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-navy text-white border-4 border-surface shadow-md flex items-center justify-center font-heading text-xs font-bold z-10">
+                  <div className="process-node absolute left-5 z-10 flex h-11 w-11 -translate-x-1/2 items-center justify-center rounded-full bg-gradient-to-br from-teal to-navy font-display text-xs font-extrabold text-white shadow-[0_12px_28px_-8px_rgba(29,53,80,0.65)] ring-4 ring-navy md:left-1/2">
                     {step.number}
+                    <span aria-hidden="true" className="absolute inset-0 -z-10 animate-ping rounded-full bg-teal/30" />
                   </div>
 
-                  {/* Card */}
                   <div
-                    className={`process-card ml-14 md:ml-0 w-full md:w-[43%] rounded-3xl border border-navy/10 bg-cloud/70 p-6 sm:p-7 shadow-sm`}
+                    className={`process-card group relative ml-14 w-full overflow-hidden rounded-[24px] border border-navy/10 bg-white/85 p-6 backdrop-blur-md transition-all duration-500 hover:-translate-y-1 hover:border-teal/35 sm:p-7 md:ml-0 md:w-[43%] ${CARD_SHADOW}`}
                   >
-                    <div className="flex items-center gap-3 mb-3">
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -right-1 -top-5 select-none font-display text-7xl font-extrabold leading-none tracking-tighter text-navy/[0.05] transition-colors duration-500 group-hover:text-teal/10"
+                    >
+                      {step.number}
+                    </span>
+                    <div className="relative mb-5 aspect-[16/9] overflow-hidden rounded-2xl bg-midnight ring-1 ring-navy/10">
                       <img
-                        src={step.icon}
-                        alt=""
-                        aria-hidden="true"
+                        src={step.photo}
+                        alt={step.photoAlt}
                         loading="lazy"
-                        className="w-8 h-8 object-contain"
+                        decoding="async"
+                        className="h-full w-full object-cover transition-transform duration-[1100ms] ease-out motion-safe:group-hover:scale-110"
                       />
-                      <h3 className="font-heading text-xl sm:text-2xl font-bold text-navy">
+                      <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-midnight/65 via-transparent to-transparent" />
+                      <span className="absolute bottom-3 left-3 rounded-full bg-midnight/55 px-3 py-1 font-body text-[10px] font-bold uppercase tracking-[0.18em] text-steel backdrop-blur-md">
+                        Step {step.number} — {step.title}
+                      </span>
+                    </div>
+                    <div className="relative mb-3.5 flex items-center gap-3.5">
+                      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-steel/50 bg-gradient-to-br from-cloud to-steel/40 shadow-inner transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110">
+                        <img src={step.icon} alt="" aria-hidden="true" loading="lazy" className="h-7 w-7 object-contain" />
+                      </span>
+                      <h3 className="font-display text-xl font-extrabold tracking-tight text-navy sm:text-2xl">
                         {step.title}
                       </h3>
                     </div>
-                    <p className="font-body text-sm sm:text-base text-navy/80 leading-relaxed">
+                    <p className="relative font-body text-sm leading-relaxed text-navy/80 sm:text-base">
                       {step.description}
                     </p>
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-x-6 bottom-0 h-0.5 origin-left scale-x-0 rounded-full bg-gradient-to-r from-teal to-navy transition-transform duration-500 group-hover:scale-x-100"
+                    />
                   </div>
 
                   <div className="hidden md:block md:w-[43%]" />

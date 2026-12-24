@@ -4,47 +4,47 @@ import { PROJECTS } from '@/data/projects';
 export const HELPER_QUESTIONS = [
   {
     id: 'businessType',
-    question: 'What type of business do you run?',
+    question: 'What kind of business do you run?',
     options: [
-      { value: 'healthcare', label: 'Healthcare / Clinic' },
+      { value: 'healthcare', label: 'Hospital / Clinic' },
       { value: 'export', label: 'Export / Manufacturing' },
-      { value: 'apparel', label: 'Apparel / Retail' },
-      { value: 'media', label: 'Media / Creative Studio' },
+      { value: 'apparel', label: 'Clothing / Retail' },
+      { value: 'media', label: 'Media / Creative Work' },
       { value: 'other', label: 'Other Business' },
     ],
   },
   {
     id: 'onlinePresence',
-    question: 'What is your current online presence?',
+    question: 'How do people find you online today?',
     options: [
       { value: 'none', label: 'No website yet' },
-      { value: 'outdated', label: 'Outdated website' },
-      { value: 'social', label: 'Social media only' },
-      { value: 'active', label: 'Active website, need growth' },
+      { value: 'outdated', label: 'I have an old website' },
+      { value: 'social', label: 'Only on social media' },
+      { value: 'active', label: 'I have a website, I want more customers' },
     ],
   },
   {
     id: 'mainGoal',
-    question: 'What is your main goal right now?',
+    question: 'What do you want most right now?',
     options: [
-      { value: 'website', label: 'Launch or redesign a website' },
-      { value: 'leads', label: 'Get more enquiries & leads' },
-      { value: 'reels', label: 'Grow with short-form reels' },
-      { value: 'editing', label: 'Edit existing video footage' },
+      { value: 'website', label: 'A new or better website' },
+      { value: 'leads', label: 'More enquiries and customers' },
+      { value: 'reels', label: 'Grow with reels and short videos' },
+      { value: 'editing', label: 'Edit videos I already have' },
     ],
   },
   {
     id: 'timeline',
-    question: 'What is your target timeline?',
+    question: 'When do you want it ready?',
     options: [
       { value: 'urgent', label: 'Within 2 weeks' },
       { value: 'month', label: '2–4 weeks' },
-      { value: 'flexible', label: '1–2 months / Flexible' },
+      { value: 'flexible', label: '1–2 months, no rush' },
     ],
   },
   {
     id: 'budget',
-    question: 'What budget range fits best?',
+    question: 'What budget feels right?',
     options: [
       { value: 'under-10k', label: 'Under ₹10,000' },
       { value: '10k-25k', label: '₹10,000 – ₹25,000' },
@@ -68,7 +68,7 @@ export function getRecommendations(answers) {
       recs.push({
         title: pkg.name,
         price: `₹${pkg.priceINR.toLocaleString('en-IN')}`,
-        reason: 'Matches your website goal and selected budget range.',
+        reason: 'This fits your goal and your budget.',
         id: pkg.id,
       });
     }
@@ -80,7 +80,7 @@ export function getRecommendations(answers) {
       recs.push({
         title: mkt.name,
         price: `₹${mkt.priceINR.toLocaleString('en-IN')}`,
-        reason: 'Pairs with your site to bring targeted enquiries.',
+        reason: 'Works with your website to bring real enquiries.',
         id: mkt.id,
       });
     }
@@ -93,7 +93,7 @@ export function getRecommendations(answers) {
       recs.push({
         title: reelPkg.name,
         price: `₹${reelPkg.priceINR.toLocaleString('en-IN')}`,
-        reason: 'Built for consistent 9:16 vertical short-form content.',
+        reason: 'Made for regular reels in phone size (9:16).',
         id: reelPkg.id,
       });
     }
@@ -102,8 +102,8 @@ export function getRecommendations(answers) {
   if (mainGoal === 'editing') {
     recs.push({
       title: 'Custom Video Editing',
-      price: 'Custom Quote',
-      reason: 'Tailored post-production and DaVinci colour grading for your footage.',
+      price: 'Price on request',
+      reason: 'Editing and beautiful colour, made for your footage.',
       id: 'editing',
     });
   }

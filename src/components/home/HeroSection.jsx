@@ -1,19 +1,84 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useOutletContext } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, Play, Sliders, TrendingUp } from 'lucide-react';
+import {
+  motion,
+  AnimatePresence,
+  useMotionValue,
+  useSpring,
+  useTransform,
+  useScroll,
+} from 'framer-motion';
+import { ArrowRight, Play, ChevronDown } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
-import { DeviceMockup } from '@/components/ui/DeviceMockup';
-import { HeroRibbonAccent } from '@/components/home/HeroRibbonAccent';
-import { gsap } from '@/lib/gsap';
+import { Magnetic } from '@/components/motion/Magnetic';
+import { AmbientBackground, ShineSweep } from '@/components/home/premium';
+import { LetterStream } from '@/components/motion/LetterStream';
+import logoLight from '@/assets/logo-light-enhanced.png';
+import { PROJECTS } from '@/data/projects';
 import { DURATION, EASE } from '@/lib/motion';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 
-import craftWeb from '@/assets/crafts/craft-web.jpg';
-import craftReels from '@/assets/crafts/craft-reels.jpg';
-import craftEditing from '@/assets/crafts/craft-editing.jpg';
+import heroTeam from '@/assets/stock/hero-team.jpg';
+import webDesign from '@/assets/stock/web-design.jpg';
+import reelsFilming from '@/assets/stock/reels-filming.jpg';
 
-const ROTATING_WORDS = ['Websites', 'Campaigns', 'Reels', 'Edits'];
+const ROTATING_WORDS = ['Websites', 'Ads', 'Reels', 'Videos'];
+
+/* Real-photo hero mosaic: the team at work, a website being sketched and
+   a reel being filmed. The "Now making" switcher stays in sync with the
+   rotating headline word. */
+function CraftingSwitcher({ activeIndex, onSelect, reducedMotion }) {
+  return (
+    <div className="absolute inset-x-0 bottom-0 z-10 flex items-end justify-between gap-3 p-4 sm:p-5">
+      <div className="min-w-0">
+        <div className="font-body text-[10px] font-bold uppercase tracking-[0.22em] text-steel">
+          Now making
+        </div>
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={ROTATING_WORDS[activeIndex]}
+            initial={reducedMotion ? false : { y: 10, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            exit={reducedMotion ? undefined : { y: -10, opacity: 0 }}
+            transition={{ duration: 0.3, ease: EASE.out }}
+            className="font-display text-base font-bold text-white sm:text-lg"
+          >
+            {ROTATING_WORDS[activeIndex]}
+          </motion.div>
+        </AnimatePresence>
+      </div>
+      <div className="flex shrink-0 gap-1.5 pb-1" role="tablist" aria-label="Hero showcase">
+        {ROTATING_WORDS.map((word, i) => (
+          <button
+            key={word}
+            type="button"
+            role="tab"
+            aria-selected={i === activeIndex}
+            aria-label={`Show ${word}`}
+            onClick={() => onSelect(i)}
+            className="group/bar py-1.5"
+          >
+            <span
+              className={`block h-1 rounded-full transition-all duration-500 ${
+                i === activeIndex ? 'w-7 bg-white' : 'w-3.5 bg-white/35 group-hover/bar:bg-white/70'
+              }`}
+            />
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function PhotoLabel({ children, className = '' }) {
+  return (
+    <span
+      className={`absolute z-10 inline-flex items-center gap-1.5 rounded-full bg-midnight/55 px-3 py-1 font-body text-[10px] font-bold uppercase tracking-[0.18em] text-steel backdrop-blur-md ${className}`}
+    >
+      {children}
+    </span>
+  );
+}
 
 export const HeroSection = () => {
   const outletContext = useOutletContext() || {};
@@ -21,30 +86,33 @@ export const HeroSection = () => {
   const [wordIndex, setWordIndex] = useState(0);
   const [isInView, setIsInView] = useState(true);
   const [isTouch, setIsTouch] = useState(false);
-  const [mouseOffset, setMouseOffset] = useState({ x: 0, y: 0 });
-
   const sectionRef = useRef(null);
-  const headlineRef = useRef(null);
-  const collageRef = useRef(null);
-  const card1Ref = useRef(null);
-  const card2Ref = useRef(null);
-  const card3Ref = useRef(null);
-  const card4Ref = useRef(null);
-
   const prefersReducedMotion = useReducedMotion();
+
+  const mx = useMotionValue(0);
+  const my = useMotionValue(0);
+  const sx = useSpring(mx, { stiffness: 55, damping: 16, mass: 0.6 });
+  const sy = useSpring(my, { stiffness: 55, damping: 16, mass: 0.6 });
+  const laptopX = useTransform(sx, (v) => v * -16);
+  const laptopY = useTransform(sy, (v) => v * -10);
+  const phoneX = useTransform(sx, (v) => v * 24);
+  const phoneY = useTransform(sy, (v) => v * 16);
+  const editX = useTransform(sx, (v) => v * 14);
+  const orbX = useTransform(sx, (v) => v * 34);
+
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start start', 'end start'] });
+  const headlineScrollY = useTransform(scrollYProgress, [0, 1], [0, prefersReducedMotion ? 0 : -56]);
+  const collageScrollY = useTransform(scrollYProgress, [0, 1], [0, prefersReducedMotion ? 0 : 44]);
+  const fadeOut = useTransform(scrollYProgress, [0, 0.85], [1, prefersReducedMotion ? 1 : 0.25]);
 
   useEffect(() => {
     setIsTouch(window.matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window);
   }, []);
 
-  // Sync with RootLayout heroReady or preloader-exit event
   useEffect(() => {
-    if (outletContext.heroReady) {
-      setHeroReady(true);
-    }
+    if (outletContext.heroReady) setHeroReady(true);
     const handleExit = () => setHeroReady(true);
     window.addEventListener('1111:preloader-exit', handleExit);
-    // Fallback if preloader was already skipped
     const fallback = setTimeout(() => setHeroReady(true), 2500);
     return () => {
       window.removeEventListener('1111:preloader-exit', handleExit);
@@ -52,84 +120,48 @@ export const HeroSection = () => {
     };
   }, [outletContext.heroReady]);
 
-  // Pause animations when hero is off screen
   useEffect(() => {
     const el = sectionRef.current;
     if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => setIsInView(entry.isIntersecting),
-      { threshold: 0.05 }
-    );
+    const observer = new IntersectionObserver(([entry]) => setIsInView(entry.isIntersecting), {
+      threshold: 0.05,
+    });
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
 
-  // Rotate word without shifting layout
   useEffect(() => {
     if (prefersReducedMotion || !isInView) return;
-    const interval = setInterval(() => {
-      setWordIndex((prev) => (prev + 1) % ROTATING_WORDS.length);
-    }, 2400);
+    const interval = setInterval(
+      () => setWordIndex((prev) => (prev + 1) % ROTATING_WORDS.length),
+      2600
+    );
     return () => clearInterval(interval);
   }, [prefersReducedMotion, isInView]);
-
-  // Scroll-driven spread apart & headline upward drift (GSAP + ctx.revert)
-  useEffect(() => {
-    if (prefersReducedMotion || !sectionRef.current) return;
-
-    const ctx = gsap.context(() => {
-      if (headlineRef.current) {
-        gsap.to(headlineRef.current, {
-          y: -48,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: 'top top',
-            end: 'bottom top',
-            scrub: true,
-          },
-        });
-      }
-
-      const cards = [
-        { ref: card1Ref.current, x: -30, y: -25 },
-        { ref: card2Ref.current, x: 35, y: -20 },
-        { ref: card3Ref.current, x: -25, y: 30 },
-        { ref: card4Ref.current, x: 30, y: 25 },
-      ];
-
-      cards.forEach(({ ref, x, y }) => {
-        if (!ref) return;
-        gsap.to(ref, {
-          x,
-          y,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: 'top top',
-            end: 'bottom top',
-            scrub: true,
-          },
-        });
-      });
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, [prefersReducedMotion]);
 
   const handleMouseMove = (e) => {
     if (prefersReducedMotion || isTouch || !isInView || !sectionRef.current) return;
     const rect = sectionRef.current.getBoundingClientRect();
-    const nx = (e.clientX - rect.left) / rect.width - 0.5;
-    const ny = (e.clientY - rect.top) / rect.height - 0.5;
-    setMouseOffset({ x: nx, y: ny });
+    mx.set((e.clientX - rect.left) / rect.width - 0.5);
+    my.set((e.clientY - rect.top) / rect.height - 0.5);
   };
 
   const handleMouseLeave = () => {
-    setMouseOffset({ x: 0, y: 0 });
+    mx.set(0);
+    my.set(0);
   };
 
   const shouldAnimate = heroReady && isInView && !prefersReducedMotion;
+  const float = (distance, duration, delay = 0) =>
+    shouldAnimate
+      ? { animate: { y: [0, distance, 0] }, transition: { duration, delay, repeat: Infinity, ease: 'easeInOut' } }
+      : {};
+
+  const fadeIn = (delay) => ({
+    initial: prefersReducedMotion ? false : { opacity: 0, y: 22 },
+    animate: heroReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 22 },
+    transition: { duration: DURATION.base, delay, ease: EASE.out },
+  });
 
   return (
     <section
@@ -138,318 +170,317 @@ export const HeroSection = () => {
       data-theme="light"
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative min-h-[100svh] flex flex-col justify-center bg-cloud text-text pt-20 sm:pt-28 pb-12 sm:pb-16 overflow-hidden border-b border-navy/10"
+      className="noise relative flex min-h-[100svh] flex-col overflow-hidden border-b border-navy/10 bg-[linear-gradient(165deg,#FFFFFF_0%,#EDF3F7_45%,#DCE9F1_100%)] text-text"
     >
-      {/* Very Faint Giant 11 11 Watermark */}
-      <div
+      <AmbientBackground variant="light" />
+
+      <motion.div
         aria-hidden="true"
-        className="pointer-events-none select-none absolute inset-0 flex items-center justify-center overflow-hidden"
+        style={{ x: orbX }}
+        className="pointer-events-none absolute inset-0 flex select-none items-center justify-center overflow-hidden"
       >
-        <span
-          className="font-display font-extrabold text-[38vw] sm:text-[28vw] leading-none tracking-tighter text-navy"
-          style={{ opacity: 0.04 }}
-        >
+        <span className="font-display text-[42vw] font-extrabold leading-none tracking-tighter text-navy/[0.05] sm:text-[30vw]">
           11 11
         </span>
-      </div>
+      </motion.div>
 
-      <div className="relative z-10 w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-14 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-        {/* LEFT COLUMN: Eyebrow, Headline, Copy & CTAs */}
-        <div ref={headlineRef} className="lg:col-span-6 flex flex-col items-start">
-          {/* Eyebrow */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface border border-navy/15 shadow-sm mb-4 sm:mb-6">
-            <span className="w-2 h-2 rounded-full bg-teal" />
-            <span className="text-[11px] sm:text-xs font-mono font-bold uppercase tracking-[0.2em] text-muted">
-              Digital Agency
+      <motion.div
+        style={{ opacity: fadeOut }}
+        className="relative z-10 grid w-full flex-1 grid-cols-1 items-center gap-10 px-[clamp(1.25rem,4vw,4.5rem)] pb-10 pt-28 sm:pt-32 lg:grid-cols-12 lg:pt-28 lg:gap-8 lg:pb-6"
+      >
+        <motion.div style={{ y: headlineScrollY }} className="flex flex-col items-start lg:col-span-6">
+          <motion.div {...fadeIn(0.05)}>
+            <span className="inline-flex items-center gap-2.5 rounded-full border border-navy/10 bg-white/90 py-1.5 pl-3.5 pr-4 shadow-[0_6px_20px_-8px_rgba(29,53,80,0.3)] backdrop-blur-md">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute h-full w-full animate-ping rounded-full bg-teal opacity-60" />
+                <span className="relative h-2 w-2 rounded-full bg-teal" />
+              </span>
+              <span className="font-body text-[11px] font-bold uppercase tracking-[0.22em] text-navy">
+                Grow Online
+              </span>
+              <span aria-hidden="true" className="h-3 w-px bg-navy/15" />
+              <span className="hidden font-body text-[11px] font-semibold tracking-wide text-muted sm:inline">
+                Websites · Ads · Reels
+              </span>
             </span>
-          </div>
+          </motion.div>
 
-          {/* Masked Headline Lines */}
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-[4.25rem] font-display font-extrabold tracking-tight leading-[1.04] text-midnight mb-4 sm:mb-5">
-            <span className="block overflow-hidden">
-              <motion.span
-                className="block"
-                initial={prefersReducedMotion ? false : { y: '100%', opacity: 0 }}
-                animate={heroReady ? { y: '0%', opacity: 1 } : { y: '100%', opacity: 0 }}
-                transition={{ duration: DURATION.base, ease: EASE.out }}
-              >
-                Precision meets
-              </motion.span>
-            </span>
-            <span className="block overflow-hidden">
-              <motion.span
-                className="block text-gradient"
-                initial={prefersReducedMotion ? false : { y: '100%', opacity: 0 }}
-                animate={heroReady ? { y: '0%', opacity: 1 } : { y: '100%', opacity: 0 }}
-                transition={{ duration: DURATION.base, delay: 0.1, ease: EASE.out }}
-              >
-                passion.
-              </motion.span>
+          <h1 className="mb-5 mt-6 font-display text-[2.9rem] font-extrabold leading-[0.98] tracking-[-0.03em] text-navy-deep sm:text-6xl lg:text-[4.6rem] xl:text-[5.4rem]">
+            <LetterStream as="span" active={heroReady} delay={0.08} className="block pb-1">
+              We make brands
+            </LetterStream>
+            <span className="relative inline-block pb-2">
+              <LetterStream as="span" active={heroReady} delay={0.38} className="block">
+                <span className="serif-accent bg-gradient-to-r from-[#146C7E] via-[#1B9AAA] to-[#1D3550] bg-clip-text pr-2 text-[1.12em] text-transparent">people remember.</span>
+              </LetterStream>
+              <svg
+                  aria-hidden="true"
+                  viewBox="0 0 300 14"
+                  preserveAspectRatio="none"
+                  className="absolute -bottom-1 left-0 h-2.5 w-[4.6em] max-w-full sm:h-3"
+                >
+                  <motion.path
+                    d="M4 10 C 80 3, 200 3, 296 8"
+                    fill="none"
+                    stroke="#1B9AAA"
+                    strokeWidth="5"
+                    strokeLinecap="round"
+                    initial={prefersReducedMotion ? false : { pathLength: 0, opacity: 0 }}
+                    animate={heroReady ? { pathLength: 1, opacity: 0.55 } : { pathLength: 0, opacity: 0 }}
+                    transition={{ duration: 0.9, delay: 0.75, ease: EASE.out }}
+                  />
+                </svg>
             </span>
           </h1>
 
-          {/* Rotating Word Line (fixed width container prevents layout shift) */}
-          <div className="flex items-center gap-2 text-sm sm:text-base font-mono font-bold text-navy mb-3 sm:mb-4">
-            <span className="text-muted">Crafting</span>
-            <span className="relative inline-flex items-center justify-start w-[110px] h-6 overflow-hidden text-teal">
+          <motion.div
+            {...fadeIn(0.38)}
+            className="mb-4 flex items-center gap-2.5 font-display text-base font-bold text-navy sm:text-lg"
+          >
+            <span className="font-body font-semibold text-muted">Making</span>
+            <span className="relative inline-flex h-7 w-[128px] items-center overflow-hidden text-teal-deep sm:w-[142px]">
               <AnimatePresence mode="wait">
                 <motion.span
                   key={ROTATING_WORDS[wordIndex]}
-                  initial={prefersReducedMotion ? false : { y: 14, opacity: 0 }}
-                  animate={{ y: 0, opacity: 1 }}
-                  exit={prefersReducedMotion ? undefined : { y: -14, opacity: 0 }}
-                  transition={{ duration: 0.28, ease: EASE.out }}
+                  initial={prefersReducedMotion ? false : { y: 16, opacity: 0, filter: 'blur(4px)' }}
+                  animate={{ y: 0, opacity: 1, filter: 'blur(0px)' }}
+                  exit={prefersReducedMotion ? undefined : { y: -16, opacity: 0, filter: 'blur(4px)' }}
+                  transition={{ duration: 0.32, ease: EASE.out }}
                   className="absolute left-0"
                 >
                   {ROTATING_WORDS[wordIndex]}
                 </motion.span>
               </AnimatePresence>
             </span>
-          </div>
+            <span aria-hidden="true" className="hidden h-px w-14 bg-gradient-to-r from-teal/60 to-transparent sm:block" />
+          </motion.div>
 
-          {/* Short Description */}
-          <p className="text-sm sm:text-base lg:text-lg text-muted max-w-xl leading-relaxed mb-6 sm:mb-8">
-            Custom websites, performance marketing, viral reels and cinematic video editing built for ambitious brands.
-          </p>
+          <motion.p {...fadeIn(0.46)} className="mb-8 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
+            Websites that bring you customers. Ads that reach the right people. Short videos people actually watch.
+          </motion.p>
 
-          {/* Two Action Buttons (Primary visible on 360x700 without scrolling) */}
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 w-full sm:w-auto">
-            <Link to="/contact" className="w-full sm:w-auto">
-              <Button variant="primary" size="lg" className="w-full sm:w-auto justify-center shadow-brand-glow">
-                <span>Start a Project</span>
-                <ArrowRight className="w-4 h-4 ml-1.5" />
-              </Button>
-            </Link>
+          <motion.div {...fadeIn(0.54)} className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center sm:gap-4">
+            <Magnetic className="w-full sm:w-auto">
+              <Link to="/contact" className="block w-full sm:w-auto">
+                <Button variant="primary" size="lg" icon={false} className="w-full justify-center shadow-brand-glow sm:w-auto">
+                  <span>Start Your Project</span>
+                  <ArrowRight className="ml-1.5 h-4 w-4" />
+                </Button>
+              </Link>
+            </Magnetic>
             <Link to="/work" className="w-full sm:w-auto">
-              <Button variant="secondary" size="lg" className="w-full sm:w-auto justify-center">
-                <span>View Our Work</span>
+              <Button variant="secondary" size="lg" icon={false} className="w-full justify-center sm:w-auto">
+                <span>See Our Work</span>
               </Button>
             </Link>
-          </div>
-        </div>
+          </motion.div>
 
-        {/* RIGHT COLUMN: Layered Collage (4 cards on desktop, 2-card simple collage on mobile) */}
-        <div ref={collageRef} className="lg:col-span-6 relative">
-          {/* Flowing SVG Ribbon Behind Collage */}
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 500 380"
-            fill="none"
-            className="hidden lg:block pointer-events-none absolute -inset-6 w-[112%] h-[112%] z-0 opacity-60"
-          >
-            <motion.path
-              d="M20 310 C 120 260, 160 90, 270 140 C 370 185, 390 40, 480 70"
-              stroke="#507F91"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              initial={prefersReducedMotion ? false : { pathLength: 0, opacity: 0 }}
-              animate={
-                heroReady
-                  ? {
-                      pathLength: 1,
-                      opacity: 0.7,
-                      y: shouldAnimate ? [0, -6, 0] : 0,
-                    }
-                  : { pathLength: 0, opacity: 0 }
-              }
-              transition={{
-                pathLength: { duration: 1.2, ease: EASE.out },
-                y: { duration: 5, repeat: Infinity, ease: 'easeInOut' },
-              }}
-            />
-            <motion.path
-              d="M40 340 C 150 290, 190 120, 300 170 C 400 215, 410 70, 490 100"
-              stroke="#A8C4DB"
-              strokeWidth="2"
-              strokeLinecap="round"
-              initial={prefersReducedMotion ? false : { pathLength: 0, opacity: 0 }}
-              animate={
-                heroReady
-                  ? {
-                      pathLength: 1,
-                      opacity: 0.85,
-                      y: shouldAnimate ? [0, 6, 0] : 0,
-                    }
-                  : { pathLength: 0, opacity: 0 }
-              }
-              transition={{
-                pathLength: { duration: 1.3, delay: 0.15, ease: EASE.out },
-                y: { duration: 6, repeat: Infinity, ease: 'easeInOut' },
-              }}
-            />
-          </svg>
-
-          {/* Desktop 4-Card Layered Collage */}
-          <div className="hidden lg:grid grid-cols-12 gap-4 relative z-10 items-center">
-            {/* Card 1: Browser Mockup (Main Hero Image - Eagerly Loaded) */}
-            <motion.div
-              ref={card1Ref}
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 40, scale: 0.92 }}
-              animate={
-                heroReady
-                  ? {
-                      opacity: 1,
-                      y: 0,
-                      scale: 1,
-                      x: mouseOffset.x * -18,
-                    }
-                  : { opacity: 0, y: 40, scale: 0.92 }
-              }
-              transition={{ type: 'spring', stiffness: 120, damping: 18, delay: 0.1 }}
-              className="col-span-8"
-            >
-              <DeviceMockup type="laptop" title="1111digital.in" className="shadow-[0_20px_50px_rgba(22,32,55,0.2)]">
+          {/* Trust row — real clients from project data */}
+          <motion.div {...fadeIn(0.66)} className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-3">
+            <span className="font-body text-[11px] font-bold uppercase tracking-[0.2em] text-muted">
+              Recent work for
+            </span>
+            <span className="flex -space-x-2.5">
+              {PROJECTS.map((project) => (
                 <img
-                  src={craftWeb}
-                  alt="Custom Website Architecture"
-                  loading="eager"
-                  className="w-full h-full object-cover"
-                />
-              </DeviceMockup>
-            </motion.div>
-
-            {/* Card 2: Vertical Reel Frame */}
-            <motion.div
-              ref={card2Ref}
-              initial={prefersReducedMotion ? false : { opacity: 0, y: -35, scale: 0.9 }}
-              animate={
-                heroReady
-                  ? {
-                      opacity: 1,
-                      y: shouldAnimate ? [0, -8, 0] : 0,
-                      scale: 1,
-                      x: mouseOffset.x * 22,
-                    }
-                  : { opacity: 0, y: -35, scale: 0.9 }
-              }
-              transition={{
-                opacity: { duration: 0.5, delay: 0.2 },
-                scale: { type: 'spring', stiffness: 120, damping: 18, delay: 0.2 },
-                y: { duration: 4.5, repeat: Infinity, ease: 'easeInOut' },
-              }}
-              className="col-span-4 rounded-2xl overflow-hidden bg-midnight border border-steel/25 shadow-[0_18px_40px_rgba(22,32,55,0.22)] aspect-[9/14] relative"
-            >
-              <img
-                src={craftReels}
-                alt="Vertical Reels Production"
-                loading="lazy"
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-midnight/85 via-transparent to-transparent" />
-              <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-white">
-                <span className="text-[10px] font-mono uppercase tracking-wider text-steel">9:16 Reel</span>
-                <span className="w-7 h-7 rounded-full bg-teal flex items-center justify-center">
-                  <Play className="w-3 h-3 fill-white text-white ml-0.5" />
-                </span>
-              </div>
-            </motion.div>
-
-            {/* Card 3: Editing Timeline */}
-            <motion.div
-              ref={card3Ref}
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 35, scale: 0.92 }}
-              animate={
-                heroReady
-                  ? {
-                      opacity: 1,
-                      y: shouldAnimate ? [0, 7, 0] : 0,
-                      scale: 1,
-                      x: mouseOffset.x * 16,
-                    }
-                  : { opacity: 0, y: 35, scale: 0.92 }
-              }
-              transition={{
-                opacity: { duration: 0.5, delay: 0.28 },
-                scale: { type: 'spring', stiffness: 120, damping: 18, delay: 0.28 },
-                y: { duration: 5.2, repeat: Infinity, ease: 'easeInOut' },
-              }}
-              className="col-span-6 rounded-2xl overflow-hidden bg-midnight border border-steel/25 shadow-[0_18px_40px_rgba(22,32,55,0.2)] p-3 text-white"
-            >
-              <div className="flex items-center justify-between text-[10px] font-mono text-steel mb-2">
-                <span className="flex items-center gap-1.5">
-                  <Sliders className="w-3 h-3" /> TIMELINE 4K
-                </span>
-                <span>24 FPS</span>
-              </div>
-              <div className="rounded-xl overflow-hidden aspect-[16/9]">
-                <img
-                  src={craftEditing}
-                  alt="Cinema Editing Timeline"
+                  key={project.id}
+                  src={project.clientLogo}
+                  alt={project.title}
                   loading="lazy"
-                  className="w-full h-full object-cover"
+                  className="h-10 w-10 rounded-full border-2 border-white bg-white object-contain p-1 shadow-[0_6px_16px_-6px_rgba(29,53,80,0.4)] transition-transform duration-300 hover:-translate-y-1"
                 />
-              </div>
-            </motion.div>
+              ))}
+            </span>
+            <span className="font-body text-sm font-medium leading-snug text-navy/80">
+              {PROJECTS.map((p) => p.title).join(' · ')}
+            </span>
+          </motion.div>
+        </motion.div>
 
-            {/* Card 4: Illustrative Marketing Chart (no figures) */}
+        <motion.div style={{ y: collageScrollY }} className="relative lg:col-span-6">
+          {/* Desktop photo mosaic */}
+          <div className="relative mx-auto hidden h-[450px] max-w-[680px] lg:block xl:h-[530px] min-[1440px]:h-[600px]">
+            <div aria-hidden="true" className="absolute left-[8%] top-[6%] h-[72%] w-[72%] rounded-full bg-teal-vivid/30 blur-[90px]" />
+
+            {/* Large: team at work */}
             <motion.div
-              ref={card4Ref}
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 40, scale: 0.92 }}
-              animate={
-                heroReady
-                  ? {
-                      opacity: 1,
-                      y: shouldAnimate ? [0, -6, 0] : 0,
-                      scale: 1,
-                      x: mouseOffset.x * -14,
-                    }
-                  : { opacity: 0, y: 40, scale: 0.92 }
-              }
-              transition={{
-                opacity: { duration: 0.5, delay: 0.35 },
-                scale: { type: 'spring', stiffness: 120, damping: 18, delay: 0.35 },
-                y: { duration: 4.8, repeat: Infinity, ease: 'easeInOut' },
-              }}
-              className="col-span-6 rounded-2xl bg-surface border border-navy/15 shadow-[0_18px_40px_rgba(44,62,93,0.12)] p-4"
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 56, scale: 0.94 }}
+              animate={heroReady ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 56, scale: 0.94 }}
+              transition={{ type: 'spring', stiffness: 90, damping: 17, delay: 0.25 }}
+              className="absolute left-0 top-0 z-10 w-[76%]"
             >
-              <div className="flex items-center justify-between mb-3">
-                <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-muted flex items-center gap-1.5">
-                  <TrendingUp className="w-3.5 h-3.5 text-teal" /> Growth Trajectory
-                </span>
-                <span className="w-2 h-2 rounded-full bg-teal" />
-              </div>
-              <svg viewBox="0 0 220 75" className="w-full h-16" fill="none" aria-hidden="true">
-                <path
-                  d="M 8 64 C 50 58, 85 48, 125 32 C 160 18, 185 12, 212 8"
-                  stroke="#507F91"
-                  strokeWidth="3"
-                  strokeLinecap="round"
-                />
-                <path
-                  d="M 8 68 L 212 68"
-                  stroke="#A8C4DB"
-                  strokeWidth="1.5"
-                  strokeDasharray="4 4"
-                />
-              </svg>
+              <motion.div style={{ x: laptopX, y: laptopY }}>
+                <div className="group relative aspect-[16/11] w-full overflow-hidden rounded-[28px] bg-midnight ring-1 ring-white/40 shadow-[0_44px_90px_-28px_rgba(14,34,56,0.6)]">
+                  <img
+                    src={heroTeam}
+                    alt="11 11 Digital Solutions team in a meeting, planning a client project together"
+                    loading="eager"
+                    decoding="async"
+                    className="h-full w-full object-cover transition-transform duration-[1100ms] ease-out motion-safe:group-hover:scale-110"
+                  />
+                  <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-midnight/85 via-midnight/10 to-transparent" />
+                  <ShineSweep />
+                  <PhotoLabel className="left-4 top-4">
+                    <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-teal" />
+                    Our team at work
+                  </PhotoLabel>
+                  <CraftingSwitcher activeIndex={wordIndex} onSelect={setWordIndex} reducedMotion={prefersReducedMotion} />
+                </div>
+              </motion.div>
+            </motion.div>
+
+            {/* Tall: filming a reel */}
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, y: -44, rotate: 6 }}
+              animate={heroReady ? { opacity: 1, y: 0, rotate: 2.5 } : { opacity: 0, y: -44, rotate: 6 }}
+              transition={{ type: 'spring', stiffness: 90, damping: 16, delay: 0.45 }}
+              className="absolute right-0 top-10 z-20 w-[36%]"
+            >
+              <motion.div style={{ x: phoneX, y: phoneY }}>
+                <motion.div {...float(-10, 5)}>
+                  <div className="group relative aspect-[4/5] overflow-hidden rounded-[26px] bg-midnight ring-1 ring-white/40 shadow-[0_36px_70px_-20px_rgba(14,34,56,0.6)]">
+                    <img
+                      src={reelsFilming}
+                      alt="Film crew shooting a vertical reel on a professional camera"
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover transition-transform duration-[1100ms] ease-out motion-safe:group-hover:scale-110"
+                    />
+                    <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-midnight/90 via-transparent to-midnight/15" />
+                    <ShineSweep />
+                    <div className="absolute inset-x-0 bottom-0 flex items-center justify-between p-3.5 text-white">
+                      <span className="font-body text-[10px] font-bold uppercase tracking-[0.18em] text-steel">Reels we film ourselves</span>
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-teal shadow-[0_8px_20px_-6px_rgba(27,154,170,0.9)] transition-transform duration-300 group-hover:scale-110">
+                        <Play className="ml-0.5 h-3.5 w-3.5 fill-white text-white" />
+                      </span>
+                    </div>
+                  </div>
+                </motion.div>
+              </motion.div>
+            </motion.div>
+
+            {/* Wide: website wireframe sketch */}
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 44, rotate: -3 }}
+              animate={heroReady ? { opacity: 1, y: 0, rotate: -1.5 } : { opacity: 0, y: 44, rotate: -3 }}
+              transition={{ type: 'spring', stiffness: 90, damping: 16, delay: 0.58 }}
+              className="absolute bottom-0 left-3 z-20 w-[52%]"
+            >
+              <motion.div style={{ x: editX }}>
+                <motion.div {...float(8, 5.6, 0.4)}>
+                  <div className="group relative aspect-[16/10] overflow-hidden rounded-[24px] bg-midnight ring-1 ring-white/40 shadow-[0_32px_64px_-20px_rgba(14,34,56,0.65)]">
+                    <img
+                      src={webDesign}
+                      alt="Designer sketching a website wireframe layout on paper"
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover transition-transform duration-[1100ms] ease-out motion-safe:group-hover:scale-110"
+                    />
+                    <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-midnight/80 via-transparent to-transparent" />
+                    <ShineSweep />
+                    <PhotoLabel className="bottom-3.5 left-3.5">From sketch to website</PhotoLabel>
+                  </div>
+                </motion.div>
+              </motion.div>
             </motion.div>
           </div>
 
-          {/* Mobile Simple 2-Card Collage (no pointer effects) */}
-          <div className="grid grid-cols-2 gap-3 lg:hidden mt-2">
-            <div className="rounded-2xl overflow-hidden bg-midnight border border-steel/25 shadow-md aspect-[4/3]">
+          {/* Mobile / tablet photo mosaic — stacked, no overflow */}
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 36 }}
+            animate={heroReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 36 }}
+            transition={{ duration: 0.8, delay: 0.3, ease: EASE.out }}
+            className="min-w-0 lg:hidden"
+          >
+            <div className="group relative aspect-[4/3] w-full overflow-hidden rounded-[26px] bg-midnight ring-1 ring-white/40 shadow-[0_32px_64px_-24px_rgba(14,34,56,0.6)] sm:aspect-[16/10]">
               <img
-                src={craftWeb}
-                alt="Custom Website Architecture"
+                src={heroTeam}
+                alt="11 11 Digital Solutions team in a meeting, planning a client project together"
                 loading="eager"
-                className="w-full h-full object-cover"
+                decoding="async"
+                className="h-full w-full object-cover transition-transform duration-[1100ms] ease-out motion-safe:group-hover:scale-110"
               />
+              <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-midnight/85 via-midnight/10 to-transparent" />
+              <ShineSweep />
+              <PhotoLabel className="left-3.5 top-3.5">
+                <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-teal" />
+                Our team at work
+              </PhotoLabel>
+              <CraftingSwitcher activeIndex={wordIndex} onSelect={setWordIndex} reducedMotion={prefersReducedMotion} />
             </div>
-            <div className="rounded-2xl overflow-hidden bg-midnight border border-steel/25 shadow-md aspect-[4/3] relative">
-              <img
-                src={craftReels}
-                alt="Vertical Reels Production"
-                loading="lazy"
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-midnight/75 via-transparent to-transparent" />
-              <span className="absolute bottom-2 left-2.5 text-[10px] font-mono text-steel uppercase">
-                Reels &amp; Edits
-              </span>
+            <div className="mt-3 grid grid-cols-2 gap-3 sm:mt-4 sm:gap-4">
+              <div className="group relative aspect-[4/3] min-w-0 overflow-hidden rounded-[22px] bg-midnight ring-1 ring-white/40 shadow-[0_24px_48px_-20px_rgba(14,34,56,0.55)]">
+                <img
+                  src={webDesign}
+                  alt="Designer sketching a website wireframe layout on paper"
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover transition-transform duration-[1100ms] ease-out motion-safe:group-hover:scale-110"
+                />
+                <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-midnight/85 via-transparent to-transparent" />
+                <PhotoLabel className="bottom-2.5 left-2.5">Websites</PhotoLabel>
+              </div>
+              <div className="group relative aspect-[4/3] min-w-0 overflow-hidden rounded-[22px] bg-midnight ring-1 ring-white/40 shadow-[0_24px_48px_-20px_rgba(14,34,56,0.55)]">
+                <img
+                  src={reelsFilming}
+                  alt="Film crew shooting a vertical reel on a professional camera"
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover transition-transform duration-[1100ms] ease-out motion-safe:group-hover:scale-110"
+                />
+                <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-midnight/85 via-transparent to-transparent" />
+                <span className="absolute bottom-2.5 left-2.5 z-10 flex items-center gap-2 font-body text-[10px] font-bold uppercase tracking-[0.16em] text-steel">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-teal">
+                    <Play className="ml-0.5 h-3 w-3 fill-white text-white" />
+                  </span>
+                  Reels &amp; Edits
+                </span>
+              </div>
             </div>
+          </motion.div>
+        </motion.div>
+      </motion.div>
+
+      {/* Bottom bar: service switcher + scroll indicator */}
+      <motion.div {...fadeIn(0.85)} className="relative z-10 border-t border-navy/10 bg-white/60 backdrop-blur-md">
+        <div className="flex w-full items-center justify-between gap-4 px-[clamp(1.25rem,4vw,4.5rem)] py-4">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-body text-[11px] font-bold uppercase tracking-[0.18em] text-navy/70">
+            {ROTATING_WORDS.map((word, i) => (
+              <React.Fragment key={word}>
+                {i > 0 && <span aria-hidden="true" className="h-1 w-1 rounded-full bg-teal/70" />}
+                <button
+                  type="button"
+                  onClick={() => setWordIndex(i)}
+                  aria-pressed={i === wordIndex}
+                  className={`py-1 transition-colors duration-300 hover:text-teal ${i === wordIndex ? 'text-teal' : ''}`}
+                >
+                  {word}
+                </button>
+              </React.Fragment>
+            ))}
           </div>
+          <img
+            src={logoLight}
+            alt="11 11 Digital Solutions"
+            className="hidden h-11 w-auto shrink-0 object-contain lg:block"
+            loading="lazy"
+          />
+          <a
+            href="#section-manifesto"
+            className="group flex shrink-0 items-center gap-2.5 font-body text-[11px] font-bold uppercase tracking-[0.2em] text-navy/70 transition-colors hover:text-teal"
+          >
+            <span className="hidden sm:inline">Scroll</span>
+            <span className="flex h-9 w-6 items-start justify-center rounded-full border border-navy/25 pt-1.5 transition-colors group-hover:border-teal">
+              <motion.span
+                animate={shouldAnimate ? { y: [0, 8, 0], opacity: [1, 0.3, 1] } : {}}
+                transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
+              >
+                <ChevronDown className="h-3.5 w-3.5" />
+              </motion.span>
+            </span>
+          </a>
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 };
