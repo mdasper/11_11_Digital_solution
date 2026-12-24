@@ -6,6 +6,7 @@ import jbHealthcareLogo from '@/assets/projects/client-jb-healthcare.png';
 import highlandOriginLogo from '@/assets/projects/client-highland-origin.png';
 import fazilGarmentsLogo from '@/assets/projects/client-fazil-garments.png';
 import snapitStudioLogo from '@/assets/projects/client-snapit-studio.png';
+import alfathLogo from '@/assets/projects/client-alfath-online-academy.png';
 import { PROJECTS } from '@/data/projects';
 import webCode from '@/assets/stock/web-code.jpg';
 import designDesk from '@/assets/stock/design-desk.jpg';
@@ -26,6 +27,7 @@ const CLIENT_ITEMS = [
   { name: 'Highland Origin', logo: highlandOriginLogo },
   { name: 'Fazil Garments', logo: fazilGarmentsLogo },
   { name: 'SNAPIT Studio', logo: snapitStudioLogo },
+  { name: 'Alfath Online Academy', logo: alfathLogo },
 ];
 
 /* Image band: real studio photography interleaved with client project

@@ -10,8 +10,46 @@ import jbLogo from '@/assets/projects/client-jb-healthcare.png';
 import highlandLogo from '@/assets/projects/client-highland-origin.png';
 import fazilLogo from '@/assets/projects/client-fazil-garments.png';
 import snapitLogo from '@/assets/projects/client-snapit-studio.png';
+import alfathMockup from '@/assets/projects/alfath-online-academy.svg';
+import alfathDetail from '@/assets/projects/alfath-online-academy-detail.svg';
+import alfathLogo from '@/assets/projects/client-alfath-online-academy.png';
 
 export const PROJECTS = [
+    {
+        id: 'alfath-online-academy',
+        slug: 'alfath-online-academy',
+        title: 'Alfath Online Academy',
+        client: 'Alfath Online Academy',
+        clientLogo: alfathLogo,
+        category: 'Websites',
+        industry: 'Education & Online Tutoring',
+        tagline: 'One-to-one online tuition for Classes 4–12, made easy for parents to join',
+        result: 'One-to-One Live Classes for Classes 4–12',
+        verified: false,
+        description: 'A clear, friendly website for an online tutoring academy, so parents can understand the classes and book a free demo in minutes.',
+        pullQuote: 'Personalised online tuition that actually works — one child, one tutor, full attention.',
+        challenge: 'Parents needed to quickly understand which boards and subjects are taught, how one-to-one classes work, and how to book a free demo class.',
+        solution: 'We built a clear website that shows boards, subjects and weekly tests up front, with a simple free-demo booking path for parents.',
+        deliverables: ['Custom Design', 'Free Demo Booking', 'Boards & Subjects Pages', 'Works on Every Phone'],
+        stats: [
+            { label: 'Classes', value: '4–12' },
+            { label: 'Boards', value: '4' },
+            { label: 'Subjects', value: '12' },
+        ],
+        technologies: ['React 18', 'Tailwind CSS', 'Vite', 'Demo Booking', 'WhatsApp Enquiry'],
+        architectureNotes: [
+            { title: 'Boards, Shown Clearly', desc: 'CBSE, State Board, ICSE and IGCSE pages parents can compare in seconds.' },
+            { title: 'Book a Free Demo', desc: 'A short, simple enquiry path so parents can start with a free one-to-one class.' },
+            { title: 'Progress Parents Can See', desc: 'Weekly tests and parent-friendly reports explained in plain words.' },
+        ],
+        liveUrl: 'https://www.alfathonlinetutorings.in/',
+        year: '2026',
+        deviceType: 'laptop',
+        mockupImage: alfathMockup,
+        featuredImage: alfathMockup,
+        galleryImages: [alfathMockup, alfathDetail, jbMockup],
+        accentColor: '#123A75',
+    },
     {
         id: 'jb-healthcare',
         slug: 'jb-healthcare',

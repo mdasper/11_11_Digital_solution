@@ -43,7 +43,7 @@ export default function SelectedWorkSection() {
         {/* Project grid — equal heights, aligned rows */}
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
           {PROJECTS.map((project, idx) => (
-            <FadeUp key={project.id} delay={(idx % 2) * 0.08} className="h-full">
+            <FadeUp key={project.id} delay={(idx % 2) * 0.08} className={`h-full ${idx === PROJECTS.length - 1 && PROJECTS.length % 2 === 1 ? 'md:col-span-2' : ''}`}>
               <article className="group flex h-full flex-col overflow-hidden rounded-[28px] border border-white/10 bg-white/[0.06] shadow-[0_24px_60px_-24px_rgba(0,0,0,0.55)] backdrop-blur-xl transition-all duration-500 hover:-translate-y-1.5 hover:border-steel/30 motion-reduce:transform-none">
                 <Link
                   to={`/work/${project.slug}`}
@@ -68,6 +68,11 @@ export default function SelectedWorkSection() {
                     <span className="absolute right-4 top-4 rounded-full bg-white/10 px-3 py-1 font-body text-[11px] font-bold text-white ring-1 ring-white/20 backdrop-blur-md">
                       {project.year}
                     </span>
+                    {project.clientLogo && (
+                      <span className="absolute bottom-4 left-4 flex h-14 max-w-[62%] items-center overflow-hidden rounded-2xl bg-white p-1.5 shadow-[0_16px_36px_-16px_rgba(14,34,56,0.7)] ring-1 ring-white/60">
+                        <img src={project.clientLogo} alt={`${project.client || project.title} logo`} loading="lazy" decoding="async" className="h-full w-auto max-w-[240px] rounded-xl object-contain" />
+                      </span>
+                    )}
                     <span className="absolute bottom-4 right-4 flex h-11 w-11 items-center justify-center rounded-full bg-teal text-white opacity-0 shadow-lg transition-all duration-300 group-hover:opacity-100">
                       <ArrowUpRight className="h-5 w-5" />
                     </span>
@@ -76,15 +81,6 @@ export default function SelectedWorkSection() {
 
                 <div className="flex flex-1 flex-col p-6 sm:p-7">
                   <div className="flex items-center gap-3">
-                    {project.clientLogo && (
-                      <img
-                        src={project.clientLogo}
-                        alt=""
-                        aria-hidden="true"
-                        loading="lazy"
-                        className="h-10 w-10 shrink-0 rounded-full bg-white object-contain p-1 ring-1 ring-white/30"
-                      />
-                    )}
                     <div className="min-w-0">
                       <h3 className="truncate font-display text-xl font-extrabold tracking-tight text-white sm:text-2xl">
                         {project.title}

@@ -212,13 +212,13 @@ const Work = () => {
                           <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-6 text-white">
                             <span className="flex min-w-0 items-center gap-3">
                               {project.clientLogo && (
-                                <span className="flex h-11 max-w-[46vw] items-center overflow-hidden rounded-full bg-white/95 px-4 shadow-[0_16px_36px_-16px_rgba(14,34,56,0.7)] ring-1 ring-white/60 backdrop-blur sm:max-w-[220px]">
+                                <span className="flex h-14 max-w-[62%] items-center overflow-hidden rounded-2xl bg-white p-1.5 shadow-[0_16px_36px_-16px_rgba(14,34,56,0.7)] ring-1 ring-white/60 backdrop-blur sm:max-w-[220px]">
                                   <img
                                     src={project.clientLogo}
                                     alt={`${project.client || project.title} logo`}
                                     loading="lazy"
                                     decoding="async"
-                                    className="max-h-7 w-auto max-w-full object-contain"
+                                    className="h-full w-auto max-w-[240px] rounded-xl object-contain"
                                   />
                                 </span>
                               )}
