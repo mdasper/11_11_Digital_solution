@@ -176,7 +176,7 @@ export const Navbar = () => {
   };
 
   // Use light text when at top over dark sections OR inside scrolled Midnight glass pill
-  const useLightText = isScrolled || isOverDark;
+  const useLightText = !isScrolled && isOverDark;
 
   return (
     <>
