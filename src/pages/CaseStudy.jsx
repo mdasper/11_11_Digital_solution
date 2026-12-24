@@ -183,6 +183,12 @@ const CaseStudy = () => {
       {/* Hero image with parallax inside a browser frame */}
       <section data-theme="dark" className="relative overflow-hidden bg-midnight py-12 text-white sm:py-16">
         <div className="w-full px-[clamp(1.25rem,4vw,4.5rem)]">
+          <FadeUp className="mb-10">
+            <Eyebrow dark>The Finished Website</Eyebrow>
+            <LetterStream as="h2" className="mt-5 font-display text-3xl font-bold leading-[1.05] tracking-[-0.03em] text-white sm:text-4xl">
+              See the website up close.
+            </LetterStream>
+          </FadeUp>
           <FadeUp y={36}>
             <div
               ref={heroRef}
@@ -246,6 +252,12 @@ const CaseStudy = () => {
       {/* Challenge & solution */}
       <section data-theme="light" className="bg-surface py-16 sm:py-24">
         <div className="w-full px-[clamp(1.25rem,4vw,4.5rem)]">
+          <FadeUp className="mb-10">
+            <Eyebrow>The Story</Eyebrow>
+            <LetterStream as="h2" className="mt-5 font-display text-3xl font-bold leading-[1.05] tracking-[-0.03em] text-navy sm:text-4xl">
+              The challenge, and how we solved it.
+            </LetterStream>
+          </FadeUp>
           <StaggerGroup className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:gap-6">
             <StaggerItem className="h-full">
               <SpotlightCard className="group h-full !rounded-[28px] !bg-cloud/80 !p-7 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 motion-reduce:transform-none motion-reduce:transition-none sm:!p-9">
@@ -377,11 +389,11 @@ const CaseStudy = () => {
                   src={projectImage(nextProject)}
                   alt=""
                   loading="lazy"
-                  className="absolute inset-0 h-full w-full object-cover opacity-55 transition-all duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06] group-hover:opacity-70 motion-reduce:transform-none motion-reduce:transition-none"
+                  className="absolute inset-0 h-full w-full object-cover opacity-80 transition-all duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06] group-hover:opacity-100 motion-reduce:transform-none motion-reduce:transition-none"
                 />
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(14,34,56,0.92)_0%,rgba(14,34,56,0.55)_55%,rgba(14,34,56,0.25)_100%)]"
+                  className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(14,34,56,0.86)_0%,rgba(14,34,56,0.42)_55%,rgba(14,34,56,0.12)_100%)]"
                 />
                 <span className="relative flex min-h-[340px] flex-col justify-between gap-8 p-7 text-white sm:min-h-[400px] sm:p-10 lg:min-h-[440px] lg:p-12">
                   <span className="inline-flex w-fit items-center gap-2 rounded-full bg-white/15 px-3.5 py-1.5 font-body text-[11px] font-semibold uppercase tracking-[0.18em] text-steel ring-1 ring-white/25 backdrop-blur-md">

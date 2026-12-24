@@ -86,11 +86,11 @@ const Reels = () => {
           aria-hidden="true"
           loading="lazy"
           decoding="async"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-40"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(10,25,42,0.94)_0%,rgba(14,34,56,0.84)_55%,rgba(10,25,42,0.96)_100%)]"
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(10,25,42,0.90)_0%,rgba(14,34,56,0.76)_55%,rgba(10,25,42,0.92)_100%)]"
         />
         <div
           aria-hidden="true"

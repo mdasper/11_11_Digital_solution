@@ -25,11 +25,11 @@ export function WebsiteBeforeAfter() {
                   aria-hidden="true"
                   loading="lazy"
                   decoding="async"
-                  className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-45"
+                  className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-70"
                 />
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-[linear-gradient(120deg,rgba(14,34,56,0.94)_0%,rgba(29,53,80,0.82)_52%,rgba(20,108,126,0.55)_100%)]"
+                  className="pointer-events-none absolute inset-0 bg-[linear-gradient(120deg,rgba(14,34,56,0.88)_0%,rgba(29,53,80,0.66)_52%,rgba(20,108,126,0.32)_100%)]"
                 />
                 <span
                   aria-hidden="true"

@@ -196,7 +196,7 @@ export const WhyUsSection = () => {
                 decoding="async"
                 className="h-full w-full object-cover transition-transform duration-[1100ms] ease-out motion-safe:group-hover:scale-110"
               />
-              <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-midnight/80 via-transparent to-transparent" />
+              <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,transparent_58%,rgba(16,42,68,0.68)_100%)]" />
               <figcaption className="absolute bottom-3.5 left-3.5 rounded-full bg-midnight/55 px-3 py-1 font-body text-[10px] font-bold uppercase tracking-[0.18em] text-steel backdrop-blur-md">
                 Direct, personal, responsible
               </figcaption>

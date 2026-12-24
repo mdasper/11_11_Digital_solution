@@ -106,7 +106,7 @@ export default function IdeaToOnlineStory() {
                   />
                   <div
                     aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-midnight/70 via-transparent to-transparent"
+                    className="absolute inset-0 bg-[linear-gradient(180deg,transparent_58%,rgba(16,42,68,0.68)_100%)]"
                   />
                   <span className="absolute bottom-3 left-4 font-display text-sm font-extrabold tracking-widest text-white">
                     {step}

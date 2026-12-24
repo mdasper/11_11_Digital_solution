@@ -76,7 +76,7 @@ function CraftingSwitcher({ activeIndex, onSelect, reducedMotion }) {
 function PhotoLabel({ children, className = '' }) {
   return (
     <span
-      className={`absolute z-10 inline-flex items-center gap-1.5 rounded-full bg-midnight/55 px-3 py-1 font-body text-[10px] font-bold uppercase tracking-[0.18em] text-steel backdrop-blur-md ${className}`}
+      className={`absolute z-10 inline-flex items-center gap-1.5 rounded-full bg-midnight/70 px-3 py-1 font-body text-[10px] font-bold uppercase tracking-[0.18em] text-white ${className}`}
     >
       {children}
     </span>
@@ -106,7 +106,6 @@ export const HeroSection = () => {
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start start', 'end start'] });
   const headlineScrollY = useTransform(scrollYProgress, [0, 1], [0, prefersReducedMotion ? 0 : -56]);
   const collageScrollY = useTransform(scrollYProgress, [0, 1], [0, prefersReducedMotion ? 0 : 44]);
-  const fadeOut = useTransform(scrollYProgress, [0, 0.85], [1, prefersReducedMotion ? 1 : 0.25]);
 
   useEffect(() => {
     setIsTouch(window.matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window);
@@ -188,7 +187,6 @@ export const HeroSection = () => {
       </motion.div>
 
       <motion.div
-        style={{ opacity: fadeOut }}
         className="relative z-10 grid w-full flex-1 grid-cols-1 items-center gap-10 px-[clamp(1.25rem,4vw,4.5rem)] pb-10 pt-28 sm:pt-32 lg:grid-cols-12 lg:pt-28 lg:gap-8 lg:pb-6"
       >
         <motion.div style={{ y: headlineScrollY }} className="flex flex-col items-start lg:col-span-6">
@@ -321,7 +319,7 @@ export const HeroSection = () => {
                     decoding="async"
                     className="h-full w-full object-cover transition-transform duration-[1100ms] ease-out motion-safe:group-hover:scale-110"
                   />
-                  <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-midnight/85 via-midnight/10 to-transparent" />
+                  <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,rgba(16,42,68,0.72)_100%)]" />
                   <ShineSweep />
                   <PhotoLabel className="left-4 top-4">
                     <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-teal" />
@@ -349,7 +347,7 @@ export const HeroSection = () => {
                       decoding="async"
                       className="h-full w-full object-cover transition-transform duration-[1100ms] ease-out motion-safe:group-hover:scale-110"
                     />
-                    <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-midnight/90 via-transparent to-midnight/15" />
+                    <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,rgba(16,42,68,0.72)_100%)]" />
                     <ShineSweep />
                     <div className="absolute inset-x-0 bottom-0 flex items-center justify-between p-3.5 text-white">
                       <span className="font-body text-[10px] font-bold uppercase tracking-[0.18em] text-steel">Reels we film ourselves</span>
@@ -379,7 +377,7 @@ export const HeroSection = () => {
                       decoding="async"
                       className="h-full w-full object-cover transition-transform duration-[1100ms] ease-out motion-safe:group-hover:scale-110"
                     />
-                    <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-midnight/80 via-transparent to-transparent" />
+                    <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,transparent_58%,rgba(16,42,68,0.68)_100%)]" />
                     <ShineSweep />
                     <PhotoLabel className="bottom-3.5 left-3.5">From sketch to website</PhotoLabel>
                   </div>
@@ -403,7 +401,7 @@ export const HeroSection = () => {
                 decoding="async"
                 className="h-full w-full object-cover transition-transform duration-[1100ms] ease-out motion-safe:group-hover:scale-110"
               />
-              <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-midnight/85 via-midnight/10 to-transparent" />
+              <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,rgba(16,42,68,0.72)_100%)]" />
               <ShineSweep />
               <PhotoLabel className="left-3.5 top-3.5">
                 <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-teal" />
@@ -420,7 +418,7 @@ export const HeroSection = () => {
                   decoding="async"
                   className="h-full w-full object-cover transition-transform duration-[1100ms] ease-out motion-safe:group-hover:scale-110"
                 />
-                <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-midnight/85 via-transparent to-transparent" />
+                <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,transparent_58%,rgba(16,42,68,0.68)_100%)]" />
                 <PhotoLabel className="bottom-2.5 left-2.5">Websites</PhotoLabel>
               </div>
               <div className="group relative aspect-[4/3] min-w-0 overflow-hidden rounded-[22px] bg-midnight ring-1 ring-white/40 shadow-[0_24px_48px_-20px_rgba(14,34,56,0.55)]">
@@ -431,7 +429,7 @@ export const HeroSection = () => {
                   decoding="async"
                   className="h-full w-full object-cover transition-transform duration-[1100ms] ease-out motion-safe:group-hover:scale-110"
                 />
-                <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-midnight/85 via-transparent to-transparent" />
+                <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,transparent_58%,rgba(16,42,68,0.68)_100%)]" />
                 <span className="absolute bottom-2.5 left-2.5 z-10 flex items-center gap-2 font-body text-[10px] font-bold uppercase tracking-[0.16em] text-steel">
                   <span className="flex h-6 w-6 items-center justify-center rounded-full bg-teal">
                     <Play className="ml-0.5 h-3 w-3 fill-white text-white" />

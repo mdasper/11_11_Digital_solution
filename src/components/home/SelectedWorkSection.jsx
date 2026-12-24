@@ -148,7 +148,7 @@ export default function SelectedWorkSection() {
               decoding="async"
               className="absolute inset-0 h-full w-full object-cover"
             />
-            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-midnight/95 via-navy/90 to-midnight/70" />
+            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-midnight/88 via-navy/62 to-midnight/30" />
             <div className="relative flex flex-col items-start gap-5 p-7 sm:p-9 lg:flex-row lg:items-center lg:justify-between">
               <div>
                 <span className="inline-flex items-center gap-2 rounded-full border border-teal/40 bg-teal/20 px-3.5 py-1 font-body text-xs font-bold uppercase tracking-[0.18em] text-steel">

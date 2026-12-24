@@ -22,16 +22,19 @@ export const StatsBand = () => {
         aria-hidden="true"
         loading="lazy"
         decoding="async"
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-[0.14]"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-30"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.93)_0%,rgba(237,243,247,0.87)_50%,rgba(255,255,255,0.94)_100%)]"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.88)_0%,rgba(237,243,247,0.78)_50%,rgba(255,255,255,0.90)_100%)]"
       />
       <AmbientBackground variant="light" />
       <div className="relative z-10 w-full px-[clamp(1.25rem,4vw,4.5rem)]">
-        <FadeUp className="mb-12 flex justify-center sm:mb-14">
+        <FadeUp className="mb-12 flex flex-col items-center text-center sm:mb-14">
           <Eyebrow>Small Team, Real Work</Eyebrow>
+          <LetterStream as="h2" className="mt-5 font-display text-3xl font-extrabold tracking-[-0.025em] text-midnight sm:text-4xl md:text-5xl">
+            Real work, in simple numbers.
+          </LetterStream>
         </FadeUp>
 
         <div className="grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-3">

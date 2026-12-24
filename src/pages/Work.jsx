@@ -10,6 +10,7 @@ import { EASE } from '@/lib/motion';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { FadeUp } from '@/components/motion/FadeUp';
 import { LetterStream } from '@/components/motion/LetterStream';
+import { Eyebrow } from '@/components/services/ServiceDetailSections';
 import designDeskImg from '@/assets/unique/a-work-hero.jpg';
 import heroTeamImg from '@/assets/unique/a-work-team.jpg';
 import studioCameraImg from '@/assets/unique/a-work-camera.jpg';
@@ -83,6 +84,12 @@ const Work = () => {
           className="pointer-events-none absolute -right-44 top-0 h-72 w-96 rounded-full bg-teal/20 blur-3xl"
         />
         <div className="relative w-full px-[clamp(1.25rem,4vw,4.5rem)]">
+          <FadeUp className="mb-8">
+            <Eyebrow dark>Browse Our Work</Eyebrow>
+            <LetterStream as="h2" className="mt-5 font-display text-3xl font-bold leading-[1.05] tracking-[-0.03em] text-white sm:text-4xl">
+              Find a project like yours.
+            </LetterStream>
+          </FadeUp>
           {/* Controls */}
           <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-center">
             <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter projects by industry">
@@ -129,6 +136,12 @@ const Work = () => {
           className="pointer-events-none absolute -right-44 top-24 h-96 w-96 rounded-full bg-steel/25 blur-3xl"
         />
         <div className="relative w-full px-[clamp(1.25rem,4vw,4.5rem)]">
+          <FadeUp className="mb-10">
+            <Eyebrow>Live Client Websites</Eyebrow>
+            <LetterStream as="h2" className="mt-5 font-display text-3xl font-bold leading-[1.05] tracking-[-0.03em] text-navy sm:text-4xl">
+              Every project, in one place.
+            </LetterStream>
+          </FadeUp>
           <motion.div
             initial={reduced ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
@@ -233,6 +246,12 @@ const Work = () => {
       {/* Supporting studio / team imagery */}
       <section data-theme="dark" className="relative overflow-hidden bg-midnight py-14 text-white sm:py-20">
         <div className="relative w-full px-[clamp(1.25rem,4vw,4.5rem)]">
+          <FadeUp className="mb-10">
+            <Eyebrow dark>Our Studio</Eyebrow>
+            <LetterStream as="h2" className="mt-5 font-display text-3xl font-bold leading-[1.05] tracking-[-0.03em] text-white sm:text-4xl">
+              Where your project comes to life.
+            </LetterStream>
+          </FadeUp>
           <FadeUp y={32}>
             <div className="grid grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-12">
               <figure className="group relative aspect-[16/10] overflow-hidden rounded-[32px] border border-steel/25 bg-navy shadow-[0_44px_92px_-40px_rgba(0,0,0,0.85)] lg:col-span-7 lg:aspect-auto lg:min-h-[420px]">

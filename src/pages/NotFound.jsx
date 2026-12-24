@@ -59,6 +59,9 @@ const NotFound = () => {
         </span>
 
         <div className="relative mx-auto w-full max-w-xl">
+          <motion.div {...rise(0)} className="mb-8 flex justify-center">
+            <span className="eyebrow">Page Not Found</span>
+          </motion.div>
           <motion.div {...rise(0)} ref={stageRef} className="relative mx-auto w-fit [perspective:900px]">
             {/* Orbit rings */}
             <span

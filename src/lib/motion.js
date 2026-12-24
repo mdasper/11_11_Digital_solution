@@ -4,6 +4,8 @@
  * Everything animates transform / opacity (plus a whisper of blur
  * on text reveals) so nothing shifts layout.
  */
+import { useEffect, useState } from 'react';
+import { useInView } from 'framer-motion';
 
 export const DURATION = {
   micro: 0.22,
@@ -36,11 +38,58 @@ export const STAGGER = {
   relaxed: 0.12,
 };
 
+/**
+ * Reveal trigger settings. Deliberately generous so content can never
+ * stay hidden waiting for a threshold that never arrives:
+ * - positive bottom margin expands the root, so reveals start just
+ *   before the element scrolls into view (a negative margin shrinks
+ *   the root and can leave above-the-fold content untriggered);
+ * - amount 'some' = any visible pixel. A numeric amount is a ratio of
+ *   the ELEMENT's size, so a tall container (grid taller than the
+ *   viewport) may never reach e.g. 0.25 and would stay at opacity 0.
+ */
 export const VIEWPORT = {
   once: true,
-  margin: '-60px',
-  amount: 0.25,
+  margin: '0px 0px 120px 0px',
+  amount: 'some',
 };
+
+/**
+ * useReveal(ref, enabled) -> boolean "should be visible".
+ * Primary trigger is Framer's useInView with the VIEWPORT settings
+ * above. Failsafe: a light interval double-checks geometry, so even
+ * if IntersectionObserver delivery is missed (route change mid-scroll,
+ * Lenis smoothing, browser quirk) anything at/above the viewport is
+ * forced visible instead of sitting at opacity 0. The interval stops
+ * as soon as the element is revealed.
+ */
+export function useReveal(ref, enabled = true) {
+  const inView = useInView(ref, {
+    once: VIEWPORT.once,
+    margin: VIEWPORT.margin,
+    amount: VIEWPORT.amount,
+  });
+  const [forced, setForced] = useState(false);
+
+  useEffect(() => {
+    if (!enabled || inView || forced) return undefined;
+    const check = () => {
+      const el = ref.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      // At or above the fold (including already scrolled past).
+      if (rect.top < window.innerHeight) setForced(true);
+    };
+    const first = setTimeout(check, 350);
+    const interval = setInterval(check, 700);
+    return () => {
+      clearTimeout(first);
+      clearInterval(interval);
+    };
+  }, [ref, enabled, inView, forced]);
+
+  return enabled && (inView || forced);
+}
 
 /** Reusable variants (respect reduced motion at the component level). */
 export const fadeUpVariants = {
@@ -83,24 +132,27 @@ export const clipRevealVariants = {
   }),
 };
 
-/** Route change: fade + rise + soft clip, exits quicker than it enters. */
+/**
+ * Route change: enter-only fade + rise (see PageTransition for why
+ * there is no exit animation). No clipPath: clipping the whole page
+ * can hide content if the animation is interrupted. The exit variant
+ * is kept only so any legacy usage fades quickly instead of hanging.
+ */
 export const pageVariants = {
-  initial: { opacity: 0, y: 22, clipPath: 'inset(2.5% 0% 0% 0% round 24px)' },
+  initial: { opacity: 0, y: 16 },
   animate: {
     opacity: 1,
     y: 0,
-    clipPath: 'inset(0% 0% 0% 0% round 0px)',
-    transition: { duration: 0.5, ease: EASE.out },
+    transition: { duration: 0.38, ease: EASE.out },
   },
   exit: {
     opacity: 0,
-    y: -14,
-    transition: { duration: 0.26, ease: EASE.inOut },
+    transition: { duration: 0.15, ease: EASE.inOut },
   },
 };
 
 export const pageVariantsReduced = {
   initial: { opacity: 0 },
   animate: { opacity: 1, transition: { duration: 0.15 } },
-  exit: { opacity: 0, transition: { duration: 0.12 } },
+  exit: { opacity: 0, transition: { duration: 0.1 } },
 };

@@ -40,15 +40,15 @@ export const FreeAuditCTA = ({
           aria-hidden="true"
           loading="lazy"
           decoding="async"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-20"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-40"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[linear-gradient(120deg,rgba(255,255,255,0.95)_0%,rgba(237,243,247,0.91)_52%,rgba(220,233,241,0.88)_100%)]"
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(120deg,rgba(255,255,255,0.88)_0%,rgba(237,243,247,0.80)_52%,rgba(220,233,241,0.72)_100%)]"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,rgba(169,203,221,0.38)_100%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,rgba(169,203,221,0.18)_100%)]"
         />
         {/* Layered photo cards flanking the headline on wide screens */}
         <div aria-hidden="true" className="pointer-events-none absolute left-10 top-1/2 hidden w-48 -translate-y-1/2 -rotate-6 xl:block 2xl:left-20 2xl:w-56">

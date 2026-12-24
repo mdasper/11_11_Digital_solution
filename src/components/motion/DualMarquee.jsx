@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Clapperboard, Globe, Megaphone, Scissors } from 'lucide-react';
 import { FadeUp } from '@/components/motion/FadeUp';
+import { LetterStream } from '@/components/motion/LetterStream';
 
 import jbHealthcareLogo from '@/assets/projects/client-jb-healthcare.png';
 import highlandOriginLogo from '@/assets/projects/client-highland-origin.png';
@@ -44,6 +45,9 @@ export default function DualMarquee() {
           <p className="text-center font-body text-[11px] font-bold uppercase tracking-[0.28em] text-steel">
             Trusted by growing businesses
           </p>
+          <LetterStream as="h2" className="mt-4 text-center font-display text-3xl font-bold leading-[1.05] tracking-[-0.03em] text-white sm:text-4xl">
+            Real clients. Real work.
+          </LetterStream>
         </FadeUp>
 
         <FadeUp delay={0.08}>

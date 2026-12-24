@@ -91,11 +91,21 @@ export const Navbar = () => {
   useEffect(() => {
     if (!mobileMenuOpen) {
       document.body.style.overflow = '';
+      document.documentElement.style.overflow = '';
       window.__lenis?.start?.();
-      return;
+      return undefined;
     }
     document.body.style.overflow = 'hidden';
     window.__lenis?.stop?.();
+
+    // If the viewport grows to desktop size while the drawer is open
+    // (rotate/resize), the drawer is hidden by CSS — close it properly
+    // so the scroll lock above can never leak and freeze the page.
+    const desktopQuery = window.matchMedia('(min-width: 768px)');
+    const handleBreakpoint = (e) => {
+      if (e.matches) setMobileMenuOpen(false);
+    };
+    desktopQuery.addEventListener?.('change', handleBreakpoint);
 
     const drawer = mobileDrawerRef.current;
     const focusableSelectors =
@@ -128,7 +138,9 @@ export const Navbar = () => {
     return () => {
       clearTimeout(t);
       document.removeEventListener('keydown', handleKeyDown);
+      desktopQuery.removeEventListener?.('change', handleBreakpoint);
       document.body.style.overflow = '';
+      document.documentElement.style.overflow = '';
       window.__lenis?.start?.();
     };
   }, [mobileMenuOpen]);
@@ -165,12 +177,12 @@ export const Navbar = () => {
 
   return (
     <>
+      {/* Header is always fixed and always visible: no entrance
+          transform/opacity that could leave it hidden or offset. */}
       <header className="fixed inset-x-0 top-0 z-[70] w-full">
         <motion.nav
           aria-label="Main Navigation"
-          initial={reducedMotion ? false : { y: -28, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: DURATION.base, ease: EASE.out }}
+          initial={false}
           className={cn(
             'glass-nav relative flex w-full items-center justify-between',
             'px-[clamp(1.25rem,4vw,4.5rem)] transition-[padding,box-shadow,background-color] duration-300 ease-brand',
@@ -193,6 +205,10 @@ export const Navbar = () => {
           {/* Brand — navy/teal logo large on light glass, always legible */}
           <Link
             to="/"
+            onClick={() => {
+              setMobileMenuOpen(false);
+              setServicesOpen(false);
+            }}
             aria-label="11 11 Digital Solutions — home"
             className="group relative z-20 shrink-0 rounded-xl py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-vivid"
           >
@@ -373,6 +389,7 @@ export const Navbar = () => {
             )}
             aria-label={mobileMenuOpen ? 'Close Menu' : 'Open Menu'}
             aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-navigation"
           >
             <motion.span
               animate={{ rotate: mobileMenuOpen ? 90 : 0 }}
@@ -390,6 +407,8 @@ export const Navbar = () => {
         {mobileMenuOpen && (
           <motion.div
             ref={mobileDrawerRef}
+            id="mobile-navigation"
+            data-lenis-prevent
             role="dialog"
             aria-modal="true"
             aria-label="Mobile Navigation"
@@ -409,7 +428,7 @@ export const Navbar = () => {
                 : { clipPath: 'circle(0% at calc(100% - 3rem) 2.75rem)' }
             }
             transition={{ duration: reducedMotion ? 0.15 : 0.5, ease: EASE.inOut }}
-            className="noise fixed inset-0 z-[65] flex w-full flex-col justify-between overflow-y-auto bg-dark-grad px-[clamp(1.25rem,4vw,4.5rem)] pb-8 pt-28 text-white md:hidden"
+            className="noise fixed inset-0 z-[80] flex h-[100dvh] w-full touch-pan-y flex-col justify-start overflow-y-auto overscroll-contain bg-dark-grad px-[clamp(1.25rem,4vw,4.5rem)] pb-8 pt-5 text-white md:hidden"
           >
             <div
               className="animate-orb pointer-events-none absolute -right-24 top-16 h-64 w-64 rounded-full bg-teal-vivid/30 blur-3xl"
@@ -429,8 +448,20 @@ export const Navbar = () => {
                     className="h-11 w-auto object-contain"
                   />
                 </span>
-                <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-steel/80">
-                  Navigation
+                <span className="flex items-center gap-3">
+                  <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-steel/80">
+                    Navigation
+                  </span>
+                  {/* Drawer sits above the header (z-80 > z-70), so it
+                      carries its own always-reachable close button. */}
+                  <button
+                    type="button"
+                    onClick={() => setMobileMenuOpen(false)}
+                    aria-label="Close Menu"
+                    className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-white transition-colors hover:bg-white/[0.12] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-steel"
+                  >
+                    <X className="h-6 w-6" />
+                  </button>
                 </span>
               </div>
 
@@ -450,26 +481,37 @@ export const Navbar = () => {
                         transition={{ delay: 0.1 + idx * 0.06, duration: 0.35, ease: EASE.out }}
                         className="my-1 border-y border-white/10 py-2"
                       >
-                        <button
-                          type="button"
-                          onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
-                          aria-expanded={mobileServicesOpen}
-                          className="flex w-full items-center justify-between py-1.5 text-left font-heading text-[1.65rem] font-bold text-white transition-colors hover:text-steel focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-steel"
-                        >
-                          <span className="flex items-center gap-2.5">
+                        {/* Label navigates to /services itself; the
+                            chevron is a separate submenu toggle, so
+                            mobile users can reach the Services page. */}
+                        <div className="flex w-full items-center justify-between py-1.5">
+                          <Link
+                            to={item.href}
+                            onClick={() => setMobileMenuOpen(false)}
+                            aria-current={isActive ? 'page' : undefined}
+                            className="flex items-center gap-2.5 rounded-xl font-heading text-[1.65rem] font-bold text-white transition-colors hover:text-steel focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-steel"
+                          >
                             {item.label}
                             <span className="rounded-full bg-teal-vivid/25 px-2 py-0.5 text-[10px] font-bold tracking-wider text-[#8FD8E2]">
                               4 CRAFTS
                             </span>
-                          </span>
-                          <ChevronDown
-                            className={cn(
-                              'h-5 w-5 text-white/60 transition-transform duration-300 ease-brand',
-                              mobileServicesOpen && 'rotate-180 text-highlight'
-                            )}
-                            aria-hidden="true"
-                          />
-                        </button>
+                          </Link>
+                          <button
+                            type="button"
+                            onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
+                            aria-expanded={mobileServicesOpen}
+                            aria-label={mobileServicesOpen ? 'Hide services list' : 'Show services list'}
+                            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-white/70 transition-colors hover:bg-white/[0.06] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-steel"
+                          >
+                            <ChevronDown
+                              className={cn(
+                                'h-5 w-5 transition-transform duration-300 ease-brand',
+                                mobileServicesOpen && 'rotate-180 text-highlight'
+                              )}
+                              aria-hidden="true"
+                            />
+                          </button>
+                        </div>
 
                         <AnimatePresence initial={false}>
                           {mobileServicesOpen && (
@@ -491,7 +533,7 @@ export const Navbar = () => {
                                     <Link
                                       to={service.href}
                                       onClick={() => setMobileMenuOpen(false)}
-                                      className="flex items-center justify-between rounded-2xl border border-white/10 bg-white/[0.05] p-3 text-sm font-semibold text-navy-deep/90 transition-all duration-200 hover:border-steel/40 hover:bg-white/[0.09] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-steel"
+                                      className="flex items-center justify-between rounded-2xl border border-white/10 bg-white/[0.05] p-3 text-sm font-semibold text-white/90 transition-all duration-200 hover:border-steel/40 hover:bg-white/[0.09] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-steel"
                                     >
                                       <span className="flex items-center gap-3">
                                         <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-steel/25 bg-navy text-steel">
@@ -548,7 +590,7 @@ export const Navbar = () => {
               initial={reducedMotion ? false : { opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.42, duration: 0.4, ease: EASE.out }}
-              className="relative z-10 mt-6 flex flex-col gap-3 border-t border-white/10 pt-5"
+              className="relative z-10 mt-auto flex flex-col gap-3 border-t border-white/10 pt-5 before:block before:h-2 before:content-['']"
             >
               <div className="grid grid-cols-3 gap-2">
                 <a

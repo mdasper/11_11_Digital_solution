@@ -20,14 +20,14 @@ export const ImageReveal = ({
     <motion.div
       initial={{ clipPath: 'inset(100% 0% 0% 0%)', opacity: 0.5 }}
       whileInView={{ clipPath: 'inset(0% 0% 0% 0%)', opacity: 1 }}
-      viewport={{ once: VIEWPORT.once, margin: VIEWPORT.margin, amount: 0.2 }}
+      viewport={{ once: VIEWPORT.once, margin: VIEWPORT.margin, amount: 'some' }}
       transition={{ duration, delay, ease: EASE.inOut }}
       className={`overflow-hidden ${className}`}
     >
       <motion.div
         initial={{ scale: 1.08 }}
         whileInView={{ scale: 1 }}
-        viewport={{ once: VIEWPORT.once, margin: VIEWPORT.margin, amount: 0.2 }}
+        viewport={{ once: VIEWPORT.once, margin: VIEWPORT.margin, amount: 'some' }}
         transition={{ duration: duration + 0.25, delay, ease: EASE.out }}
         className="h-full w-full will-change-transform"
       >

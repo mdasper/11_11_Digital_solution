@@ -10,7 +10,7 @@ import { FreeAuditCTA } from '@/components/motion/FreeAuditCTA';
 import { FadeUp } from '@/components/motion/FadeUp';
 import { LetterStream } from '@/components/motion/LetterStream';
 import { Magnetic } from '@/components/motion/Magnetic';
-import { FaqAccordion } from '@/components/services/ServiceDetailSections';
+import { FaqAccordion, Eyebrow } from '@/components/services/ServiceDetailSections';
 import { EASE } from '@/lib/motion';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import pricingHeroImg from '@/assets/unique/b-pricing-hero.jpg';
@@ -71,6 +71,12 @@ const Pricing = () => {
           className="pointer-events-none absolute left-1/2 top-28 h-80 w-[44rem] max-w-none -translate-x-1/2 rounded-full bg-teal/20 blur-3xl"
         />
         <div className="relative w-full px-[clamp(1.25rem,4vw,4.5rem)]">
+          <div className="mb-10 sm:mb-12">
+            <Eyebrow dark>Our Packages</Eyebrow>
+            <LetterStream as="h2" className="mt-5 font-display text-3xl font-bold leading-[1.05] tracking-[-0.03em] text-white sm:text-4xl">
+              Pick a package. Know the price.
+            </LetterStream>
+          </div>
           {/* Category imagery — doubles as a visual selector for the packages below */}
           <FadeUp className="mb-8 sm:mb-10">
             <div className="grid grid-cols-3 gap-3 sm:gap-5" role="group" aria-label="Choose a service to view its packages">
@@ -91,16 +97,14 @@ const Pricing = () => {
                       alt={cat.imageAlt}
                       loading="lazy"
                       decoding="async"
-                      className={`aspect-[3/4] w-full object-cover object-center transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05] motion-reduce:transform-none motion-reduce:transition-none sm:aspect-[16/10] ${
-                        isActive ? '' : 'saturate-[0.75]'
-                      }`}
+                      className={`aspect-[3/4] w-full object-cover object-center transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05] motion-reduce:transform-none motion-reduce:transition-none sm:aspect-[16/10] `}
                     />
                     <span
                       aria-hidden="true"
                       className={`absolute inset-0 transition-opacity duration-500 motion-reduce:transition-none ${
                         isActive
-                          ? 'bg-[linear-gradient(180deg,transparent_42%,rgba(10,26,44,0.82)_100%)]'
-                          : 'bg-[linear-gradient(180deg,rgba(29,53,80,0.28)_0%,rgba(10,26,44,0.78)_100%)]'
+                          ? 'bg-[linear-gradient(180deg,transparent_52%,rgba(10,26,44,0.72)_100%)]'
+                          : 'bg-[linear-gradient(180deg,transparent_52%,rgba(10,26,44,0.66)_100%)]'
                       }`}
                     />
                     <span className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 p-3 sm:p-5">
@@ -250,15 +254,27 @@ const Pricing = () => {
       {/* Comparison table */}
       <section data-theme="light" className="relative overflow-hidden bg-cloud py-16 text-navy sm:py-24">
         <div className="relative w-full px-[clamp(1.25rem,4vw,4.5rem)]">
+          <div className="mb-10 sm:mb-12">
+            <Eyebrow>Compare Packages</Eyebrow>
+            <LetterStream as="h2" className="mt-5 font-display text-3xl font-bold leading-[1.05] tracking-[-0.03em] text-navy sm:text-4xl">
+              What each package includes.
+            </LetterStream>
+          </div>
           <FadeUp>
-            <div className="overflow-x-auto rounded-[28px] border border-navy/10 bg-white shadow-[0_28px_64px_-36px_rgba(14,34,56,0.55)]">
-              <table className="w-full min-w-[640px] border-collapse text-left">
+            <div className="table-scroll rounded-[28px] border border-navy/10 bg-white shadow-[0_28px_64px_-36px_rgba(14,34,56,0.55)]">
+              <table className="w-full min-w-[540px] table-fixed border-collapse text-left sm:min-w-[640px]">
+                <colgroup>
+                  <col className="w-[34%]" />
+                  {packages.map((pkg) => (
+                    <col key={pkg.id} className="w-[22%]" />
+                  ))}
+                </colgroup>
                 <caption className="sr-only">What each package includes</caption>
                 <thead className="bg-cloud">
                   <tr>
                     <th
                       scope="col"
-                      className="sticky left-0 z-10 bg-cloud p-4 font-display text-sm font-bold text-navy shadow-[8px_0_16px_-12px_rgba(14,34,56,0.35)] sm:p-5"
+                      className="sticky left-0 z-10 bg-cloud px-3.5 py-4 align-middle font-display text-[13px] font-bold text-navy shadow-[8px_0_16px_-12px_rgba(14,34,56,0.35)] sm:p-5 sm:text-sm"
                     >
                       Feature
                     </th>
@@ -268,12 +284,12 @@ const Pricing = () => {
                         <th
                           key={pkg.id}
                           scope="col"
-                          className={`p-4 font-display text-sm font-bold sm:p-5 ${
+                          className={`border-l border-navy/[0.06] px-2 py-4 text-center align-middle font-display text-[13px] font-bold leading-tight sm:p-5 sm:text-sm ${
                             isHighlighted ? 'bg-navy text-white' : 'text-navy'
                           }`}
                         >
                           {pkg.name}
-                          <span className={`mt-0.5 block font-body text-xs font-semibold tabular-nums ${isHighlighted ? 'text-steel' : 'text-teal'}`}>
+                          <span className={`mt-1 block font-body text-[11px] font-semibold leading-snug tabular-nums sm:text-xs ${isHighlighted ? 'text-steel' : 'text-teal'}`}>
                             ₹{pkg.priceINR.toLocaleString('en-IN')}
                             {pkg.period ? ` ${pkg.period}` : ''}
                           </span>
@@ -282,12 +298,12 @@ const Pricing = () => {
                     })}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-navy/[0.07] font-body text-sm">
+                <tbody className="divide-y divide-navy/[0.07] font-body text-[13px] sm:text-sm">
                   {allFeatures.map((feat) => (
-                    <tr key={feat} className="transition-colors duration-200 hover:bg-cloud/70 motion-reduce:transition-none">
+                    <tr key={feat} className="group transition-colors duration-200 hover:bg-cloud motion-reduce:transition-none">
                       <th
                         scope="row"
-                        className="sticky left-0 bg-white p-4 font-medium text-navy/85 shadow-[8px_0_16px_-12px_rgba(14,34,56,0.3)] sm:p-5"
+                        className="sticky left-0 bg-white px-3.5 py-3.5 align-middle font-medium leading-snug text-navy/85 shadow-[8px_0_16px_-12px_rgba(14,34,56,0.3)] transition-colors duration-200 group-hover:bg-cloud motion-reduce:transition-none sm:p-5"
                       >
                         {feat}
                       </th>
@@ -297,7 +313,7 @@ const Pricing = () => {
                         return (
                           <td
                             key={pkg.id}
-                            className={`p-4 sm:p-5 ${isHighlighted ? 'bg-navy/[0.045]' : ''}`}
+                            className={`border-l border-navy/[0.06] px-2 py-3.5 text-center align-middle sm:p-5 ${isHighlighted ? 'bg-navy/[0.045]' : ''}`}
                           >
                             {included ? (
                               <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-teal/15 text-teal">
@@ -334,7 +350,7 @@ const Pricing = () => {
               />
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-[linear-gradient(95deg,rgba(10,26,44,0.88)_0%,rgba(29,53,80,0.62)_48%,rgba(20,108,126,0.18)_100%)]"
+                className="absolute inset-0 bg-[linear-gradient(95deg,rgba(10,26,44,0.84)_0%,rgba(29,53,80,0.42)_46%,transparent_74%)]"
               />
               <img
                 src={pricingBandInsetImg}

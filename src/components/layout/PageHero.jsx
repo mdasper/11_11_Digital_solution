@@ -221,7 +221,7 @@ export const PageHero = ({
                 />
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(14,34,56,0.08)_0%,transparent_38%,transparent_58%,rgba(14,34,56,0.78)_100%)]"
+                  className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,transparent_58%,rgba(14,34,56,0.66)_100%)]"
                 />
                 <span
                   aria-hidden="true"

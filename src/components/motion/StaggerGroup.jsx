@@ -1,24 +1,28 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { motion } from 'framer-motion';
-import { STAGGER, VIEWPORT, staggerContainerVariants, staggerItemVariants } from '@/lib/motion';
+import { STAGGER, staggerContainerVariants, staggerItemVariants, useReveal } from '@/lib/motion';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 
-/** Staggered spring reveal for grids/lists. Wrap children in <StaggerItem>. */
+/** Staggered spring reveal for grids/lists. Wrap children in <StaggerItem>.
+ *  Reveal trigger is useReveal (amount 'some' + failsafe): a numeric
+ *  amount on a grid taller than the viewport could never be reached,
+ *  which previously left whole grids at opacity 0. */
 export const StaggerGroup = ({
   children,
   stagger = STAGGER.base,
   delay = 0,
   className = '',
-  once = VIEWPORT.once,
 }) => {
   const prefersReducedMotion = useReducedMotion();
+  const ref = useRef(null);
+  const shown = useReveal(ref, !prefersReducedMotion);
   if (prefersReducedMotion) return <div className={className}>{children}</div>;
 
   return (
     <motion.div
+      ref={ref}
       initial="hidden"
-      whileInView="visible"
-      viewport={{ once, margin: VIEWPORT.margin, amount: 0.15 }}
+      animate={shown ? 'visible' : 'hidden'}
       custom={{ stagger, delay }}
       variants={staggerContainerVariants}
       className={className}

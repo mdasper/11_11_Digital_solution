@@ -1,6 +1,6 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useRef } from 'react';
 import { motion } from 'framer-motion';
-import { EASE, VIEWPORT } from '@/lib/motion';
+import { EASE, useReveal } from '@/lib/motion';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 
 /**
@@ -82,14 +82,19 @@ export const LetterStream = ({
   stagger,
   duration = 0.55,
   mode = 'letters',
-  once = VIEWPORT.once,
-  viewportMargin = '-40px',
+  // once/viewportMargin kept for API compatibility; the reveal trigger
+  // is now useReveal with the generous shared VIEWPORT settings, so a
+  // negative margin from a caller can no longer leave a heading hidden.
+  once,
+  viewportMargin,
   active,
   highlightWords = [],
   highlightClass = 'bg-gradient-to-r from-[#146C7E] to-[#1D3550] bg-clip-text text-transparent',
   ...rest
 }) => {
   const prefersReducedMotion = useReducedMotion();
+  const ref = useRef(null);
+  const shown = useReveal(ref, active === undefined && !prefersReducedMotion);
   const input = text ?? children;
 
   const words = useMemo(() => extractWords(input), [input]);
@@ -132,17 +137,15 @@ export const LetterStream = ({
   };
 
   const MotionTag = motion[Tag] || motion.h2;
-  const triggerProps =
-    active === undefined
-      ? { whileInView: 'visible', viewport: { once, margin: viewportMargin } }
-      : { animate: active ? 'visible' : 'hidden' };
+  const isVisible = active === undefined ? shown : active;
 
   let unitIndex = 0;
 
   return (
     <MotionTag
+      ref={ref}
       initial="hidden"
-      {...triggerProps}
+      animate={isVisible ? 'visible' : 'hidden'}
       className={className}
       aria-label={plainText}
       {...(Tag === 'span' || Tag === 'div' ? { role: 'text' } : {})}

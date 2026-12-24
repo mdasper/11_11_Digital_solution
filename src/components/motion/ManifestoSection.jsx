@@ -3,6 +3,7 @@ import { gsap } from '@/lib/gsap';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { MANIFESTO_DATA } from '@/data/manifesto';
 import { AmbientBackground, Eyebrow } from '@/components/home/premium';
+import { LetterStream } from '@/components/motion/LetterStream';
 import manifestoPillWebImg from '@/assets/unique/c-manifesto-pill-web.jpg';
 import manifestoPillReelsImg from '@/assets/unique/c-manifesto-pill-reels.jpg';
 import manifestoPillCameraImg from '@/assets/unique/c-manifesto-pill-camera.jpg';
@@ -87,6 +88,9 @@ export default function ManifestoSection() {
       <div className="relative w-full px-[clamp(1.25rem,4vw,4.5rem)]">
         <div className="mb-8 sm:mb-10">
           <Eyebrow>{MANIFESTO_DATA.eyebrow}</Eyebrow>
+          <LetterStream as="h2" className="mt-5 font-display text-3xl font-extrabold tracking-[-0.025em] text-midnight sm:text-4xl md:text-5xl">
+            Good businesses deserve to be seen.
+          </LetterStream>
         </div>
 
         <p className="sr-only">{MANIFESTO_DATA.fullSentence}</p>
@@ -153,7 +157,7 @@ export default function ManifestoSection() {
                 decoding="async"
                 className="h-full w-full object-cover transition-transform duration-[1100ms] ease-out motion-safe:group-hover:scale-110"
               />
-              <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-midnight/80 via-transparent to-transparent" />
+              <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,transparent_58%,rgba(16,42,68,0.68)_100%)]" />
               <figcaption className="absolute bottom-3.5 left-3.5 rounded-full bg-midnight/55 px-3 py-1 font-body text-[10px] font-bold uppercase tracking-[0.18em] text-steel backdrop-blur-md">
                 {photo.label}
               </figcaption>

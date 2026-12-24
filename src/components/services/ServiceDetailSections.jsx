@@ -75,7 +75,7 @@ export function DeliverablesBento({ items = [], eyebrow = "What You Get", title,
                       />
                       <span
                         aria-hidden="true"
-                        className="pointer-events-none absolute inset-0 bg-[linear-gradient(160deg,rgba(20,108,126,0.55)_0%,rgba(29,53,80,0.72)_52%,rgba(14,34,56,0.94)_100%)]"
+                        className="pointer-events-none absolute inset-0 bg-[linear-gradient(160deg,rgba(20,108,126,0.32)_0%,rgba(29,53,80,0.52)_52%,rgba(14,34,56,0.88)_100%)]"
                       />
                     </>
                   )}
@@ -135,14 +135,14 @@ export function ProcessSteps({ steps = [], eyebrow = 'How We Work', title, dark 
             aria-hidden="true"
             loading="lazy"
             decoding="async"
-            className={`pointer-events-none absolute inset-0 h-full w-full object-cover ${dark ? 'opacity-30' : 'opacity-20'}`}
+            className={`pointer-events-none absolute inset-0 h-full w-full object-cover ${dark ? 'opacity-45' : 'opacity-35'}`}
           />
           <div
             aria-hidden="true"
             className={`pointer-events-none absolute inset-0 ${
               dark
-                ? 'bg-[linear-gradient(180deg,rgba(10,25,42,0.92)_0%,rgba(14,34,56,0.82)_55%,rgba(10,25,42,0.95)_100%)]'
-                : 'bg-[linear-gradient(180deg,rgba(237,243,247,0.94)_0%,rgba(255,255,255,0.86)_55%,rgba(237,243,247,0.96)_100%)]'
+                ? 'bg-[linear-gradient(180deg,rgba(10,25,42,0.88)_0%,rgba(14,34,56,0.74)_55%,rgba(10,25,42,0.90)_100%)]'
+                : 'bg-[linear-gradient(180deg,rgba(237,243,247,0.90)_0%,rgba(255,255,255,0.78)_55%,rgba(237,243,247,0.92)_100%)]'
             }`}
           />
         </>

@@ -230,7 +230,7 @@ const About = () => {
                 {activeValue.number} / {String(ABOUT_DATA.values.length).padStart(2, '0')}
               </span>
               <span className="h-px w-12 bg-current opacity-30" aria-hidden="true" />
-              <span className="font-body text-xs font-semibold uppercase tracking-[0.18em] opacity-80">
+              <span className="rounded-full border border-current px-3.5 py-1.5 font-body text-xs font-semibold uppercase tracking-[0.18em] opacity-80">
                 What We Stand For
               </span>
             </div>
@@ -286,6 +286,9 @@ const About = () => {
           <div className="w-full px-[clamp(1.25rem,4vw,4.5rem)]">
             <FadeUp className="mb-10">
               <Eyebrow>What We Stand For</Eyebrow>
+              <LetterStream as="h2" className="mt-5 font-display text-3xl font-bold leading-[1.05] tracking-[-0.03em] text-navy sm:text-4xl">
+                The values behind our work.
+              </LetterStream>
             </FadeUp>
             <StaggerGroup className="space-y-5">
               {ABOUT_DATA.values.map((val, valIdx) => (

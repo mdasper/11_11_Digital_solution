@@ -254,6 +254,12 @@ const Contact = () => {
       {/* Contact cards */}
       <section data-theme="dark" className="relative overflow-hidden bg-midnight py-12 text-white sm:py-16">
         <div className="w-full px-[clamp(1.25rem,4vw,4.5rem)]">
+          <FadeUp className="mb-10">
+            <Eyebrow dark>Get in Touch</Eyebrow>
+            <LetterStream as="h2" className="mt-5 font-display text-3xl font-bold leading-[1.05] tracking-[-0.03em] text-white sm:text-4xl">
+              Choose how to reach us.
+            </LetterStream>
+          </FadeUp>
           <StaggerGroup className="grid grid-cols-1 gap-5 md:grid-cols-3">
             {contactCards.map(({ key, label, Icon, iconClass, copyText, content }) => (
               <StaggerItem key={key} className="h-full">
@@ -356,6 +362,9 @@ const Contact = () => {
               />
               <div>
                 <Eyebrow>Tell Us in 1 Minute</Eyebrow>
+                <LetterStream as="h2" className="mt-4 font-display text-2xl font-bold leading-[1.1] tracking-[-0.03em] text-navy sm:text-3xl">
+                  Tell us about your project.
+                </LetterStream>
               </div>
 
               <div className="space-y-5">

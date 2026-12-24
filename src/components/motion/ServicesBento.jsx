@@ -352,7 +352,7 @@ export const ServicesBento = () => {
                             decoding="async"
                             className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1100ms] ease-out motion-safe:group-hover:scale-110"
                           />
-                          <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-midnight/70 via-transparent to-midnight/10" />
+                          <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,transparent_58%,rgba(16,42,68,0.68)_100%)]" />
                           <ShineSweep />
                           {/* Animated service visual, revealed over the photo on hover/focus */}
                           <div

@@ -48,6 +48,8 @@ export const Preloader = ({ onComplete, onExitStart }) => {
     completedRef.current = true;
     clearTimers();
     document.body.style.overflow = '';
+    document.documentElement.style.overflow = '';
+    window.__lenis?.start?.();
     try {
       sessionStorage.setItem(SESSION_KEY, '1');
     } catch {
@@ -61,6 +63,11 @@ export const Preloader = ({ onComplete, onExitStart }) => {
     exitStartedRef.current = true;
     setProgress(100);
     setPhase('exiting');
+    // Release the scroll lock as the curtain lifts, not only after it
+    // has fully left, so the page behind is never stuck unscrollable.
+    document.body.style.overflow = '';
+    document.documentElement.style.overflow = '';
+    window.__lenis?.start?.();
     window.dispatchEvent(new CustomEvent('1111:preloader-exit'));
     onExitStartRef.current?.();
 
@@ -79,15 +86,16 @@ export const Preloader = ({ onComplete, onExitStart }) => {
       return undefined;
     }
 
-    const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+    window.__lenis?.stop?.();
 
     if (prefersReducedMotion) {
       const timer = setTimeout(triggerExitOnce, 420);
       timersRef.current.push(timer);
       return () => {
         clearTimers();
-        document.body.style.overflow = previousOverflow;
+        document.body.style.overflow = '';
+        window.__lenis?.start?.();
       };
     }
 
@@ -122,7 +130,8 @@ export const Preloader = ({ onComplete, onExitStart }) => {
       if (rafId) cancelAnimationFrame(rafId);
       clearInterval(serviceTimer);
       clearTimers();
-      document.body.style.overflow = previousOverflow;
+      document.body.style.overflow = '';
+      window.__lenis?.start?.();
     };
     // The welcome sequence intentionally runs once on mount.
     // eslint-disable-next-line react-hooks/exhaustive-deps
