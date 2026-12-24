@@ -148,19 +148,20 @@ export const Preloader = ({ onComplete, onExitStart }) => {
           : { y: '0%', borderBottomLeftRadius: '0%', borderBottomRightRadius: '0%' }
       }
       transition={{ duration: prefersReducedMotion ? 0.18 : 0.62, ease: [0.76, 0, 0.24, 1] }}
-      className="fixed inset-0 z-[10000] cursor-pointer select-none overflow-hidden text-white will-change-transform"
+      className="fixed inset-0 z-[10000] cursor-pointer select-none overflow-hidden bg-white text-navy-deep will-change-transform"
       style={{
         background:
-          'radial-gradient(circle at 18% 12%, rgba(27,154,170,0.42), transparent 34%), radial-gradient(circle at 84% 82%, rgba(201,162,75,0.20), transparent 30%), radial-gradient(circle at 72% 18%, rgba(169,203,221,0.20), transparent 28%), linear-gradient(145deg, #071a2d 0%, #0e2238 38%, #102a44 58%, #0e5566 125%)',
+          'radial-gradient(circle at 14% 10%, rgba(87,196,206,0.38), transparent 36%), radial-gradient(circle at 86% 14%, rgba(169,203,221,0.45), transparent 34%), radial-gradient(circle at 82% 86%, rgba(201,162,75,0.30), transparent 32%), radial-gradient(circle at 16% 88%, rgba(27,154,170,0.24), transparent 34%), linear-gradient(150deg, #ffffff 0%, #f4f9fb 45%, #edf3f7 78%, #ffffff 100%)',
+        backgroundColor: '#ffffff',
       }}
     >
       {/* Fine architectural grid + vignette */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-[0.16]"
+        className="pointer-events-none absolute inset-0 opacity-[0.55]"
         style={{
           backgroundImage:
-            'linear-gradient(rgba(169,203,221,0.28) 1px, transparent 1px), linear-gradient(90deg, rgba(169,203,221,0.28) 1px, transparent 1px)',
+            'linear-gradient(rgba(14,85,102,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(14,85,102,0.07) 1px, transparent 1px)',
           backgroundSize: '72px 72px',
           maskImage: 'radial-gradient(circle at center, black 0%, transparent 78%)',
           WebkitMaskImage: 'radial-gradient(circle at center, black 0%, transparent 78%)',
@@ -169,7 +170,7 @@ export const Preloader = ({ onComplete, onExitStart }) => {
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
-        style={{ background: 'radial-gradient(circle at center, transparent 35%, rgba(3,12,22,0.48) 100%)' }}
+        style={{ background: 'radial-gradient(circle at center, rgba(255,255,255,0.25) 0%, transparent 55%, rgba(237,243,247,0.65) 100%)' }}
       />
 
       {/* Ambient orbs */}
@@ -177,13 +178,19 @@ export const Preloader = ({ onComplete, onExitStart }) => {
         aria-hidden="true"
         animate={prefersReducedMotion ? undefined : { x: [0, 42, 0], y: [0, -28, 0], scale: [1, 1.12, 1] }}
         transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
-        className="pointer-events-none absolute -left-28 top-[8%] h-80 w-80 rounded-full bg-teal-vivid/25 blur-3xl"
+        className="pointer-events-none absolute -left-28 top-[8%] h-80 w-80 rounded-full bg-teal-vivid/35 blur-3xl"
       />
       <motion.div
         aria-hidden="true"
         animate={prefersReducedMotion ? undefined : { x: [0, -36, 0], y: [0, 24, 0], scale: [1, 1.08, 1] }}
         transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-        className="pointer-events-none absolute -right-24 bottom-[4%] h-96 w-96 rounded-full bg-highlight/15 blur-3xl"
+        className="pointer-events-none absolute -right-24 bottom-[4%] h-96 w-96 rounded-full bg-highlight/30 blur-3xl"
+      />
+      <motion.div
+        aria-hidden="true"
+        animate={prefersReducedMotion ? undefined : { x: [0, -28, 0], y: [0, 34, 0], scale: [1, 1.14, 1] }}
+        transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
+        className="pointer-events-none absolute left-[38%] top-[-10%] h-72 w-72 rounded-full bg-navy/15 blur-3xl"
       />
 
       {/* Floating particles */}
@@ -198,7 +205,7 @@ export const Preloader = ({ onComplete, onExitStart }) => {
               : { opacity: [0, 0.85, 0.35], y: [12, -18, -30] }
           }
           transition={{ duration: 2.2, delay, ease: 'easeOut' }}
-          className="pointer-events-none absolute rounded-full bg-steel shadow-[0_0_18px_rgba(169,203,221,0.9)]"
+          className="pointer-events-none absolute rounded-full bg-teal-vivid shadow-[0_0_18px_rgba(87,196,206,0.9)]"
           style={{ left: `${left}%`, top: `${top}%`, width: size, height: size }}
         />
       ))}
@@ -208,7 +215,7 @@ export const Preloader = ({ onComplete, onExitStart }) => {
         initial={{ opacity: 0, y: -12 }}
         animate={{ opacity: isExiting ? 0 : 1, y: 0 }}
         transition={{ delay: 0.25, duration: 0.55 }}
-        className="absolute left-5 top-5 z-10 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.32em] text-steel/75 sm:left-8 sm:top-8 sm:text-[11px]"
+        className="absolute left-5 top-5 z-10 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.32em] text-teal-deep/80 sm:left-8 sm:top-8 sm:text-[11px]"
       >
         <span className="h-px w-8 bg-gradient-to-r from-highlight to-transparent" />
         Welcome
@@ -217,7 +224,7 @@ export const Preloader = ({ onComplete, onExitStart }) => {
         initial={{ opacity: 0, y: -12 }}
         animate={{ opacity: isExiting ? 0 : 1, y: 0 }}
         transition={{ delay: 0.35, duration: 0.55 }}
-        className="absolute right-5 top-5 z-10 font-heading text-xs font-bold tracking-[0.28em] text-white/80 sm:right-8 sm:top-8"
+        className="absolute right-5 top-5 z-10 font-heading text-xs font-bold tracking-[0.28em] text-navy-deep/80 sm:right-8 sm:top-8"
       >
         11:11
       </motion.div>
@@ -236,7 +243,7 @@ export const Preloader = ({ onComplete, onExitStart }) => {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.12, duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-          className="mb-5 text-[10px] font-bold uppercase tracking-[0.38em] text-steel sm:mb-7 sm:text-xs"
+          className="mb-5 text-[10px] font-bold uppercase tracking-[0.38em] text-teal-deep sm:mb-7 sm:text-xs"
         >
           Welcome to
         </motion.p>
@@ -246,7 +253,7 @@ export const Preloader = ({ onComplete, onExitStart }) => {
           initial={{ opacity: 0, y: 28, scale: 0.94, rotateX: 8 }}
           animate={{ opacity: 1, y: 0, scale: 1, rotateX: 0 }}
           transition={{ delay: 0.2, duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
-          className="relative rounded-[26px] border border-white/70 bg-white/95 px-6 py-5 shadow-[0_32px_90px_rgba(0,0,0,0.38),0_0_70px_rgba(27,154,170,0.28)] backdrop-blur-xl sm:rounded-[34px] sm:px-10 sm:py-7"
+          className="relative rounded-[26px] border border-teal-vivid/20 bg-white/90 px-6 py-5 shadow-[0_32px_90px_rgba(14,85,102,0.18),0_0_80px_rgba(87,196,206,0.35)] backdrop-blur-xl sm:rounded-[34px] sm:px-10 sm:py-7"
         >
           <span
             aria-hidden="true"
@@ -266,10 +273,10 @@ export const Preloader = ({ onComplete, onExitStart }) => {
           delay={0.38}
           stagger={0.018}
           duration={0.42}
-          className="mt-8 max-w-3xl font-heading text-[clamp(2rem,6vw,4.6rem)] font-extrabold leading-[1.02] tracking-[-0.045em] text-white sm:mt-10"
+          className="mt-8 max-w-3xl font-heading text-[clamp(2rem,6vw,4.6rem)] font-extrabold leading-[1.02] tracking-[-0.045em] text-navy-deep sm:mt-10"
         >
           We make brands people{' '}
-          <span className="bg-gradient-to-r from-[#7dd3dc] via-[#a9cbdd] to-[#e7c979] bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-[#0e7c8c] via-[#1b9aaa] to-[#b98a2e] bg-clip-text text-transparent">
             remember.
           </span>
         </LetterStream>
@@ -279,11 +286,11 @@ export const Preloader = ({ onComplete, onExitStart }) => {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.82, duration: 0.5 }}
-          className="mt-6 flex h-7 items-center justify-center gap-3 text-xs font-bold uppercase tracking-[0.3em] text-steel/85 sm:mt-7 sm:text-sm"
+          className="mt-6 flex h-7 items-center justify-center gap-3 text-xs font-bold uppercase tracking-[0.3em] text-teal-deep/85 sm:mt-7 sm:text-sm"
           aria-label="Websites, ads, reels and editing"
         >
-          <span aria-hidden="true" className="h-px w-7 bg-white/25" />
-          <span className="relative inline-block h-7 min-w-[118px] overflow-hidden text-white">
+          <span aria-hidden="true" className="h-px w-7 bg-navy-deep/20" />
+          <span className="relative inline-block h-7 min-w-[118px] overflow-hidden text-navy-deep">
             {SERVICES.map((service, index) => (
               <motion.span
                 key={service}
@@ -300,7 +307,7 @@ export const Preloader = ({ onComplete, onExitStart }) => {
               </motion.span>
             ))}
           </span>
-          <span aria-hidden="true" className="h-px w-7 bg-white/25" />
+          <span aria-hidden="true" className="h-px w-7 bg-navy-deep/20" />
         </motion.div>
       </motion.main>
 
@@ -312,25 +319,25 @@ export const Preloader = ({ onComplete, onExitStart }) => {
         className="absolute inset-x-5 bottom-6 z-10 mx-auto max-w-xl sm:bottom-9"
       >
         <div className="mb-3 flex items-end justify-between gap-4">
-          <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-steel/75">
+          <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-teal-deep/80">
             Preparing your experience
           </span>
-          <span className="font-heading text-2xl font-extrabold tabular-nums leading-none text-white sm:text-3xl">
+          <span className="font-heading text-2xl font-extrabold tabular-nums leading-none text-navy-deep sm:text-3xl">
             {progress}
-            <span className="ml-0.5 text-sm text-teal-vivid">%</span>
+            <span className="ml-0.5 text-sm text-teal-deep">%</span>
           </span>
         </div>
-        <div className="relative h-[3px] overflow-visible rounded-full bg-white/15">
+        <div className="relative h-[3px] overflow-visible rounded-full bg-navy-deep/10">
           <div
-            className="relative h-full origin-left rounded-full bg-gradient-to-r from-teal-vivid via-steel to-highlight shadow-[0_0_18px_rgba(27,154,170,0.75)]"
+            className="relative h-full origin-left rounded-full bg-gradient-to-r from-teal-deep via-teal-vivid to-highlight shadow-[0_0_18px_rgba(27,154,170,0.55)]"
             style={{ transform: `scaleX(${progress / 100})` }}
           />
           <span
-            className="absolute top-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white shadow-[0_0_16px_rgba(255,255,255,0.95)]"
+            className="absolute top-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-teal-deep shadow-[0_0_16px_rgba(14,85,102,0.65)] ring-2 ring-white"
             style={{ left: `${progress}%` }}
           />
         </div>
-        <p className="mt-3 text-center text-[10px] font-semibold uppercase tracking-[0.24em] text-white/45">
+        <p className="mt-3 text-center text-[10px] font-semibold uppercase tracking-[0.24em] text-navy-deep/50">
           Tap anywhere to skip
         </p>
       </motion.div>
