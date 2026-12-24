@@ -1,505 +1,348 @@
-import React, { useRef, useEffect, useState } from 'react'
-import { Helmet } from 'react-helmet-async'
-import { Mail, Phone, ArrowRight, Sparkles, MessageCircle, CheckCircle2, Volume2, VolumeX, Play, RotateCcw } from 'lucide-react'
-import { ABOUT_DATA } from '@/data/about'
-import { Button } from '@/components/ui/Button'
-import { CONTACT_INFO } from '@/data/navigation'
-import founderImg from '@/assets/founder-asper.jpg'
-import { gsap } from '@/lib/gsap'
-import { StreamReveal } from '@/components/motion/StreamReveal'
-import { WordStream } from '@/components/motion/WordStream'
+import React, { useEffect, useRef, useState } from 'react';
+import { Helmet } from 'react-helmet-async';
+import { Play, Pause, Volume2, VolumeX, RotateCcw } from 'lucide-react';
+import { ABOUT_DATA } from '@/data/about';
+import founderImg from '@/assets/founder-asper.jpg';
+import { PageHero } from '@/components/layout/PageHero';
+import { FreeAuditCTA } from '@/components/motion/FreeAuditCTA';
+import { gsap } from '@/lib/gsap';
+import { useReducedMotion } from '@/hooks/useReducedMotion';
 
 const About = () => {
-  const containerRef = useRef(null)
-  const videoRef = useRef(null)
-  const [isMuted, setIsMuted] = useState(true)
-  const [isPlaying, setIsPlaying] = useState(true)
-  const [hasEnded, setHasEnded] = useState(false)
+  const valuesSectionRef = useRef(null);
+  const videoRef = useRef(null);
+  const videoContainerRef = useRef(null);
 
-  const toggleSound = (e) => {
-    e?.stopPropagation()
-    if (videoRef.current) {
-      const nextMuted = !videoRef.current.muted
-      videoRef.current.muted = nextMuted
-      setIsMuted(nextMuted)
-    }
-  }
+  const [activeValueIdx, setActiveValueIdx] = useState(0);
+  const [canPin, setCanPin] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [isMuted, setIsMuted] = useState(true);
+  const [hasEnded, setHasEnded] = useState(false);
 
-  const handlePlayPause = () => {
-    if (!videoRef.current) return
-    if (videoRef.current.paused || videoRef.current.ended) {
-      if (videoRef.current.ended) {
-        videoRef.current.currentTime = 0
-      }
-      videoRef.current.play()
-      setIsPlaying(true)
-      setHasEnded(false)
-    } else {
-      videoRef.current.pause()
-      setIsPlaying(false)
-    }
-  }
-
-  const handleReplay = (e) => {
-    e?.stopPropagation()
-    if (!videoRef.current) return
-    videoRef.current.currentTime = 0
-    videoRef.current.play()
-    setIsPlaying(true)
-    setHasEnded(false)
-  }
+  const reducedMotion = useReducedMotion();
 
   useEffect(() => {
+    const check = () => {
+      setCanPin(window.innerWidth >= 768 && window.innerHeight >= 650);
+    };
+    check();
+    window.addEventListener('resize', check);
+    return () => window.removeEventListener('resize', check);
+  }, []);
+
+  // Pinned values section on desktop
+  useEffect(() => {
+    if (!canPin || reducedMotion || !valuesSectionRef.current) return;
+
     const ctx = gsap.context(() => {
-      // Hero headline reveal
-      gsap.fromTo(
-        '.about-hero-fade',
-        { y: 40, opacity: 0 },
-        { y: 0, opacity: 1, stagger: 0.1, duration: 1, ease: 'power3.out' }
-      )
-    }, containerRef)
-    return () => ctx.revert()
-  }, [])
+      const total = ABOUT_DATA.values.length;
+      gsap.to({}, {
+        scrollTrigger: {
+          trigger: valuesSectionRef.current,
+          start: 'top top',
+          end: `+=${(total - 1) * 450}`,
+          pin: true,
+          scrub: 0.3,
+          onUpdate: (self) => {
+            const idx = Math.min(
+              total - 1,
+              Math.floor(self.progress * total)
+            );
+            setActiveValueIdx(idx);
+          },
+        },
+      });
+    }, valuesSectionRef);
+
+    return () => ctx.revert();
+  }, [canPin, reducedMotion]);
+
+  // Play founder video only when in view, pause off-screen
+  useEffect(() => {
+    const video = videoRef.current;
+    const container = videoContainerRef.current;
+    if (!video || !container) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          video.muted = true;
+          setIsMuted(true);
+          video
+            .play()
+            .then(() => {
+              setIsPlaying(true);
+              setHasEnded(false);
+            })
+            .catch(() => {
+              setIsPlaying(false);
+            });
+        } else {
+          video.pause();
+          setIsPlaying(false);
+        }
+      },
+      { threshold: 0.35 }
+    );
+
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, []);
+
+  const handlePlayPause = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.paused || video.ended) {
+      if (video.ended) video.currentTime = 0;
+      video.play();
+      setIsPlaying(true);
+      setHasEnded(false);
+    } else {
+      video.pause();
+      setIsPlaying(false);
+    }
+  };
+
+  const handleToggleMute = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.muted = !video.muted;
+    setIsMuted(video.muted);
+  };
+
+  const handleReplay = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.currentTime = 0;
+    video.play();
+    setIsPlaying(true);
+    setHasEnded(false);
+  };
+
+  const activeValue = ABOUT_DATA.values[activeValueIdx] || ABOUT_DATA.values[0];
 
   return (
     <>
       <Helmet>
-        <title>About 11 11 Digital Solutions | Studio Story & Philosophy</title>
+        <title>About | 11 11 Digital Solutions</title>
         <meta
           name="description"
-          content="Discover 11 11 Digital Solutions, founded by Mohamed Asper. High-performance website development, digital marketing, and cinematic video production."
-        />
-        <meta property="og:title" content="About 11 11 Digital Solutions" />
-        <meta
-          property="og:description"
-          content="Precision meets passion. Crafting unforgettable digital experiences for visionary brands."
+          content="Learn about 11 11 Digital Solutions—website development, digital marketing, reels production, and video editing from one team."
         />
       </Helmet>
 
-      <div ref={containerRef} className="min-h-screen">
-        
-        {/* 1. STUDIO HERO (Obsidian Dark Stage) */}
-        <section className="pt-36 sm:pt-44 pb-24 sm:pb-32 px-6 sm:px-8 bg-[#141E2B] text-white border-b border-white/[0.08] relative overflow-hidden">
-          {/* Ambient Crimson Radial Lights */}
-          <div className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-crimson/20 blur-[150px] rounded-full" />
-          <div className="pointer-events-none absolute bottom-0 right-0 w-[500px] h-[300px] bg-crimson/10 blur-[130px] rounded-full" />
+      <PageHero
+        breadcrumbs={[
+          { label: 'Home', href: '/' },
+          { label: 'About' },
+        ]}
+        eyebrow={ABOUT_DATA.hero.eyebrow}
+        title={ABOUT_DATA.hero.title}
+        intro={ABOUT_DATA.hero.intro}
+        shape="orbit"
+      />
 
-          <div className="max-w-7xl mx-auto relative z-10">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-              {/* Left Column: Studio Headline & CTAs */}
-              <div className="lg:col-span-6">
-                <div className="about-hero-fade inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-crimson/20 border border-crimson/35 shadow-sm backdrop-blur-md mb-6">
-                  <Sparkles className="w-3.5 h-3.5 text-crimson animate-pulse" />
-                  <span className="font-mono text-xs font-bold text-[#C8D9E6] tracking-widest uppercase">
-                    {ABOUT_DATA.hero.eyebrow}
-                  </span>
-                </div>
+      {/* Story Section */}
+      <section data-theme="light" className="py-16 sm:py-24 bg-surface border-b border-navy/10">
+        <div className="max-w-5xl mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <div className="lg:col-span-5">
+            <span className="inline-block font-body text-xs font-semibold uppercase tracking-[0.18em] text-teal mb-3">
+              {ABOUT_DATA.story.eyebrow}
+            </span>
+            <h2 className="font-heading text-3xl sm:text-4xl font-bold text-navy tracking-tight">
+              {ABOUT_DATA.story.heading}
+            </h2>
+          </div>
+          <div className="lg:col-span-7 space-y-4">
+            {ABOUT_DATA.story.paragraphs.map((p, idx) => (
+              <p key={idx} className="font-body text-base sm:text-lg text-navy/80 leading-relaxed">
+                {p}
+              </p>
+            ))}
+          </div>
+        </div>
+      </section>
 
-                <WordStream
-                  as="h1"
-                  className="about-hero-fade text-4xl sm:text-5xl md:text-5xl lg:text-6xl font-display font-extrabold tracking-tight leading-[1.1] mb-6 text-white"
-                >
-                  We build digital assets that{' '}
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#7BA3B8] via-[#C8D9E6] to-[#7BA3B8]">
-                    {ABOUT_DATA.hero.accentWord}
-                  </span>{' '}
-                  trends.
-                </WordStream>
+      {/* Values Section: Pinned on Desktop, Stacked on Small Screens */}
+      {canPin && !reducedMotion ? (
+        <section
+          ref={valuesSectionRef}
+          data-theme={activeValueIdx >= 2 ? 'dark' : 'light'}
+          className={`min-h-screen flex items-center transition-colors duration-500 ${activeValue.bg} ${activeValue.text}`}
+        >
+          <div className="max-w-5xl mx-auto w-full px-5 sm:px-8 lg:px-12 py-16">
+            <div className="flex items-center gap-3 mb-6">
+              <span className="font-mono text-sm font-bold tracking-widest opacity-75">
+                {activeValue.number} / 04
+              </span>
+              <span className="h-px w-10 bg-current/30" />
+              <span className="font-body text-xs font-semibold uppercase tracking-widest opacity-75">
+                Our Values
+              </span>
+            </div>
 
-                <WordStream
-                  as="p"
-                  className="about-hero-fade text-base sm:text-lg text-white/70 leading-relaxed max-w-xl mb-8"
-                >
-                  {ABOUT_DATA.hero.subtext}
-                </WordStream>
+            <div className="overflow-hidden mb-6">
+              <h2
+                key={activeValue.word}
+                className="font-heading text-5xl sm:text-7xl lg:text-8xl font-extrabold tracking-tight"
+              >
+                {activeValue.word}
+              </h2>
+            </div>
 
-                <div className="about-hero-fade flex flex-wrap items-center gap-4">
-                  <Button to="/contact" variant="primary" size="lg" className="shadow-crimson-glow font-bold">
-                    <span>Partner With Us</span>
-                    <ArrowRight className="w-4 h-4 ml-2" />
-                  </Button>
-                  <Button to="/work" variant="secondary" size="lg" className="bg-white/10 hover:bg-white/15 text-white border-white/20">
-                    <span>View Flagship Work</span>
-                  </Button>
-                </div>
+            <p className={`font-body text-lg sm:text-2xl max-w-2xl leading-relaxed ${activeValue.muted}`}>
+              {activeValue.description}
+            </p>
+          </div>
+        </section>
+      ) : (
+        <section data-theme="light" className="py-16 bg-cloud">
+          <div className="max-w-5xl mx-auto px-5 sm:px-8 space-y-6">
+            {ABOUT_DATA.values.map((val) => (
+              <div
+                key={val.word}
+                className={`rounded-3xl p-7 sm:p-9 ${val.bg} ${val.text} border border-navy/10 shadow-sm`}
+              >
+                <span className="font-mono text-xs font-bold tracking-widest opacity-75 block mb-2">
+                  {val.number}
+                </span>
+                <h2 className="font-heading text-3xl sm:text-4xl font-bold mb-2">
+                  {val.word}
+                </h2>
+                <p className={`font-body text-base leading-relaxed ${val.muted}`}>
+                  {val.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Founder Section */}
+      <section data-theme="light" className="py-20 sm:py-28 bg-surface border-b border-navy/10">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            {/* Founder Photo & Video */}
+            <div className="lg:col-span-5 space-y-6">
+              <div className="aspect-square rounded-3xl overflow-hidden border border-navy/10 bg-cloud shadow-md">
+                <img
+                  src={founderImg}
+                  alt={ABOUT_DATA.founder.name}
+                  loading="lazy"
+                  className="w-full h-full object-cover"
+                />
               </div>
 
-              {/* Right Column: Founder Introduction Video Showcase (Increased Ratio) */}
-              <div className="lg:col-span-6 about-hero-fade">
-                <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden aspect-video bg-black shadow-[0_25px_70px_rgba(0,0,0,0.9),0_0_35px_rgba(200,217,230,0.18)] border border-white/12 group">
-                  {/* Ambient Crimson Rim Glow behind the video */}
-                  <div className="pointer-events-none absolute -top-12 -right-12 w-56 h-56 bg-crimson/25 rounded-full blur-[60px]" />
-                  <div className="pointer-events-none absolute top-0 left-6 right-6 h-[1.5px] bg-gradient-to-r from-transparent via-crimson to-transparent z-10" />
+              <div
+                ref={videoContainerRef}
+                className="relative rounded-3xl overflow-hidden border border-navy/10 bg-midnight shadow-md"
+              >
+                <video
+                  ref={videoRef}
+                  src="/founder-video/founder_intro.mp4"
+                  poster={founderImg}
+                  preload="metadata"
+                  muted={isMuted}
+                  playsInline
+                  onEnded={() => {
+                    setIsPlaying(false);
+                    setHasEnded(true);
+                  }}
+                  className="w-full aspect-video object-cover"
+                />
 
-                  <video
-                    ref={videoRef}
-                    id="about-hero-video"
-                    autoPlay
-                    muted={isMuted}
-                    playsInline
-                    preload="auto"
-                    onEnded={() => {
-                      setIsPlaying(false)
-                      setHasEnded(true)
-                    }}
-                    onPlay={() => {
-                      setIsPlaying(true)
-                      setHasEnded(false)
-                    }}
-                    onPause={() => {
-                      setIsPlaying(false)
-                    }}
-                    onClick={handlePlayPause}
-                    className="w-full h-full object-cover rounded-2xl sm:rounded-3xl cursor-pointer"
-                  >
-                    <source src="/videos/founder-intro.mp4?v=4" type="video/mp4" />
-                  </video>
-
-                  {/* Center Play / Replay Overlay Button (appears when finished or paused) */}
-                  {(!isPlaying || hasEnded) && (
-                    <div
-                      className="absolute inset-0 z-30 bg-black/45 backdrop-blur-[2px] flex flex-col items-center justify-center transition-all duration-300 cursor-pointer"
-                      onClick={hasEnded ? handleReplay : handlePlayPause}
+                <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={handlePlayPause}
+                      aria-label={isPlaying ? 'Pause founder video' : 'Play founder video'}
+                      className="min-w-[44px] min-h-[44px] rounded-full bg-midnight/85 text-white flex items-center justify-center hover:bg-navy transition-colors"
                     >
+                      {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
+                    </button>
+
+                    {hasEnded && (
                       <button
                         type="button"
-                        onClick={hasEnded ? handleReplay : handlePlayPause}
-                        className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-crimson hover:bg-[#486B7B] text-white flex items-center justify-center shadow-[0_0_40px_rgba(200,217,230,0.7)] hover:scale-110 active:scale-95 transition-all duration-200 cursor-pointer group/btn"
-                        aria-label={hasEnded ? 'Replay founder video' : 'Play founder video'}
+                        onClick={handleReplay}
+                        aria-label="Replay founder video"
+                        className="min-w-[44px] min-h-[44px] rounded-full bg-midnight/85 text-white flex items-center justify-center hover:bg-navy transition-colors"
                       >
-                        {hasEnded ? (
-                          <RotateCcw className="w-7 h-7 sm:w-8 sm:h-8 text-white group-hover/btn:rotate-[-45deg] transition-transform duration-300" />
-                        ) : (
-                          <Play className="w-7 h-7 sm:w-8 sm:h-8 text-white fill-white ml-1" />
-                        )}
+                        <RotateCcw className="w-4 h-4" />
                       </button>
-                      <span className="text-xs sm:text-sm font-mono font-bold uppercase tracking-widest text-white mt-3 drop-shadow-md">
-                        {hasEnded ? 'Replay Video' : 'Play Video'}
-                      </span>
-                    </div>
-                  )}
+                    )}
+                  </div>
 
-                  {/* Sound Toggle Button (Bottom-Right) */}
                   <button
                     type="button"
-                    onClick={toggleSound}
-                    className="absolute bottom-3.5 right-3.5 z-40 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/75 hover:bg-crimson backdrop-blur-md border border-white/15 text-white text-[11px] font-mono font-bold tracking-wider transition-all duration-200 shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crimson cursor-pointer"
+                    onClick={handleToggleMute}
                     aria-label={isMuted ? 'Unmute founder video' : 'Mute founder video'}
+                    className="min-w-[44px] min-h-[44px] rounded-full bg-midnight/85 text-white flex items-center justify-center hover:bg-navy transition-colors"
                   >
-                    {isMuted ? (
-                      <>
-                        <VolumeX className="w-3.5 h-3.5 text-white/80" />
-                        <span>UNMUTE</span>
-                      </>
-                    ) : (
-                      <>
-                        <Volume2 className="w-3.5 h-3.5 text-white animate-pulse" />
-                        <span>MUTE</span>
-                      </>
-                    )}
+                    {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
                   </button>
                 </div>
               </div>
             </div>
-          </div>
-        </section>
 
-        {/* 2. A MESSAGE FROM THE FOUNDER (Executive Obsidian Stage + Founder Spotlight) */}
-        <section className="py-16 sm:py-20 lg:py-24 px-6 sm:px-8 bg-gradient-to-b from-[#141E2B] via-[#1D2A3A] to-[#182433] text-white border-b border-white/[0.08] relative overflow-hidden">
-          {/* Ambient Crimson Glow Lights */}
-          <div className="pointer-events-none absolute -top-32 right-1/4 w-[600px] h-[350px] bg-crimson/15 blur-[160px] rounded-full" />
-          <div className="pointer-events-none absolute -bottom-32 left-10 w-[450px] h-[300px] bg-crimson/10 blur-[140px] rounded-full" />
-
-          <StreamReveal>
-            <div className="max-w-7xl mx-auto relative z-10">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
-                
-                {/* Left Column: Founder Square Portrait & Direct Contacts */}
-                <div className="lg:col-span-5 flex flex-col items-center">
-                  <div className="w-full max-w-[440px] relative rounded-[32px] p-3 sm:p-3.5 bg-gradient-to-br from-[#200A18] via-[#180814] to-[#182433] border border-white/12 shadow-[0_30px_90px_rgba(0,0,0,0.9),0_0_35px_rgba(200,217,230,0.15)] group overflow-hidden">
-                    {/* Top ambient glow line */}
-                    <div className="pointer-events-none absolute top-0 left-8 right-8 h-[1.5px] bg-gradient-to-r from-transparent via-crimson to-transparent" />
-
-                    {/* Square Image Frame (Equal Height & Width) */}
-                    <div className="relative rounded-[24px] overflow-hidden aspect-square bg-black/60 border border-white/10 group-hover:border-crimson/30 transition-colors duration-500">
-                      <img
-                        src={founderImg}
-                        alt={ABOUT_DATA.founder.name}
-                        className="w-full h-full object-cover object-[center_18%] group-hover:scale-[1.03] transition-transform duration-700 ease-out"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#182433]/90 via-[#182433]/30 to-transparent" />
-
-                      {/* Bottom Info Overlay */}
-                      <div className="absolute bottom-3.5 left-4 right-4">
-                        <div className="inline-block px-2 py-0.5 rounded-md bg-crimson/25 border border-crimson/40 text-[9.5px] font-mono font-bold uppercase tracking-widest text-[#C8D9E6] mb-1">
-                          {ABOUT_DATA.founder.badge}
-                        </div>
-                        <h3 className="text-xl sm:text-2xl font-display font-extrabold text-white leading-tight">
-                          {ABOUT_DATA.founder.name}
-                        </h3>
-                        <p className="text-[11px] font-mono text-white/70 mt-0.5">
-                          11 11 Digital Solutions · Est. {ABOUT_DATA.founder.established} · {ABOUT_DATA.founder.location}
-                        </p>
-                      </div>
-                    </div>
-
-                    {/* Direct Contact Action Row */}
-                    <div className="mt-3.5 pt-3.5 border-t border-white/[0.08] flex items-center justify-between gap-2 px-1">
-                      <a
-                        href={CONTACT_INFO.whatsappInquiryUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex-1 flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-crimson hover:bg-[#486B7B] text-white text-xs font-bold transition-all shadow-[0_4px_14px_rgba(200,217,230,0.3)] hover:shadow-crimson-glow"
-                      >
-                        <MessageCircle className="w-3.5 h-3.5" />
-                        <span>Chat on WhatsApp</span>
-                      </a>
-                      <a
-                        href={`tel:${CONTACT_INFO.phoneRaw}`}
-                        className="p-2.5 rounded-xl bg-white/[0.06] hover:bg-white/10 text-white border border-white/10 transition-colors"
-                        title="Direct Call"
-                      >
-                        <Phone className="w-4 h-4 text-crimson" />
-                      </a>
-                      <a
-                        href={CONTACT_INFO.gmailComposeUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="p-2.5 rounded-xl bg-white/[0.06] hover:bg-white/10 text-white border border-white/10 transition-colors"
-                        title="Email via Gmail"
-                      >
-                        <Mail className="w-4 h-4 text-crimson" />
-                      </a>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Right Column: Founder's Vision, Note & Commitments */}
-                <div className="lg:col-span-7 flex flex-col justify-center">
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-crimson/20 border border-crimson/35 shadow-sm backdrop-blur-md mb-3 self-start">
-                    <Sparkles className="w-3.5 h-3.5 text-crimson animate-pulse" />
-                    <span className="font-mono text-[11px] font-bold text-[#C8D9E6] tracking-widest uppercase">
-                      || A Message From The Founder
-                    </span>
-                  </div>
-
-                  <WordStream
-                    as="h2"
-                    className="text-2xl sm:text-3xl lg:text-4xl font-display font-extrabold tracking-tight mb-4 text-white leading-tight"
-                  >
-                    Every digital touchpoint should demand <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#7BA3B8] via-[#C8D9E6] to-[#7BA3B8]">attention</span> and command <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#7BA3B8] via-[#C8D9E6] to-[#7BA3B8]">trust</span>.
-                  </WordStream>
-
-                  {/* Founder's Pull Quote */}
-                  <blockquote className="text-sm sm:text-base font-display italic text-[#C8D9E6] border-l-2 border-crimson pl-3.5 py-1 mb-5 leading-relaxed bg-white/[0.02] rounded-r-xl">
-                    "{ABOUT_DATA.founder.quote}"
-                  </blockquote>
-
-                  {/* Letter Body */}
-                  <div className="space-y-3 text-sm sm:text-[15px] text-white/75 leading-relaxed font-normal mb-6">
-                    {ABOUT_DATA.founder.letter.map((paragraph, idx) => (
-                      <p key={idx}>{paragraph}</p>
-                    ))}
-                  </div>
-
-                  {/* 3 Core Founder Commitments */}
-                  <div className="space-y-2.5 pt-4 border-t border-white/10 mb-6">
-                    <span className="text-[11px] font-mono uppercase tracking-widest text-[#C8D9E6] block mb-2 font-bold">
-                      || The 11 11 Standard · Personal Commitments
-                    </span>
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                      {ABOUT_DATA.founder.commitments.map((item, idx) => (
-                        <div
-                          key={idx}
-                          className="p-3 rounded-2xl bg-white/[0.04] border border-white/10 hover:border-crimson/30 transition-all"
-                        >
-                          <div className="flex items-center gap-1.5 mb-1">
-                            <CheckCircle2 className="w-3.5 h-3.5 text-crimson shrink-0" />
-                            <h4 className="text-xs font-bold text-white leading-snug">{item.title}</h4>
-                          </div>
-                          <p className="text-[11px] text-white/65 leading-relaxed">{item.desc}</p>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* CTA row */}
-                  <div className="flex flex-wrap items-center gap-4">
-                    <Button to="/contact" variant="primary" size="md" className="shadow-crimson-glow font-bold text-xs uppercase tracking-wider">
-                      <span>Start a Direct Conversation with Mohamed</span>
-                      <ArrowRight className="w-4 h-4 ml-2" />
-                    </Button>
-                  </div>
-                </div>
-
-              </div>
-            </div>
-          </StreamReveal>
-        </section>
-
-        {/* 3. CORE PRINCIPLES (Obsidian Dark Stage + Velvet Luxury Tiles) */}
-        <section className="py-24 sm:py-32 px-6 sm:px-8 bg-[#182433] text-white border-b border-white/[0.08] relative overflow-hidden">
-          <div className="pointer-events-none absolute -top-40 right-10 w-[500px] h-[500px] rounded-full bg-crimson/15 blur-[140px]" />
-
-          <StreamReveal>
-            <div className="max-w-7xl mx-auto relative z-10">
-            <div className="text-center max-w-2xl mx-auto mb-16 sm:mb-20">
-              <span className="text-xs font-mono uppercase tracking-widest text-crimson font-bold block mb-3">
-                || Core Principles
+            {/* Founder Letter */}
+            <div className="lg:col-span-7 space-y-6">
+              <span className="inline-flex items-center gap-2 rounded-full border border-steel/50 bg-cloud px-4 py-1.5 font-body text-xs font-semibold uppercase tracking-[0.18em] text-teal">
+                {ABOUT_DATA.founder.eyebrow}
               </span>
-              <WordStream
-                as="h2"
-                className="text-3xl sm:text-5xl font-display font-extrabold tracking-tight mb-4 text-white"
-              >
-                What drives every <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#7BA3B8] to-magenta">decision</span>.
-              </WordStream>
-              <WordStream
-                as="p"
-                className="text-white/70 text-sm sm:text-base leading-relaxed"
-              >
-                Non-negotiable values guiding our code, communication, and visual craft.
-              </WordStream>
-            </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-              {ABOUT_DATA.values.map((val) => (
-                <div 
-                  key={val.number} 
-                  className="rounded-[28px] p-8 sm:p-10 bg-gradient-to-br from-[#243447] via-[#2F4156] to-[#1A2635] border border-crimson/25 shadow-[0_20px_50px_rgba(47,65,86,0.35)] hover:shadow-[0_24px_60px_rgba(86,124,141,0.25)] hover:border-crimson/50 transition-all duration-300 flex flex-col justify-between group"
-                >
-                  <div>
-                    <div className="flex items-center justify-between mb-6">
-                      <span className="font-mono text-sm font-bold text-crimson tracking-widest">
-                        // {val.number}
-                      </span>
-                      <span className="text-xs font-mono px-3 py-1 rounded-full bg-white/10 text-white/80 border border-white/10">
-                        {val.tagline}
-                      </span>
-                    </div>
-                    <h3 className="text-2xl sm:text-3xl font-display font-bold text-white mb-3 group-hover:text-[#C8D9E6] transition-colors">
-                      {val.title}
-                    </h3>
-                    <p className="text-sm sm:text-base text-white/70 leading-relaxed font-normal">
-                      {val.description}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-          </StreamReveal>
-        </section>
+              <h2 className="font-heading text-3xl sm:text-4xl font-bold text-navy tracking-tight">
+                {ABOUT_DATA.founder.headline}
+              </h2>
 
-        {/* 4. THE 11:11 RITUAL (Blush Stage) */}
-        <section className="py-24 px-6 sm:px-8 bg-gradient-to-b from-[#EDF3F7] to-[#F5EFEB] border-b border-crimson/15">
-          <StreamReveal>
-            <div className="max-w-4xl mx-auto text-center">
-            <span className="text-xs font-mono uppercase tracking-widest text-crimson font-bold block mb-4">
-              || The 11:11 Ritual
-            </span>
-            <WordStream
-              as="h2"
-              className="text-3xl sm:text-5xl font-display font-extrabold text-[#2F4156] mb-6"
-            >
-              Why <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#7BA3B8] to-magenta">11 11</span>?
-            </WordStream>
-            <WordStream
-              as="p"
-              className="text-base sm:text-lg text-[#4A6678] leading-relaxed mb-8"
-            >
-              In numerology and modern culture, 11:11 signifies alignment, synchronization, and an auspicious moment to take decisive action. For our studio, the twin parallel marks represent code and design moving in lockstep — engineering precision paired with artistic passion.
-            </WordStream>
-            <div className="inline-flex flex-wrap justify-center items-center gap-2.5 sm:gap-6 px-4 sm:px-6 py-2.5 sm:py-3.5 rounded-full bg-white border border-black/[0.08] text-xs font-mono text-[#2F4156] shadow-sm max-w-full">
-              <span className="font-bold">00:00 · PREPARATION</span>
-              <span className="text-crimson font-bold">&rarr;</span>
-              <span className="text-crimson font-bold">11:11 · ALIGNMENT</span>
-            </div>
-          </div>
-          </StreamReveal>
-        </section>
+              <blockquote className="border-l-2 border-teal pl-5 font-heading text-lg sm:text-xl text-navy/90 italic">
+                “{ABOUT_DATA.founder.quote}”
+              </blockquote>
 
-        {/* 5. STUDIO TRAJECTORY / TIMELINE (Obsidian Dark Stage + Velvet Tiles) */}
-        <section className="py-24 sm:py-32 px-6 sm:px-8 bg-[#0B080A] text-white border-b border-white/[0.08]">
-          <StreamReveal>
-            <div className="max-w-7xl mx-auto">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
-              <div>
-                <span className="text-xs font-mono uppercase tracking-widest text-crimson font-bold block mb-3">
-                  || Studio Trajectory · 2026
-                </span>
-                <WordStream
-                  as="h2"
-                  className="text-3xl sm:text-5xl font-display font-extrabold tracking-tight text-white"
-                >
-                  Our <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#7BA3B8] to-magenta">founding year</span> milestones.
-                </WordStream>
+              <div className="space-y-4">
+                {ABOUT_DATA.founder.letter.map((para, idx) => (
+                  <p key={idx} className="font-body text-base text-navy/80 leading-relaxed">
+                    {para}
+                  </p>
+                ))}
               </div>
-              <WordStream
-                as="p"
-                className="text-white/60 text-sm max-w-sm leading-relaxed"
-              >
-                Founded in 2026. From our genesis to full-stack digital execution and brand transformation.
-              </WordStream>
-            </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-5 gap-6">
-              {ABOUT_DATA.timeline.map((item, idx) => (
-                <div
-                  key={item.year + item.title}
-                  className="p-6 rounded-2xl bg-gradient-to-br from-[#243447] via-[#2F4156] to-[#1A2635] border border-crimson/25 shadow-sm flex flex-col justify-between hover:border-crimson/50 hover:scale-[1.02] transition-all duration-300"
-                >
-                  <div>
-                    <div className="flex items-center justify-between mb-4">
-                      <span className="font-display text-3xl font-black text-transparent bg-clip-text bg-gradient-to-b from-white to-[#C8D9E6] font-mono">
-                        {item.year}
-                      </span>
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-crimson/20 text-[#C8D9E6] uppercase font-bold border border-crimson/30">
-                        {item.tag}
-                      </span>
-                    </div>
-                    <h4 className="text-base font-bold text-white mb-2">
-                      {item.title}
-                    </h4>
-                    <p className="text-xs text-white/70 leading-relaxed font-normal">
-                      {item.description}
-                    </p>
-                  </div>
-                  <div className="mt-6 pt-4 border-t border-white/10 font-mono text-[10px] text-white/50">
-                    MILESTONE 0{idx + 1}
-                  </div>
+              <div className="pt-2">
+                <div className="font-heading text-lg font-bold text-navy">
+                  {ABOUT_DATA.founder.name}
                 </div>
-              ))}
+                <div className="font-body text-sm text-navy/70">
+                  {ABOUT_DATA.founder.role} · {ABOUT_DATA.founder.location}
+                </div>
+              </div>
             </div>
           </div>
-          </StreamReveal>
-        </section>
+        </div>
+      </section>
 
-        {/* 6. STUDIO CTA (High-Impact Velvet Dark Rose Stage) */}
-        <section className="py-24 sm:py-32 px-6 sm:px-8 bg-gradient-to-br from-[#1C0813] via-[#2F4156] to-[#12050D] text-white relative overflow-hidden text-center border-t border-crimson/25">
-          <div className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-crimson/20 blur-[130px] rounded-full" />
+      {/* Tools Marquee */}
+      <section data-theme="dark" className="py-10 bg-midnight text-white overflow-hidden">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 mb-4">
+          <span className="font-body text-xs font-semibold uppercase tracking-[0.18em] text-steel">
+            Tools We Use
+          </span>
+        </div>
+        <div className="flex flex-wrap gap-3 max-w-6xl mx-auto px-5 sm:px-8">
+          {ABOUT_DATA.tools.map((tool) => (
+            <span
+              key={tool}
+              className="rounded-full border border-steel/25 bg-navy/60 px-4 py-2 font-body text-sm font-medium text-white"
+            >
+              {tool}
+            </span>
+          ))}
+        </div>
+      </section>
 
-          <div className="max-w-4xl mx-auto relative z-10">
-            <h2 className="text-3xl sm:text-5xl md:text-6xl font-display font-extrabold tracking-tight text-white mb-6">
-              Ready to create something <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#7BA3B8] to-magenta">unforgettable</span>?
-            </h2>
-            <p className="text-white/75 max-w-xl mx-auto text-base sm:text-lg mb-8 leading-relaxed font-normal">
-              Tell us about your brand vision. Direct WhatsApp consultation with Mohamed Asper.
-            </p>
-            <div className="flex flex-wrap justify-center gap-4">
-              <Button to="/contact" variant="primary" size="lg" className="shadow-crimson-glow font-bold">
-                <span>Start a Conversation</span>
-                <ArrowRight className="w-4 h-4 ml-2" />
-              </Button>
-              <Button to="/services" variant="secondary" size="lg" className="bg-white/10 hover:bg-white/15 text-white border-white/20">
-                <span>Explore Services</span>
-              </Button>
-            </div>
-          </div>
-        </section>
-
-      </div>
+      <FreeAuditCTA />
     </>
-  )
-}
+  );
+};
 
-export default About
+export default About;

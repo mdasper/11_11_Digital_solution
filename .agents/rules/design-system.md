@@ -2,10 +2,10 @@
 Version: 4.0 | Flagship Portfolio (Awwwards / FWA Site-of-the-Day Standard)
 
 ## 1. BRAND ESSENCE & ART DIRECTION
-- **Concept**: "Precision meets passion." Cinematic dark stages lit by a single crimson light source, alternating with clean, airy light sections.
+- **Concept**: "Precision meets passion."
 - **DNA**: Twin parallel shapes ("11 11") as the signature visual motif.
-- **Palette Distribution**: ~50% Dark (`#0D0A0C`, `#1B1619`), ~40% Light (`#FAF6F7`, `#FFE8EE`), ~10% Crimson accent (`#F8115A` -> `#C2104A` -> `#7A0A2E`).
-- **Strict Prohibition**: Zero blue, green, or yellow anywhere. No standard generic templates. No stock handshakes or cliché corporate photos.
+- **Theme Direction**: The new theme is **navy, slate teal, and steel blue** from our logo, which will be formally defined in Phase 2.
+- **Visual Standards**: No standard generic templates. No stock handshakes or cliché corporate photos.
 
 ## 2. DESIGN TOKENS
 ```css
@@ -80,12 +80,12 @@ Version: 4.0 | Flagship Portfolio (Awwwards / FWA Site-of-the-Day Standard)
 3. **Crimson Studio Light**: Mouse-following radial crimson spotlight (`rgba(248, 17, 90, 0.18)`) over dark surfaces casting dynamic specular glow on card borders. On touch devices, drifts in a gentle organic loop.
 
 ## 5. TECHNICAL & MOTION STANDARDS
-- React 18 + Vite + TypeScript (strict) + React Router v6 (lazy-loaded routes).
+- React 18 + Vite + JavaScript (JSX) + React Router v7 (lazy-loaded routes).
 - GSAP + ScrollTrigger + Lenis synced via `gsap.ticker`.
 - **GSAP Hygiene**: Always wrap animations in `gsap.context((self) => {...}, containerRef)` and call `ctx.revert()` in unmount cleanups.
 - **ScrollTrigger Refresh**: Fire `ScrollTrigger.refresh()` on route transition settlement and when dynamic assets resolve.
 - **R3F Hero Aurora**: Lazy-loaded desktop only; static WebP/canvas poster fallback on mobile/touch/low-power.
 - **Card Spotlight**: Dynamic CSS variables `--mouse-x` / `--mouse-y` for border and surface illumination.
-- **Data Isolation**: All text, projects, pricing, packages, testimonials, and FAQs live in `src/data/*.ts`. Components must not hardcode content. Mark mock data explicitly as `PLACEHOLDER`.
+- **Data Isolation**: All text, projects, pricing, packages, testimonials, and FAQs live in `src/data/*.js`. Components must not hardcode content. Mark mock data explicitly as `PLACEHOLDER`.
 - **Responsive Quality Gates**: Test viewports: 375px (mobile), 768px (tablet), 1024px (laptop), 1440px (desktop). Zero horizontal overflow.
 - **Reduced Motion**: Gracefully fall back to simple opacity crossfades; disable shaders, scrub-pinning, and heavy transforms when `prefers-reduced-motion` is detected.

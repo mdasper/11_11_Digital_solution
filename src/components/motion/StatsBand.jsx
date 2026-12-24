@@ -1,119 +1,59 @@
-import React, { useRef, useEffect, useState } from 'react'
-import { STATS } from '@/data/stats'
-import { gsap } from '@/lib/gsap'
-import { TrendingUp, Award, Clock, Sparkles } from 'lucide-react'
+import React from 'react';
+import { STATS } from '@/data/stats';
+import { Counter } from '@/components/motion/Counter';
+import { Globe, Briefcase, Layers } from 'lucide-react';
+
+const STAT_ICONS = [Globe, Briefcase, Layers];
 
 export const StatsBand = () => {
-  const containerRef = useRef(null)
-  const [counts, setCounts] = useState(STATS.map(() => 0))
-
-  const statIcons = [
-    <TrendingUp className="w-5 h-5 text-crimson" key="1" />,
-    <Sparkles className="w-5 h-5 text-crimson" key="2" />,
-    <Award className="w-5 h-5 text-crimson" key="3" />,
-    <Clock className="w-5 h-5 text-crimson" key="4" />
-  ]
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.to(containerRef.current, {
-        scrollTrigger: {
-          trigger: containerRef.current,
-          start: 'top 85%',
-          once: true,
-          onEnter: () => {
-            // Animate streaming counter numbers smoothly
-            const startTime = performance.now()
-            const duration = 2000 // 2 seconds streaming
-
-            const step = (now) => {
-              const elapsed = now - startTime
-              const progress = Math.min(elapsed / duration, 1)
-              // Ease out expo
-              const eased = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress)
-
-              setCounts(
-                STATS.map((stat) => Math.round(eased * stat.value))
-              )
-
-              if (progress < 1) {
-                requestAnimationFrame(step)
-              }
-            }
-
-            requestAnimationFrame(step)
-          },
-        },
-      })
-    }, containerRef)
-
-    return () => ctx.revert()
-  }, [])
-
   return (
     <section
-      ref={containerRef}
-      className="py-24 sm:py-28 bg-[#182433] border-y border-white/10 relative overflow-hidden shadow-2xl"
+      data-theme="dark"
+      className="py-20 sm:py-24 bg-midnight border-y border-white/10 relative overflow-hidden"
     >
-      {/* Background Volumetric Neon Crimson & Magenta Lighting */}
-      <div
-        className="pointer-events-none absolute -top-40 left-1/4 w-[600px] h-[350px] bg-crimson/20 blur-[130px] rounded-full"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute -bottom-40 right-1/4 w-[600px] h-[350px] bg-magenta/15 blur-[140px] rounded-full"
-        aria-hidden="true"
-      />
-
-      <div className="w-full max-w-[1720px] mx-auto px-6 sm:px-10 lg:px-16 relative z-10">
-        {/* Subtle Top Category Badge */}
-        <div className="flex justify-center mb-12">
-          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-md shadow-sm">
-            <span className="w-2 h-2 rounded-full bg-crimson animate-pulse" />
-            <span className="text-xs font-mono font-bold tracking-[0.2em] text-[#C8D9E6] uppercase">
-              VERIFIED IMPACT · MEASURABLE OUTCOMES
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
+        <div className="flex justify-center mb-10 sm:mb-12">
+          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/5 border border-white/15">
+            <span className="w-2 h-2 rounded-full bg-teal" />
+            <span className="text-xs font-mono font-bold tracking-[0.2em] text-steel uppercase">
+              By The Numbers
             </span>
           </div>
         </div>
 
-        {/* 4 Rich Dark Rose Luxury Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
-          {STATS.map((stat, idx) => (
-            <div
-              key={idx}
-              className="flex flex-col items-center text-center p-7 sm:p-9 rounded-[28px] bg-gradient-to-br from-[#243447] via-[#2F4156] to-[#1A2635] border border-crimson/25 shadow-[0_20px_50px_rgba(47,65,86,0.35)] hover:border-crimson/50 hover:scale-[1.02] transition-all duration-300 group relative overflow-hidden"
-            >
-              {/* Internal Subtle Ambient Crimson Hover Glow */}
-              <div className="pointer-events-none absolute -top-16 -right-16 w-36 h-36 rounded-full bg-crimson/15 blur-[60px]" />
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+          {STATS.map((stat, idx) => {
+            const Icon = STAT_ICONS[idx % STAT_ICONS.length];
+            return (
+              <div
+                key={stat.label}
+                className="flex flex-col items-center text-center p-7 sm:p-9 rounded-3xl bg-navy/70 border border-steel/20 shadow-lg"
+              >
+                <div className="w-12 h-12 rounded-2xl bg-teal/20 border border-teal/35 flex items-center justify-center mb-5 text-steel">
+                  <Icon className="w-5 h-5" />
+                </div>
 
-              {/* Top Accent Strip on Hover */}
-              <div className="absolute top-0 left-8 right-8 h-[2px] bg-gradient-to-r from-crimson via-magenta to-crimson opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-full" />
+                <div className="font-heading text-5xl sm:text-6xl font-bold text-white mb-2 tracking-tight">
+                  <Counter
+                    end={stat.value}
+                    prefix={stat.prefix}
+                    suffix={stat.suffix}
+                  />
+                </div>
 
-              {/* Icon Container */}
-              <div className="w-12 h-12 rounded-2xl bg-crimson/15 border border-crimson/30 flex items-center justify-center mb-5 group-hover:scale-110 group-hover:bg-crimson group-hover:text-white transition-all duration-300 shadow-sm">
-                {statIcons[idx]}
+                <h3 className="font-heading text-lg font-semibold text-white mb-1">
+                  {stat.label}
+                </h3>
+                <p className="font-body text-sm text-steel/85 max-w-xs">
+                  {stat.sublabel}
+                </p>
               </div>
-
-              {/* Streaming Animated Number Display */}
-              <div className="font-display text-5xl sm:text-6xl lg:text-7xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white via-pink-100 to-crimson mb-2 font-mono tracking-tight">
-                {stat.prefix}
-                {counts[idx]}
-                {stat.suffix}
-              </div>
-
-              {/* Stat Title */}
-              <h4 className="text-lg sm:text-xl font-display font-extrabold text-white mb-1.5 tracking-tight">
-                {stat.label}
-              </h4>
-
-              {/* Stat Sublabel */}
-              <p className="text-xs sm:text-sm text-white/60 max-w-[220px] leading-relaxed">
-                {stat.sublabel}
-              </p>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>
-  )
-}
+  );
+};
+
+export default StatsBand;

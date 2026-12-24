@@ -1,253 +1,425 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Check, ArrowRight, Sparkles, Phone } from 'lucide-react';
-import { PRICING_PACKAGES } from '@/data/packages';
-import { FAQS } from '@/data/faqs';
-import { Button } from '@/components/ui/Button';
-import { Accordion } from '@/components/ui/Accordion';
-import { cn } from '@/lib/utils';
-import { StreamReveal } from '@/components/motion/StreamReveal';
-import { WordStream } from '@/components/motion/WordStream';
+import { motion } from 'framer-motion';
+import { CheckCircle2, ArrowRight, MessageCircle, Minus, Plus } from 'lucide-react';
+import { PRICING_PACKAGES, ESTIMATOR_SERVICES, ESTIMATOR_ADDONS } from '@/data/packages';
+import { CONTACT_INFO } from '@/data/navigation';
+import { PageHero } from '@/components/layout/PageHero';
+import { FreeAuditCTA } from '@/components/motion/FreeAuditCTA';
 
-const CATEGORY_TABS = [
-    { id: 'websites', label: 'Websites & Apps' },
-    { id: 'marketing', label: 'Digital Marketing' },
-    { id: 'reels', label: 'Reels & Video' },
+const CATEGORIES = [
+  { id: 'websites', label: 'Website' },
+  { id: 'marketing', label: 'Marketing' },
+  { id: 'reels', label: 'Reels' },
 ];
 
 const Pricing = () => {
-    const [activeTab, setActiveTab] = useState('websites');
+  const [activeCat, setActiveCat] = useState('websites');
 
-    return (<>
+  // Estimator state
+  const [step, setStep] = useState(1);
+  const [selectedServiceId, setSelectedServiceId] = useState(ESTIMATOR_SERVICES[0].id);
+  const [quantities, setQuantities] = useState(() =>
+    Object.fromEntries(ESTIMATOR_SERVICES.map((s) => [s.id, s.defaultUnits]))
+  );
+  const [selectedAddons, setSelectedAddons] = useState({
+    website: [],
+    marketing: [],
+    reels: [],
+  });
+
+  const packages = PRICING_PACKAGES[activeCat] || [];
+  const allFeatures = useMemo(() => {
+    const set = new Set();
+    packages.forEach((p) => p.features.forEach((f) => set.add(f)));
+    return Array.from(set);
+  }, [packages]);
+
+  const activeService =
+    ESTIMATOR_SERVICES.find((s) => s.id === selectedServiceId) || ESTIMATOR_SERVICES[0];
+  const currentQty = quantities[activeService.id] ?? activeService.defaultUnits;
+  const availableAddons = ESTIMATOR_ADDONS[activeService.id] || [];
+  const activeAddonIds = selectedAddons[activeService.id] || [];
+
+  const addonsTotal = availableAddons
+    .filter((a) => activeAddonIds.includes(a.id))
+    .reduce((sum, a) => sum + a.price, 0);
+
+  const estimatedTotal =
+    activeService.basePrice + currentQty * activeService.unitPrice + addonsTotal;
+
+  const toggleAddon = (addonId) => {
+    setSelectedAddons((prev) => {
+      const list = prev[activeService.id] || [];
+      const next = list.includes(addonId)
+        ? list.filter((id) => id !== addonId)
+        : [...list, addonId];
+      return { ...prev, [activeService.id]: next };
+    });
+  };
+
+  const selectedAddonLabels = availableAddons
+    .filter((a) => activeAddonIds.includes(a.id))
+    .map((a) => a.label);
+
+  const summaryText = `Estimate Request:\n• Service: ${activeService.name}\n• ${activeService.unitName}: ${currentQty}\n• Add-ons: ${selectedAddonLabels.length > 0 ? selectedAddonLabels.join(', ') : 'None'}\n• Estimated Total: ₹${estimatedTotal.toLocaleString('en-IN')}`;
+
+  const whatsappEstimateUrl = `https://wa.me/${CONTACT_INFO.phoneRaw}?text=${encodeURIComponent(summaryText)}`;
+
+  return (
+    <>
       <Helmet>
-        <title>Pricing & Packages | 11 11 Digital Solutions</title>
-        <meta name="description" content="Transparent investment pricing for Website Development, Digital Marketing, and Reels Production. Clear deliverables and fixed milestone reviews."/>
+        <title>Pricing | 11 11 Digital Solutions</title>
+        <meta
+          name="description"
+          content="Transparent packages and an interactive project cost estimator for websites, marketing, and reels."
+        />
       </Helmet>
 
-      <div className="min-h-screen">
-        
-        {/* 1. HERO SECTION & CATEGORY TABS (Obsidian Dark Stage) */}
-        <section className="pt-36 sm:pt-44 pb-16 px-6 sm:px-8 bg-[#141E2B] text-white border-b border-white/[0.08] relative overflow-hidden">
-          {/* Ambient Crimson Glow */}
-          <div className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[900px] h-[500px] bg-crimson/20 blur-[160px] rounded-full" />
+      <PageHero
+        breadcrumbs={[
+          { label: 'Home', href: '/' },
+          { label: 'Pricing' },
+        ]}
+        eyebrow="Pricing"
+        title="Clear packages, no hidden fees."
+        intro="Choose a ready-made package or build a custom estimate tailored to your scope."
+        shape="ribbon"
+      />
 
-          <div className="max-w-7xl mx-auto relative z-10">
-            <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-crimson/20 border border-crimson/35 shadow-sm mb-6">
-                <Sparkles className="w-3.5 h-3.5 text-crimson animate-pulse" />
-                <span className="font-mono text-xs font-bold text-[#C8D9E6] tracking-widest uppercase">
-                  TRANSPARENT INVESTMENT
-                </span>
-              </div>
-
-              <WordStream
-                as="h1"
-                className="text-4xl sm:text-6xl lg:text-7xl font-display font-extrabold tracking-tight text-white mb-6 leading-[1.08]"
-              >
-                Predictable pricing. Zero <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#7BA3B8] via-[#C8D9E6] to-[#7BA3B8]">surprises</span>.
-              </WordStream>
-
-              <WordStream
-                as="p"
-                className="text-base sm:text-lg text-white/70 leading-relaxed max-w-2xl mx-auto font-normal"
-              >
-                Choose a calibrated tier or calculate a custom scope below. Every package includes direct access to Mohamed Asper and our core engineering team.
-              </WordStream>
+      {/* Segmented Control & Packages */}
+      <section data-theme="light" className="py-16 sm:py-24 bg-surface border-b border-navy/10">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12">
+          <div className="flex justify-center mb-12">
+            <div className="inline-flex items-center gap-1 rounded-full bg-cloud p-1.5 border border-steel/40">
+              {CATEGORIES.map((cat) => {
+                const isActive = activeCat === cat.id;
+                return (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onClick={() => setActiveCat(cat.id)}
+                    className={`relative min-h-[40px] rounded-full px-5 py-2 font-body text-sm font-semibold transition-colors ${
+                      isActive ? 'text-white' : 'text-navy/75 hover:text-navy'
+                    }`}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="pricingTabPill"
+                        transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                        className="absolute inset-0 rounded-full bg-navy"
+                      />
+                    )}
+                    <span className="relative z-10">{cat.label}</span>
+                  </button>
+                );
+              })}
             </div>
+          </div>
 
-            {/* Category Tabs in Luxury Glass */}
-            <div className="w-full max-w-full overflow-x-auto no-scrollbar flex justify-start sm:justify-center px-2 py-1.5">
-              <div className="inline-flex p-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-md shadow-lg shrink-0">
-                {CATEGORY_TABS.map((tab) => {
-                  const isActive = activeTab === tab.id;
+          {/* 3 Package Cards */}
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+            {packages.map((pkg, idx) => {
+              const isHighlighted = pkg.isPopular || idx === 1;
+              return (
+                <article
+                  key={pkg.id}
+                  className={`relative rounded-3xl p-7 sm:p-8 flex flex-col justify-between gap-6 ${
+                    isHighlighted
+                      ? 'bg-navy text-white border-2 border-teal shadow-xl'
+                      : 'bg-cloud text-navy border border-navy/10 shadow-sm'
+                  }`}
+                >
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between gap-2">
+                      <h2 className="font-heading text-2xl font-bold">{pkg.name}</h2>
+                      {isHighlighted && (
+                        <span className="rounded-full bg-teal px-3 py-1 text-xs font-semibold text-white">
+                          Recommended
+                        </span>
+                      )}
+                    </div>
+
+                    <div className="font-heading text-3xl sm:text-4xl font-extrabold tabular-nums">
+                      ₹{pkg.priceINR.toLocaleString('en-IN')}
+                      {pkg.period && (
+                        <span className="text-sm font-normal opacity-75"> {pkg.period}</span>
+                      )}
+                    </div>
+
+                    <p className={`font-body text-sm ${isHighlighted ? 'text-steel' : 'text-navy/75'}`}>
+                      {pkg.tagline}
+                    </p>
+
+                    <ul className="space-y-2.5 pt-2">
+                      {pkg.features.map((feat) => (
+                        <li key={feat} className="flex items-start gap-2 text-sm font-body">
+                          <CheckCircle2
+                            className={`w-4 h-4 shrink-0 mt-0.5 ${
+                              isHighlighted ? 'text-steel' : 'text-teal'
+                            }`}
+                          />
+                          <span>{feat}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <Link
+                    to={`/contact?package=${pkg.id}`}
+                    className={`inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 font-body text-sm font-semibold transition-colors ${
+                      isHighlighted
+                        ? 'bg-white text-navy hover:bg-cloud'
+                        : 'bg-navy text-white hover:bg-midnight'
+                    }`}
+                  >
+                    {pkg.ctaText || `Choose ${pkg.name}`}
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </article>
+              );
+            })}
+          </div>
+
+          {/* Comparison Table */}
+          <div className="mt-16 overflow-x-auto rounded-3xl border border-navy/10 bg-white">
+            <table className="w-full min-w-[600px] text-left border-collapse">
+              <thead className="sticky top-0 bg-cloud border-b border-navy/10">
+                <tr>
+                  <th className="p-4 font-heading text-sm font-bold text-navy">Feature</th>
+                  {packages.map((pkg) => (
+                    <th key={pkg.id} className="p-4 font-heading text-sm font-bold text-navy">
+                      {pkg.name}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-navy/10 text-sm font-body">
+                {allFeatures.map((feat) => (
+                  <tr key={feat}>
+                    <td className="p-4 text-navy/85">{feat}</td>
+                    {packages.map((pkg) => (
+                      <td key={pkg.id} className="p-4">
+                        {pkg.features.includes(feat) ? (
+                          <CheckCircle2 className="w-4 h-4 text-teal" />
+                        ) : (
+                          <span className="text-navy/30">—</span>
+                        )}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      {/* Step-by-Step Estimator */}
+      <section data-theme="dark" className="py-16 sm:py-24 bg-midnight text-white">
+        <div className="max-w-4xl mx-auto px-5 sm:px-8">
+          <div className="mb-10">
+            <span className="font-body text-xs font-semibold uppercase tracking-[0.18em] text-steel block mb-3">
+              Project Estimator
+            </span>
+            <h2 className="font-heading text-3xl sm:text-4xl font-bold tracking-tight">
+              Build a custom estimate.
+            </h2>
+            <p className="font-body text-sm text-steel/80 mt-2">
+              This is an indicative estimate, not a final quotation.
+            </p>
+          </div>
+
+          <div className="rounded-3xl border border-steel/25 bg-navy/70 p-6 sm:p-8 space-y-8">
+            {/* Stepper */}
+            <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-white/10">
+              <div className="flex flex-wrap gap-2">
+                {['Service', 'Quantity', 'Add-ons', 'Review'].map((label, idx) => {
+                  const sNum = idx + 1;
                   return (
-                    <button 
-                      key={tab.id} 
-                      onClick={() => setActiveTab(tab.id)} 
-                      className={cn(
-                        'relative px-4 sm:px-7 py-2 sm:py-3 rounded-full text-xs sm:text-sm font-semibold transition-colors duration-200 select-none shrink-0',
-                        isActive ? 'text-white' : 'text-white/60 hover:text-white'
-                      )}
+                    <button
+                      key={label}
+                      type="button"
+                      onClick={() => setStep(sNum)}
+                      className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                        step === sNum
+                          ? 'bg-teal text-white'
+                          : 'bg-white/10 text-steel hover:bg-white/15'
+                      }`}
                     >
-                      {isActive && (
-                        <motion.div 
-                          layoutId="activePricingTab" 
-                          className="absolute inset-0 rounded-full bg-gradient-to-r from-crimson to-magenta shadow-crimson-glow" 
-                          transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-                        />
-                      )}
-                      <span className="relative z-10">{tab.label}</span>
+                      {sNum}. {label}
                     </button>
                   );
                 })}
               </div>
+
+              <div className="text-right">
+                <div className="text-[11px] font-mono uppercase text-steel/80">Estimated Total</div>
+                <div className="font-heading text-2xl sm:text-3xl font-extrabold tabular-nums">
+                  ₹{estimatedTotal.toLocaleString('en-IN')}
+                </div>
+              </div>
             </div>
-          </div>
-        </section>
 
-        {/* 2. PRICING CARDS GRID (Blush Luxury Stage + Velvet Dark Rose Cards) */}
-        <section className="bg-gradient-to-b from-[#F5EFEB] via-[#EDF3F7] to-white py-16 sm:py-24 border-b border-black/[0.06]">
-          <div className="max-w-7xl mx-auto px-6 sm:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
-              <AnimatePresence mode="wait">
-                {PRICING_PACKAGES[activeTab].map((tier, idx) => {
-                  const isPopular = tier.isPopular;
+            {/* Step 1: Service */}
+            {step === 1 && (
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                {ESTIMATOR_SERVICES.map((srv) => (
+                  <button
+                    key={srv.id}
+                    type="button"
+                    onClick={() => setSelectedServiceId(srv.id)}
+                    className={`text-left rounded-2xl border p-5 transition-colors ${
+                      selectedServiceId === srv.id
+                        ? 'bg-teal/30 border-teal text-white'
+                        : 'bg-midnight/50 border-steel/20 text-steel hover:border-steel/50'
+                    }`}
+                  >
+                    <div className="font-heading text-lg font-bold text-white mb-1">{srv.name}</div>
+                    <div className="font-body text-xs">
+                      Base: ₹{srv.basePrice.toLocaleString('en-IN')}
+                    </div>
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {/* Step 2: Quantity */}
+            {step === 2 && (
+              <div className="space-y-4">
+                <div className="font-heading text-xl font-bold">
+                  How many {activeService.unitName.toLowerCase()}?
+                </div>
+                <div className="flex items-center gap-4">
+                  <button
+                    type="button"
+                    aria-label="Decrease quantity"
+                    onClick={() =>
+                      setQuantities((q) => ({
+                        ...q,
+                        [activeService.id]: Math.max(activeService.minUnits, currentQty - 1),
+                      }))
+                    }
+                    className="w-11 h-11 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20"
+                  >
+                    <Minus className="w-4 h-4" />
+                  </button>
+                  <span className="font-heading text-3xl font-bold tabular-nums w-16 text-center">
+                    {currentQty}
+                  </span>
+                  <button
+                    type="button"
+                    aria-label="Increase quantity"
+                    onClick={() =>
+                      setQuantities((q) => ({
+                        ...q,
+                        [activeService.id]: Math.min(activeService.maxUnits, currentQty + 1),
+                      }))
+                    }
+                    className="w-11 h-11 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20"
+                  >
+                    <Plus className="w-4 h-4" />
+                  </button>
+                </div>
+                <p className="text-xs text-steel/80">
+                  ₹{activeService.unitPrice.toLocaleString('en-IN')} per {activeService.unitName.slice(0, -1)}
+                </p>
+              </div>
+            )}
+
+            {/* Step 3: Add-ons */}
+            {step === 3 && (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {availableAddons.map((addon) => {
+                  const checked = activeAddonIds.includes(addon.id);
                   return (
-                    <motion.div 
-                      key={tier.id} 
-                      initial={{ opacity: 0, y: 20 }} 
-                      animate={{ opacity: 1, y: 0 }} 
-                      exit={{ opacity: 0, scale: 0.97 }} 
-                      transition={{ duration: 0.4, delay: idx * 0.08 }} 
-                      className={cn(
-                        'relative rounded-[32px] p-8 sm:p-10 flex flex-col justify-between transition-all duration-300 bg-gradient-to-br from-[#243447] via-[#2F4156] to-[#1A2635] border text-white',
-                        isPopular
-                          ? 'border-2 border-crimson shadow-[0_20px_60px_rgba(86,124,141,0.35)] lg:-translate-y-3'
-                          : 'border-crimson/25 shadow-[0_20px_50px_rgba(47,65,86,0.35)] hover:border-crimson/50'
-                      )}
+                    <button
+                      key={addon.id}
+                      type="button"
+                      onClick={() => toggleAddon(addon.id)}
+                      className={`text-left rounded-2xl border p-4 transition-colors ${
+                        checked
+                          ? 'bg-teal/30 border-teal text-white'
+                          : 'bg-midnight/50 border-steel/20 text-steel hover:border-steel/50'
+                      }`}
                     >
-                      {/* Popular Flag Badge */}
-                      {isPopular && (
-                        <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-crimson to-magenta text-white font-bold text-[11px] uppercase tracking-widest shadow-crimson-glow flex items-center gap-1.5">
-                          <Sparkles className="w-3.5 h-3.5 text-white animate-pulse"/>
-                          <span>Most Popular</span>
-                        </div>
-                      )}
-
-                      <div>
-                        {/* Top Meta */}
-                        <div className="mb-6">
-                          <h3 className="text-xl sm:text-2xl font-display font-bold text-white mb-2">
-                            {tier.name}
-                          </h3>
-                          <p className="text-xs sm:text-sm text-white/70 leading-relaxed min-h-[40px] font-normal">
-                            {tier.tagline}
-                          </p>
-                        </div>
-
-                        {/* Price Tag */}
-                        <div className="mb-8 pb-6 border-b border-white/10">
-                          <div className="flex items-baseline gap-1.5">
-                            <span className="text-sm font-semibold text-crimson">₹</span>
-                            <span className="text-4xl sm:text-5xl font-black text-white font-mono tracking-tight">
-                              {tier.priceINR.toLocaleString('en-IN')}
-                            </span>
-                            <span className="text-xs sm:text-sm font-medium text-white/60">
-                              {tier.period}
-                            </span>
-                          </div>
-                          <div className="text-[11px] text-white/50 mt-1 font-mono">
-                            Inclusive of milestone reviews &amp; deployment
-                          </div>
-                        </div>
-
-                        {/* Feature Bullets */}
-                        <div className="space-y-3.5 mb-8">
-                          <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#C8D9E6] block">
-                            Included Deliverables
-                          </span>
-                          {tier.features.map((feature, fIdx) => (
-                            <div key={fIdx} className="flex items-start gap-3 text-xs sm:text-sm">
-                              <div className="w-5 h-5 rounded-full bg-crimson/20 border border-crimson/40 flex items-center justify-center shrink-0 mt-0.5 text-crimson">
-                                <Check className="w-3 h-3 text-white"/>
-                              </div>
-                              <span className="text-white/85 leading-snug font-normal">{feature}</span>
-                            </div>
-                          ))}
-                        </div>
+                      <div className="flex items-center justify-between gap-2 mb-1">
+                        <span className="font-heading font-bold text-white">{addon.label}</span>
+                        <span className="font-mono text-xs text-steel">
+                          +₹{addon.price.toLocaleString('en-IN')}
+                        </span>
                       </div>
-
-                      {/* Bottom CTA Button */}
-                      <div className="pt-4">
-                        <Link to={`/contact?package=${tier.id}`} className="w-full block">
-                          <Button 
-                            variant={isPopular ? 'primary' : 'secondary'} 
-                            size="lg" 
-                            className={cn('w-full justify-center font-bold', !isPopular && 'bg-white/10 hover:bg-white/15 text-white border-white/20')}
-                          >
-                            <span>{tier.ctaText}</span>
-                            <ArrowRight className="w-4 h-4 ml-2"/>
-                          </Button>
-                        </Link>
-                      </div>
-                    </motion.div>
+                      <p className="text-xs opacity-80">{addon.description}</p>
+                    </button>
                   );
                 })}
-              </AnimatePresence>
+              </div>
+            )}
+
+            {/* Step 4: Review */}
+            {step === 4 && (
+              <div className="space-y-6">
+                <div className="rounded-2xl bg-midnight/60 border border-steel/20 p-5 space-y-2 text-sm">
+                  <div><strong>Service:</strong> {activeService.name}</div>
+                  <div><strong>{activeService.unitName}:</strong> {currentQty}</div>
+                  <div>
+                    <strong>Add-ons:</strong>{' '}
+                    {selectedAddonLabels.length > 0 ? selectedAddonLabels.join(', ') : 'None'}
+                  </div>
+                  <div className="pt-2 border-t border-white/10 text-base font-bold">
+                    Estimated Total: ₹{estimatedTotal.toLocaleString('en-IN')}
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap gap-3">
+                  <a
+                    href={whatsappEstimateUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#25D366] text-midnight px-6 py-3 font-body text-sm font-semibold hover:opacity-90 transition-opacity"
+                  >
+                    <MessageCircle className="w-4 h-4" />
+                    Send to WhatsApp
+                  </a>
+                  <Link
+                    to={`/contact?estimate=${encodeURIComponent(summaryText)}`}
+                    className="inline-flex items-center gap-2 rounded-full bg-white text-navy px-6 py-3 font-body text-sm font-semibold hover:bg-cloud transition-colors"
+                  >
+                    Continue to Contact
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </div>
+              </div>
+            )}
+
+            {/* Navigation */}
+            <div className="flex justify-between pt-4 border-t border-white/10">
+              <button
+                type="button"
+                disabled={step === 1}
+                onClick={() => setStep((s) => Math.max(1, s - 1))}
+                className="rounded-full border border-steel/30 px-5 py-2 text-sm font-semibold text-white disabled:opacity-35"
+              >
+                Back
+              </button>
+              {step < 4 && (
+                <button
+                  type="button"
+                  onClick={() => setStep((s) => Math.min(4, s + 1))}
+                  className="rounded-full bg-white text-navy px-5 py-2 text-sm font-semibold hover:bg-cloud"
+                >
+                  Next
+                </button>
+              )}
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* 3. FAQ SECTION (Blush Stage) */}
-        <section className="py-24 sm:py-32 px-6 sm:px-8 bg-gradient-to-b from-[#F5EFEB] via-white to-[#F5EFEB] border-b border-black/[0.06]">
-          <StreamReveal>
-            <div className="max-w-4xl mx-auto">
-            <div className="text-center mb-12">
-              <span className="text-xs font-mono uppercase tracking-widest text-crimson font-bold block mb-3">
-                || Frequently Asked Questions
-              </span>
-              <WordStream
-                as="h2"
-                className="text-3xl sm:text-5xl font-display font-extrabold text-[#2F4156] mb-4"
-              >
-                Got questions? We have answers.
-              </WordStream>
-              <WordStream
-                as="p"
-                className="text-sm sm:text-base text-[#567C8D]"
-              >
-                Everything you need to know about our engagement terms, milestones, and deliverables.
-              </WordStream>
-            </div>
-
-            <Accordion items={FAQS} allowMultiple={false}/>
-          </div>
-          </StreamReveal>
-        </section>
-
-        {/* 5. BESPOKE ENTERPRISE BANNER (High-Impact Velvet Dark Rose Stage) */}
-        <section className="py-20 px-6 sm:px-8 bg-gradient-to-br from-[#1C0813] via-[#2F4156] to-[#12050D] text-white border-t border-crimson/25 relative overflow-hidden">
-          <StreamReveal>
-            <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
-            <div className="max-w-xl">
-              <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#C8D9E6] block mb-2">
-                BESPOKE &amp; ENTERPRISE
-              </span>
-              <WordStream
-                as="h3"
-                className="text-2xl sm:text-4xl font-display font-extrabold text-white mb-3"
-              >
-                Need something completely custom?
-              </WordStream>
-              <WordStream
-                as="p"
-                className="text-xs sm:text-sm text-white/70 leading-relaxed font-normal"
-              >
-                For custom 3D web applications, multi-location brands, or international export catalogs, speak directly with Mohamed Asper.
-              </WordStream>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-4 shrink-0">
-              <a href="tel:+919566498072" className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm font-semibold text-white bg-white/10 hover:bg-white/15 border border-white/20 transition-all duration-200">
-                <Phone className="w-4 h-4 text-crimson"/>
-                <span>Call +91 95664 98072</span>
-              </a>
-
-              <Link to="/contact">
-                <Button variant="primary" size="lg" className="shadow-crimson-glow font-bold">
-                  <span>Schedule Consultation</span>
-                  <ArrowRight className="w-4 h-4 ml-2"/>
-                </Button>
-              </Link>
-            </div>
-          </div>
-          </StreamReveal>
-        </section>
-
-      </div>
-    </>);
+      <FreeAuditCTA />
+    </>
+  );
 };
 
 export default Pricing;

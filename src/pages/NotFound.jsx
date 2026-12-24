@@ -1,67 +1,59 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
-import { Home, Briefcase, Layers, MessageSquare } from 'lucide-react';
-import { Button } from '@/components/ui/Button';
+import { Link } from 'react-router-dom';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
+import logoImg from '@/assets/logo-clean.png';
+
 const NotFound = () => {
-    return (<>
+  return (
+    <>
       <Helmet>
-        <title>404 - Page Not Found | 11 11 Digital Solutions</title>
-        <meta name="description" content="This page took a wrong turn. Let's get you back to the work that matters."/>
+        <title>Page Not Found | 11 11 Digital Solutions</title>
       </Helmet>
 
-      <div className="min-h-screen bg-ink text-text-dark flex flex-col items-center justify-center px-6 text-center relative overflow-hidden pt-24 pb-20">
-        {/* Ambient Center Glow */}
-        <div className="absolute w-[600px] h-[400px] bg-crimson/15 rounded-full blur-[160px] pointer-events-none"/>
-
-        <div className="relative z-10 max-w-xl mx-auto space-y-6">
-          <div className="inline-flex items-center gap-2">
-            <span className="w-1.5 h-4 bg-crimson rounded-full"/>
-            <span className="text-xs uppercase font-medium tracking-[0.2em] text-crimson">
-              ERROR 404
-            </span>
+      <section
+        data-theme="light"
+        className="min-h-[80vh] bg-cloud flex items-center justify-center px-5 py-28 text-center"
+      >
+        <div className="max-w-xl mx-auto space-y-6">
+          <div className="flex items-center justify-center gap-3 sm:gap-5 font-heading text-7xl sm:text-9xl font-extrabold text-navy select-none">
+            <span>4</span>
+            <img
+              src={logoImg}
+              alt="11 11"
+              className="h-16 sm:h-24 w-auto object-contain"
+            />
+            <span>4</span>
           </div>
 
-          <h1 className="text-7xl sm:text-9xl font-extrabold text-transparent bg-clip-text bg-gradient-to-b from-white via-white/80 to-white/10 font-mono tracking-tighter">
-            11 <span className="text-crimson font-sans">:</span> 404
+          <h1 className="font-heading text-2xl sm:text-4xl font-bold text-navy tracking-tight">
+            This page doesn’t exist.
           </h1>
 
-          <p className="text-base sm:text-xl text-text-dark-muted max-w-md mx-auto leading-relaxed">
-            This page took an unexpected turn. Let’s get you back to the work and craft that matters.
+          <p className="font-body text-base text-navy/75">
+            The link may be outdated or mistyped. Head back home or explore our recent work.
           </p>
 
-          {/* Quick Navigation Buttons */}
-          <div className="flex flex-wrap items-center justify-center gap-3 pt-4">
-            <Link to="/">
-              <Button variant="primary" size="md">
-                <Home className="w-4 h-4 mr-2"/>
-                <span>Home</span>
-              </Button>
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+            <Link
+              to="/"
+              className="inline-flex items-center gap-2 rounded-full bg-navy text-white px-6 py-3 font-body text-sm font-semibold hover:bg-midnight transition-colors"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              Back to Home
             </Link>
-
-            <Link to="/work">
-              <Button variant="secondary" size="md">
-                <Briefcase className="w-4 h-4 mr-2"/>
-                <span>Selected Work</span>
-              </Button>
-            </Link>
-
-            <Link to="/services">
-              <Button variant="secondary" size="md">
-                <Layers className="w-4 h-4 mr-2"/>
-                <span>Services</span>
-              </Button>
-            </Link>
-
-            <Link to="/contact">
-              <Button variant="secondary" size="md">
-                <MessageSquare className="w-4 h-4 mr-2"/>
-                <span>Contact</span>
-              </Button>
+            <Link
+              to="/work"
+              className="inline-flex items-center gap-2 rounded-full border border-navy/20 bg-white text-navy px-6 py-3 font-body text-sm font-semibold hover:bg-cloud transition-colors"
+            >
+              View Work
+              <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
         </div>
-      </div>
-    </>);
+      </section>
+    </>
+  );
 };
+
 export default NotFound;

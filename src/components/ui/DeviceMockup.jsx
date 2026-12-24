@@ -9,7 +9,7 @@ export const DeviceMockup = ({ type, imageSrc, alt, className, scrollOnHover = t
         </div>
 
         {/* Screen Container */}
-        <div className="relative w-full h-full rounded-[30px] overflow-hidden bg-ink">
+        <div className="relative w-full h-full rounded-[30px] overflow-hidden bg-surface">
           <img src={imageSrc} alt={alt} loading="lazy" className={cn('w-full object-cover object-top transition-transform duration-1000 ease-out', scrollOnHover && 'hover:-translate-y-1/3')} style={{ minHeight: '100%' }}/>
         </div>
       </div>);
@@ -24,11 +24,11 @@ export const DeviceMockup = ({ type, imageSrc, alt, className, scrollOnHover = t
         </div>
 
         {/* Display Inner Screen */}
-        <div className="relative aspect-[16/10] w-full rounded-[10px] overflow-hidden bg-ink group/screen">
+        <div className="relative aspect-[16/10] w-full rounded-[10px] overflow-hidden bg-surface group/screen">
           <img src={imageSrc} alt={alt} loading="lazy" className={cn('w-full object-cover object-top transition-transform duration-1000 ease-out', scrollOnHover && 'group-hover/screen:-translate-y-1/2')} style={{ minHeight: '100%' }}/>
 
           {/* Crimson Glass Reflection Sheen */}
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-crimson/5 via-transparent to-white/5 opacity-60" aria-hidden="true"/>
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-teal/5 via-transparent to-white/5 opacity-60" aria-hidden="true"/>
         </div>
       </div>
 

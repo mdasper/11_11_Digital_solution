@@ -1,11 +1,13 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { DURATION, EASE, STAGGER, VIEWPORT } from '@/lib/motion';
+import { useReducedMotion } from '@/hooks/useReducedMotion';
 
 const containerVariants = {
   hidden: {},
   visible: (custom = {}) => ({
     transition: {
-      staggerChildren: custom.stagger ?? 0.024,
+      staggerChildren: custom.stagger ?? STAGGER.word,
       delayChildren: custom.delay ?? 0,
     },
   }),
@@ -13,17 +15,15 @@ const containerVariants = {
 
 const wordVariants = {
   hidden: {
-    opacity: 0.08,
-    y: 8,
-    filter: 'blur(4px)',
+    opacity: 0,
+    y: 10,
   },
   visible: {
     opacity: 1,
     y: 0,
-    filter: 'blur(0px)',
     transition: {
-      duration: 0.35,
-      ease: [0.22, 1, 0.36, 1],
+      duration: DURATION.fast,
+      ease: EASE.smooth,
     },
   },
 };
@@ -60,17 +60,23 @@ export const WordStream = ({
   as = 'p',
   className = '',
   delay = 0,
-  stagger = 0.022,
+  stagger = STAGGER.word,
   highlightWords = [],
-  highlightClass = 'text-transparent bg-clip-text bg-gradient-to-r from-[#7BA3B8] via-[#C8D9E6] to-[#7BA3B8]',
-  once = true,
+  highlightClass = 'text-transparent bg-clip-text bg-gradient-to-r from-[#A8C4DB] via-[#A8C4DB] to-[#A8C4DB]',
+  once = VIEWPORT.once,
   viewportMargin = '-30px',
 }) => {
+  const prefersReducedMotion = useReducedMotion();
+  const StaticTag = as || 'p';
   const Component = motion[as] || motion.p;
   const input = text || children;
 
   if (!input) {
     return null;
+  }
+
+  if (prefersReducedMotion) {
+    return <StaticTag className={className}>{input}</StaticTag>;
   }
 
   const tokens = extractTokens(input);
@@ -98,7 +104,7 @@ export const WordStream = ({
           <span key={i} className="inline-block whitespace-nowrap mr-[0.25em]">
             <motion.span
               variants={wordVariants}
-              className={`inline-block ${token.className || ''} ${isHighlighted ? highlightClass : ''}`}
+              className={`inline-block ${isHighlighted ? highlightClass : token.className}`}
             >
               {token.text}
             </motion.span>

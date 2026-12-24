@@ -73,7 +73,7 @@ export const SERVICES = [
         ],
         process: [
             { step: '01', title: 'Concept', desc: 'Trend analysis and viral hook formulation.' },
-            { step: '02', title: 'Shoot', desc: 'Lighting, cinematic 4K camera work, and crisp audio.' },
+            { step: '02', title: 'Shoot', desc: 'Lighting, sharp 4K camera work, and crisp audio.' },
             { step: '03', title: 'Edit', desc: 'Fast-paced cuts, sound effects, and subtitles.' },
             { step: '04', title: 'Publish', desc: 'Strategic scheduling for maximum platform reach.' },
         ],
@@ -84,12 +84,12 @@ export const SERVICES = [
         title: 'Video Editing',
         tagline: 'Surgical post-production',
         shortDescription: 'Clean cuts, sharp colour, smooth storytelling.',
-        fullDescription: 'Turn raw footage into cinematic brand films, YouTube masterclasses, and commercial advertisements that command audience attention.',
+        fullDescription: 'Turn raw footage into polished brand films, YouTube episodes, and commercial edits that hold audience attention.',
         href: '/services/editing',
         icon: 'Film',
         image: editingCraft,
         deliverables: [
-            'Cinematic color grading (LUTs / DaVinci)',
+            'Balanced color grading (LUTs / DaVinci)',
             'Multi-camera YouTube editing',
             'Commercials & promotional videos',
             'Motion graphics & logo stings',

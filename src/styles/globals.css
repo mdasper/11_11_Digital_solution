@@ -3,37 +3,21 @@
 @tailwind utilities;
 
 :root {
-  /* Luxury Navy, Teal, Sky Blue, Beige & White Palette */
-  --ink: #FFFFFF;
-  /* Pure White */
-  --blush: #F5EFEB;
-  /* Warm Luxury Beige */
-  --rose-tint: #EDF3F7;
-  /* Delicate Sky Blue Tint */
-  --charcoal: #1E2C3C;
-  /* Deep Navy Surface */
-  --graphite: #C8D9E6;
-  /* Sky Blue Border Tint */
-  --crimson: #567C8D;
-  /* Primary Teal Accent */
-  --magenta: #2F4156;
-  /* Primary Deep Navy */
-  --burgundy: #1B2736;
-  /* Deepest Navy Shade */
-  --offwhite: #FFFFFF;
-  --text-dark: #2F4156;
-  /* Primary text: Deep crisp Navy */
-  --text-dark-muted: #567C8D;
-  /* Secondary text: Refined Teal */
-  --text-light: #2F4156;
-  --text-light-muted: #567C8D;
-  --line-dark: rgba(47, 65, 86, 0.1);
-  /* Subtle hairline borders */
-  --line-light: rgba(47, 65, 86, 0.08);
-  --grad: linear-gradient(135deg, #567C8D 0%, #2F4156 100%);
-  --grad-hover: linear-gradient(135deg, #648EA0 0%, #3A506B 100%);
-  --glow: 0 10px 40px rgba(47, 65, 86, 0.22);
-  --bg-mixed: linear-gradient(180deg, #FFFFFF 0%, #F5EFEB 30%, #EDF3F7 65%, #FFFFFF 100%);
+  /* Semantic Brand Palette: Deep Navy, Slate Teal, Steel Blue, Cloud, Midnight & White */
+  --navy: #2C3E5D;
+  --teal: #507F91;
+  --steel: #A8C4DB;
+  --cloud: #F0F5F8;
+  --midnight: #162037;
+  --surface: #FFFFFF;
+  --text: #162037;
+  --muted: #3D6575; /* Darker slate teal for WCAG AA >= 4.5:1 small text contrast */
+  --line-dark: rgba(22, 32, 55, 0.1);
+  --line-light: rgba(22, 32, 55, 0.08);
+  --grad: linear-gradient(135deg, #507F91 0%, #2C3E5D 100%);
+  --grad-hover: linear-gradient(135deg, #5D8FA2 0%, #364C70 100%);
+  --glow: 0 10px 40px rgba(44, 62, 93, 0.22);
+  --bg-mixed: linear-gradient(180deg, #FFFFFF 0%, #F0F5F8 45%, #FFFFFF 100%);
 
   /* shape */
   --r-sm: 12px;
@@ -74,8 +58,8 @@
 /* Base Body Styles */
 html {
   font-family: var(--font-body);
-  background-color: #FFFFFF;
-  color: var(--text-dark);
+  background-color: var(--surface);
+  color: var(--text);
   scroll-behavior: auto !important;
   /* Managed by Lenis */
   overflow-x: hidden;
@@ -84,9 +68,9 @@ html {
 body {
   overflow-x: hidden;
   position: relative;
-  background: linear-gradient(180deg, #FFFFFF 0%, #F5EFEB 20%, #EDF3F7 50%, #F5EFEB 80%, #FFFFFF 100%);
+  background: linear-gradient(180deg, #FFFFFF 0%, #F0F5F8 40%, #FFFFFF 100%);
   background-attachment: fixed;
-  color: var(--text-dark);
+  color: var(--text);
   line-height: 1.7;
 }
 
@@ -101,7 +85,7 @@ h6 {
   letter-spacing: -0.035em;
   font-weight: 700;
   line-height: 1.02;
-  color: var(--text-dark);
+  color: var(--text);
 }
 
 /* Unified Accent Styling: Clean, bold modern display font without disjointed serif italics */
@@ -113,7 +97,6 @@ h6 {
 }
 
 /* Gradient text utility */
-.text-gradient-crimson,
 .text-gradient {
   background: var(--grad);
   -webkit-background-clip: text;
@@ -144,12 +127,12 @@ h6 {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(86, 124, 141, 0.35);
+  background: rgba(80, 127, 145, 0.35);
   border-radius: var(--r-pill);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--crimson);
+  background: var(--teal);
 }
 
 /* Glass backdrop utilities */
@@ -174,7 +157,7 @@ h6 {
   left: 50%;
   transform: translate(-50%, -50%);
   padding: 6px 14px;
-  background: var(--crimson);
+  background: var(--teal);
   color: #FFFFFF;
   font-family: var(--font-display);
   font-size: 11px;
@@ -182,13 +165,13 @@ h6 {
   letter-spacing: 0.1em;
   text-transform: uppercase;
   border-radius: var(--r-pill);
-  box-shadow: 0 4px 15px rgba(86, 124, 141, 0.4);
+  box-shadow: 0 4px 15px rgba(80, 127, 145, 0.4);
   pointer-events: none;
   white-space: nowrap;
 }
 
 /* Smooth Focus visible states */
 :focus-visible {
-  outline: 2px solid var(--crimson);
+  outline: 2px solid var(--teal);
   outline-offset: 3px;
 }

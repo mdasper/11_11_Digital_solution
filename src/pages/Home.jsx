@@ -1,73 +1,94 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { HeroSection } from '@/components/home/HeroSection';
-import { ManifestoSection } from '@/components/motion/ManifestoSection';
-import { ServicesBento } from '@/components/motion/ServicesBento';
-import { StatsBand } from '@/components/motion/StatsBand';
-import { WhyUsSection } from '@/components/motion/WhyUsSection';
-import { ProcessSection } from '@/components/motion/ProcessSection';
-import { TestimonialsCarousel } from '@/components/motion/TestimonialsCarousel';
-import { StreamReveal } from '@/components/motion/StreamReveal';
+
+const DualMarquee = lazy(() => import('@/components/motion/DualMarquee'));
+const ManifestoSection = lazy(() => import('@/components/motion/ManifestoSection'));
+const ServicesBento = lazy(() => import('@/components/motion/ServicesBento'));
+const IdeaToOnlineStory = lazy(() => import('@/components/home/IdeaToOnlineStory'));
+const SelectedWorkSection = lazy(() => import('@/components/home/SelectedWorkSection'));
+const StatsBand = lazy(() => import('@/components/motion/StatsBand'));
+const WhyUsSection = lazy(() => import('@/components/motion/WhyUsSection'));
+const ProcessSection = lazy(() => import('@/components/motion/ProcessSection'));
+const TestimonialsCarousel = lazy(() => import('@/components/motion/TestimonialsCarousel'));
+const FreeAuditCTA = lazy(() => import('@/components/motion/FreeAuditCTA'));
+
+const SectionFallback = ({ minHeight = 'min-h-[320px]' }) => (
+  <div className={`${minHeight} w-full bg-surface`} aria-hidden="true" />
+);
 
 const Home = () => {
-    return (<>
+  return (
+    <>
       <Helmet>
         <title>11 11 Digital Solutions | Websites, Marketing and Reels</title>
-        <meta name="description" content="11 11 Digital Solutions is a premier digital agency building high-performance websites, ROI-driven marketing, and viral reels for brands that want to grow online."/>
-        <meta property="og:title" content="11 11 Digital Solutions | Websites, Marketing and Reels"/>
-        <meta property="og:description" content="Precision meets passion. Custom high-performance websites, digital marketing, and cinematic video editing."/>
-        <meta property="og:type" content="website"/>
+        <meta
+          name="description"
+          content="11 11 Digital Solutions builds custom websites, targeted digital marketing, and short-form reels for growing businesses."
+        />
       </Helmet>
 
-      {/* Flagship Agency Flow with Scroll-Triggered Content Streaming */}
       <div className="relative">
-        {/* 02 Hero Section */}
+        {/* 02 Hero Section (Eager) */}
         <section id="section-hero">
           <HeroSection />
         </section>
 
-        {/* 03 Manifesto Section */}
+        {/* Below-the-fold sections lazy-loaded with reserved height */}
+        <Suspense fallback={<SectionFallback minHeight="min-h-[160px]" />}>
+          <DualMarquee />
+        </Suspense>
+
         <section id="section-manifesto">
-          <StreamReveal>
+          <Suspense fallback={<SectionFallback minHeight="min-h-[320px]" />}>
             <ManifestoSection />
-          </StreamReveal>
+          </Suspense>
         </section>
 
-        {/* 04 Services Bento */}
         <section id="section-services">
-          <StreamReveal>
+          <Suspense fallback={<SectionFallback minHeight="min-h-[600px]" />}>
             <ServicesBento />
-          </StreamReveal>
+          </Suspense>
         </section>
 
-        {/* 05 Stats Band */}
+        <Suspense fallback={<SectionFallback minHeight="min-h-[500px]" />}>
+          <IdeaToOnlineStory />
+        </Suspense>
+
+        <Suspense fallback={<SectionFallback minHeight="min-h-[500px]" />}>
+          <SelectedWorkSection />
+        </Suspense>
+
         <section id="section-stats">
-          <StreamReveal>
+          <Suspense fallback={<SectionFallback minHeight="min-h-[320px]" />}>
             <StatsBand />
-          </StreamReveal>
+          </Suspense>
         </section>
 
-        {/* 06 Why 11 11 */}
         <section id="section-why">
-          <StreamReveal>
+          <Suspense fallback={<SectionFallback minHeight="min-h-[420px]" />}>
             <WhyUsSection />
-          </StreamReveal>
+          </Suspense>
         </section>
 
-        {/* 07 Process */}
         <section id="section-process">
-          <StreamReveal>
+          <Suspense fallback={<SectionFallback minHeight="min-h-[420px]" />}>
             <ProcessSection />
-          </StreamReveal>
+          </Suspense>
         </section>
 
-        {/* 08 Testimonials Carousel */}
         <section id="section-testimonials">
-          <StreamReveal>
+          <Suspense fallback={<SectionFallback minHeight="min-h-[360px]" />}>
             <TestimonialsCarousel />
-          </StreamReveal>
+          </Suspense>
         </section>
+
+        <Suspense fallback={<SectionFallback minHeight="min-h-[320px]" />}>
+          <FreeAuditCTA />
+        </Suspense>
       </div>
-    </>);
+    </>
+  );
 };
+
 export default Home;

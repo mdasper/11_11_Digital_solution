@@ -1,169 +1,331 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUp, ArrowUpRight } from 'lucide-react';
+import { ArrowUp, ArrowUpRight, Check, Copy, Mail, Phone, MessageCircle, Linkedin } from 'lucide-react';
 import logoImg from '@/assets/logo-dark-bg.png';
 import { MAIN_NAV_ITEMS, SERVICES_MEGA_MENU, CONTACT_INFO } from '@/data/navigation';
+import { gsap } from '@/lib/gsap';
+import {
+  useReducedMotion,
+  getStoredReducedMotion,
+  setStoredReducedMotion,
+} from '@/hooks/useReducedMotion';
 
-const WhatsAppIcon = ({ className = "w-5 h-5" }) => (
-  <svg viewBox="0 0 24 24" fill="currentColor" className={className}>
-    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
-  </svg>
-);
-
-const InstagramIcon = ({ className = "w-5 h-5" }) => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
-    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-  </svg>
-);
+const WORDMARK_LETTERS = '11 11 DIGITAL'.split('');
 
 export const Footer = () => {
-    const scrollToTop = () => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+  const footerRef = useRef(null);
+  const wordmarkRef = useRef(null);
+  const [copied, setCopied] = useState(false);
+  const [istTime, setIstTime] = useState('');
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const reducedMotion = useReducedMotion();
+
+  // Live IST clock
+  useEffect(() => {
+    const updateClock = () => {
+      try {
+        const formatted = new Intl.DateTimeFormat('en-IN', {
+          timeZone: CONTACT_INFO.timezone || 'Asia/Kolkata',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: true,
+        }).format(new Date());
+        setIstTime(`${formatted} IST`);
+      } catch {
+        setIstTime('IST');
+      }
     };
+    updateClock();
+    const timer = setInterval(updateClock, 30000);
+    return () => clearInterval(timer);
+  }, []);
 
-    const directWhatsAppUrl = CONTACT_INFO.whatsappInquiryUrl;
-    const instagramUrl = 'https://www.instagram.com/1111digitalsolutions';
+  // Scroll progress for Back to top ring
+  useEffect(() => {
+    const onScroll = () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      if (docHeight <= 0) {
+        setScrollProgress(0);
+        return;
+      }
+      setScrollProgress(Math.min(1, Math.max(0, window.scrollY / docHeight)));
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
-    return (
-        <footer className="relative bg-[#1B2736] text-white border-t border-[#C8D9E6]/15 overflow-hidden">
+  // Wordmark letter rise animation
+  useEffect(() => {
+    if (reducedMotion || !footerRef.current || !wordmarkRef.current) return;
 
-            {/* Subtle top sky-blue & teal line */}
-            <div className="h-[2px] bg-gradient-to-r from-transparent via-[#567C8D] to-transparent" />
+    const ctx = gsap.context(() => {
+      const letters = wordmarkRef.current.querySelectorAll('.wordmark-letter');
+      gsap.from(letters, {
+        yPercent: 110,
+        opacity: 0,
+        stagger: 0.035,
+        duration: 0.7,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: wordmarkRef.current,
+          start: 'top 92%',
+          once: true,
+        },
+      });
+    }, footerRef);
 
-            {/* Main Content: Full-Width Edge-to-Edge with Generous Side Padding */}
-            <div className="w-full px-6 sm:px-10 lg:px-16 xl:px-20">
+    return () => ctx.revert();
+  }, [reducedMotion]);
 
-                {/* Top Row: Logo + Nav + Socials — single clean row */}
-                <div className="py-14 sm:py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(CONTACT_INFO.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  };
 
-                    {/* Left: Logo + One-liner */}
-                    <div className="lg:col-span-4 flex flex-col items-start">
-                        <Link to="/" className="inline-block mb-5 group">
-                            <img
-                                src={logoImg}
-                                alt="11 11 Digital Solutions"
-                                className="h-11 sm:h-12 lg:h-14 w-auto object-contain transition-transform duration-300 group-hover:scale-105 drop-shadow-[0_4px_18px_rgba(200,217,230,0.2)]"
-                            />
-                        </Link>
-                        <p className="text-[#C8D9E6]/75 text-sm leading-relaxed max-w-sm">
-                            Custom websites, marketing funnels, and cinema-grade reels for businesses that want to stand out.
-                        </p>
+  const scrollToTop = () => {
+    if (window.lenis && typeof window.lenis.scrollTo === 'function') {
+      window.lenis.scrollTo(0);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
 
-                        {/* Social icons row */}
-                        <div className="flex items-center gap-3 mt-6">
-                            <a
-                                href={directWhatsAppUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label="Chat on WhatsApp"
-                                className="group w-11 h-11 rounded-full bg-white/[0.08] hover:bg-[#25D366] border border-white/15 hover:border-[#25D366] flex items-center justify-center transition-all duration-300 shadow-sm"
-                            >
-                                <WhatsAppIcon className="w-5 h-5 fill-current text-[#25D366] group-hover:text-white transition-colors" />
-                            </a>
-                            <a
-                                href={instagramUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label="Follow on Instagram"
-                                className="group w-11 h-11 rounded-full bg-white/[0.08] hover:bg-[#567C8D] border border-white/15 hover:border-[#C8D9E6] flex items-center justify-center transition-all duration-300 shadow-sm"
-                            >
-                                <InstagramIcon className="w-5 h-5 text-[#C8D9E6] group-hover:text-white transition-colors" />
-                            </a>
-                        </div>
-                    </div>
+  const ringRadius = 18;
+  const ringCircumference = 2 * Math.PI * ringRadius;
+  const ringOffset = ringCircumference * (1 - scrollProgress);
 
-                    {/* Middle: Services */}
-                    <div className="lg:col-span-3">
-                        <h4 className="text-xs font-mono uppercase tracking-[0.2em] text-white/40 font-bold mb-5">
-                            Services
-                        </h4>
-                        <ul className="space-y-3 text-sm text-white/60">
-                            {SERVICES_MEGA_MENU.map((srv) => (
-                                <li key={srv.href}>
-                                    <Link to={srv.href} className="hover:text-white transition-colors duration-200">
-                                        {srv.title}
-                                    </Link>
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
+  return (
+    <footer
+      ref={footerRef}
+      data-theme="dark"
+      className="relative bg-midnight text-white rounded-t-[2rem] sm:rounded-t-[3rem] border-t border-steel/15 overflow-hidden"
+    >
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-16 sm:pt-20 pb-24 sm:pb-12">
+        {/* Top: Headline + Gmail + Copy */}
+        <div className="pb-12 sm:pb-16 border-b border-steel/15 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+          <div className="space-y-4">
+            <span className="inline-flex items-center gap-2 rounded-full border border-steel/30 bg-white/5 px-3.5 py-1 font-body text-xs font-semibold uppercase tracking-[0.18em] text-steel">
+              <span className="h-1.5 w-1.5 rounded-full bg-teal" />
+              Start a Conversation
+            </span>
+            <h2 className="font-heading text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight">
+              Have an idea?
+            </h2>
+          </div>
 
-                    {/* Middle: Pages */}
-                    <div className="lg:col-span-2">
-                        <h4 className="text-xs font-mono uppercase tracking-[0.2em] text-white/40 font-bold mb-5">
-                            Pages
-                        </h4>
-                        <ul className="space-y-3 text-sm text-white/60">
-                            {MAIN_NAV_ITEMS.map((item) => (
-                                <li key={item.href}>
-                                    <Link to={item.href} className="hover:text-white transition-colors duration-200">
-                                        {item.label}
-                                    </Link>
-                                </li>
-                            ))}
-                            <li>
-                                <Link to="/contact" className="hover:text-white transition-colors duration-200">
-                                    Contact
-                                </Link>
-                            </li>
-                        </ul>
-                    </div>
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <a
+              href={CONTACT_INFO.gmailComposeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2.5 min-h-[44px] rounded-full bg-white text-navy px-5 py-2.5 font-body text-sm sm:text-base font-semibold hover:bg-cloud transition-colors"
+            >
+              <Mail className="w-4 h-4 text-teal shrink-0" />
+              <span className="truncate">{CONTACT_INFO.email}</span>
+              <ArrowUpRight className="w-4 h-4 shrink-0" />
+            </a>
 
-                    {/* Right: Contact Info */}
-                    <div className="lg:col-span-3">
-                        <h4 className="text-xs font-mono uppercase tracking-[0.2em] text-white/40 font-bold mb-5">
-                            Get in Touch
-                        </h4>
-                        <div className="space-y-3 text-sm text-white/60">
-                            <a href="tel:+919566498072" className="block hover:text-white transition-colors">
-                                +91 95664 98072
-                            </a>
-                            <a
-                                href={CONTACT_INFO.gmailComposeUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="block hover:text-white transition-colors"
-                            >
-                                {CONTACT_INFO.email}
-                            </a>
-                            <p className="text-white/40">Tamil Nadu, India</p>
-                        </div>
+            <button
+              type="button"
+              onClick={handleCopyEmail}
+              className="inline-flex items-center justify-center gap-2 min-h-[44px] rounded-full border border-steel/35 bg-white/5 px-5 py-2.5 font-body text-sm font-semibold text-white hover:bg-white/10 transition-colors"
+            >
+              {copied ? (
+                <>
+                  <Check className="w-4 h-4 text-teal" />
+                  <span>Copied</span>
+                </>
+              ) : (
+                <>
+                  <Copy className="w-4 h-4 text-steel" />
+                  <span>Copy email</span>
+                </>
+              )}
+            </button>
+          </div>
+        </div>
 
-                        {/* CTA */}
-                        <a
-                            href={directWhatsAppUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 mt-6 px-5 py-2.5 rounded-full bg-crimson/15 hover:bg-crimson/25 border border-crimson/30 hover:border-crimson/60 text-crimson text-xs font-bold uppercase tracking-wider transition-all duration-300 group"
-                        >
-                            <span>Start a Project</span>
-                            <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                        </a>
-                    </div>
-                </div>
+        {/* Middle: Brand summary, Pages, Services, Contact */}
+        <div className="py-12 sm:py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 border-b border-steel/15">
+          {/* Brand Summary */}
+          <div className="lg:col-span-4 space-y-4">
+            <Link to="/" className="inline-block">
+              <img
+                src={logoImg}
+                alt="11 11 Digital Solutions"
+                className="h-9 w-auto object-contain"
+              />
+            </Link>
+            <p className="font-body text-sm sm:text-base text-steel/85 leading-relaxed max-w-sm">
+              Custom websites, targeted digital marketing, reels production, and video editing built for businesses that care about craft.
+            </p>
+            <p className="font-body text-xs text-steel/60">
+              {CONTACT_INFO.location}
+            </p>
+          </div>
 
-                {/* Bottom divider */}
-                <div className="h-[1px] bg-white/[0.06]" />
+          {/* Pages */}
+          <div className="lg:col-span-2 space-y-3">
+            <h3 className="font-heading text-xs font-bold uppercase tracking-widest text-steel/70">
+              Pages
+            </h3>
+            <ul className="space-y-1">
+              {MAIN_NAV_ITEMS.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    to={item.href}
+                    className="inline-flex items-center min-h-[44px] font-body text-sm text-white/90 hover:text-steel transition-colors"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-                {/* Bottom Bar: Copyright + Back to Top */}
-                <div className="py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-                    <p className="text-xs text-white/35 font-mono">
-                        © 2026 11 11 Digital Solutions. All rights reserved.
-                    </p>
+          {/* Services */}
+          <div className="lg:col-span-3 space-y-3">
+            <h3 className="font-heading text-xs font-bold uppercase tracking-widest text-steel/70">
+              Services
+            </h3>
+            <ul className="space-y-1">
+              {SERVICES_MEGA_MENU.map((service) => (
+                <li key={service.href}>
+                  <Link
+                    to={service.href}
+                    className="inline-flex items-center min-h-[44px] font-body text-sm text-white/90 hover:text-steel transition-colors"
+                  >
+                    {service.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-                    <button
-                        type="button"
-                        onClick={scrollToTop}
-                        className="group flex items-center gap-1.5 text-xs text-white/40 hover:text-white/70 transition-colors"
-                        aria-label="Back to top"
-                    >
-                        <span>Back to top</span>
-                        <ArrowUp className="w-3.5 h-3.5 group-hover:-translate-y-0.5 transition-transform" />
-                    </button>
-                </div>
-            </div>
-        </footer>
-    );
+          {/* Contact */}
+          <div className="lg:col-span-3 space-y-3">
+            <h3 className="font-heading text-xs font-bold uppercase tracking-widest text-steel/70">
+              Contact
+            </h3>
+            <ul className="space-y-1">
+              <li>
+                <a
+                  href={`tel:+${CONTACT_INFO.phoneRaw}`}
+                  className="inline-flex items-center gap-2.5 min-h-[44px] font-body text-sm text-white/90 hover:text-steel transition-colors"
+                >
+                  <Phone className="w-4 h-4 text-teal shrink-0" />
+                  <span>{CONTACT_INFO.phone}</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={CONTACT_INFO.whatsappInquiryUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2.5 min-h-[44px] font-body text-sm text-white/90 hover:text-steel transition-colors"
+                >
+                  <MessageCircle className="w-4 h-4 text-[#25D366] shrink-0" />
+                  <span>WhatsApp</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={CONTACT_INFO.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2.5 min-h-[44px] font-body text-sm text-white/90 hover:text-steel transition-colors"
+                >
+                  <Linkedin className="w-4 h-4 text-steel shrink-0" />
+                  <span>LinkedIn</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        {/* Giant Wordmark */}
+        <div
+          ref={wordmarkRef}
+          aria-hidden="true"
+          className="py-8 sm:py-10 overflow-hidden select-none"
+        >
+          <div className="flex justify-between items-center w-full font-heading font-extrabold text-[11vw] sm:text-[10.5vw] lg:text-[9.5vw] leading-none tracking-tighter">
+            {WORDMARK_LETTERS.map((char, idx) => (
+              <span
+                key={idx}
+                className="wordmark-letter inline-block text-teal hover:text-steel transition-colors duration-200 cursor-default"
+              >
+                {char === ' ' ? '\u00A0' : char}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        {/* Bottom Meta + Back to Top */}
+        <div className="pt-6 border-t border-steel/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-body text-steel/75">
+          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-4">
+            <span>© {new Date().getFullYear()} 11 11 Digital Solutions</span>
+            {istTime && (
+              <span className="inline-flex items-center gap-1.5 font-mono">
+                <span className="w-1.5 h-1.5 rounded-full bg-teal" />
+                {istTime}
+              </span>
+            )}
+            <button
+              type="button"
+              onClick={() => setStoredReducedMotion(!getStoredReducedMotion())}
+              aria-pressed={reducedMotion}
+              className="inline-flex items-center gap-1.5 rounded-full border border-steel/30 px-3 py-1 text-xs font-semibold text-steel hover:text-white hover:border-steel transition-colors"
+            >
+              Motion: {reducedMotion ? 'Reduced' : 'On'}
+            </button>
+          </div>
+
+          <button
+            type="button"
+            onClick={scrollToTop}
+            aria-label="Back to top"
+            className="inline-flex items-center gap-3 min-h-[44px] px-3 py-1.5 rounded-full hover:bg-white/5 transition-colors text-white"
+          >
+            <span className="text-xs font-semibold uppercase tracking-wider text-steel">
+              Back to top
+            </span>
+            <span className="relative w-10 h-10 flex items-center justify-center">
+              <svg className="w-10 h-10 -rotate-90" viewBox="0 0 44 44" aria-hidden="true">
+                <circle
+                  cx="22"
+                  cy="22"
+                  r={ringRadius}
+                  fill="none"
+                  stroke="currentColor"
+                  strokeOpacity="0.2"
+                  strokeWidth="2"
+                />
+                <circle
+                  cx="22"
+                  cy="22"
+                  r={ringRadius}
+                  fill="none"
+                  stroke="#507F91"
+                  strokeWidth="2"
+                  strokeDasharray={ringCircumference}
+                  strokeDashoffset={ringOffset}
+                  strokeLinecap="round"
+                />
+              </svg>
+              <ArrowUp className="w-4 h-4 absolute text-white" />
+            </span>
+          </button>
+        </div>
+      </div>
+    </footer>
+  );
 };
+
+export default Footer;

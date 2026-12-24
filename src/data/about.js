@@ -1,140 +1,78 @@
 export const ABOUT_DATA = {
-    hero: {
-        eyebrow: '|| The Studio',
-        headline: 'We build digital assets that outlast trends.',
-        accentWord: 'outlast',
-        subtext: 'Founded by Mohamed Asper, 11 11 Digital Solutions merges high-end artistic direction with performance engineering. We partner with ambitious brands worldwide to build websites, marketing systems, and cinematic video assets.',
+  hero: {
+    eyebrow: 'About 11 11',
+    title: 'Websites, marketing, and video from one team.',
+    intro:
+      'Founded by Mohamed Asper in Tamil Nadu, India, 11 11 Digital Solutions brings website development, digital marketing, reels production, and video editing together under one roof.',
+  },
+  story: {
+    eyebrow: 'Our Story',
+    heading: 'One team, four connected disciplines.',
+    paragraphs: [
+      'Most businesses have to coordinate separate freelancers or agencies for their website, social media reels, video editing, and ad campaigns. Things get lost in translation, and the brand feels fragmented.',
+      '11 11 Digital Solutions was built to solve that. From your website architecture to your short-form video and paid campaigns, everything is planned and produced together so your brand looks and sounds consistent everywhere.',
+    ],
+  },
+  values: [
+    {
+      word: 'Precision',
+      number: '01',
+      description:
+        'Clean code, clear typography, and deliberate layouts. Every element on the page has a job to do.',
+      bg: 'bg-cloud',
+      text: 'text-navy',
+      muted: 'text-navy/75',
     },
-    founder: {
-        name: 'Mohamed Asper',
-        role: 'Founder & Principal Engineer',
-        badge: 'FOUNDER & LEAD DEVELOPER',
-        established: '2026',
-        location: 'Tamil Nadu, India',
-        phone: '+91 95664 98072',
-        email: '1111digitalsolutions@gmail.com',
-        linkedin: 'https://www.linkedin.com/in/mohamed-asper-a-6a0657180/',
-        headline: "Every digital touchpoint should demand attention and command trust.",
-        quote: "When someone lands on your website or watches your reel, you have three seconds to prove your caliber. We make every millisecond count.",
-        letter: [
-            "When I founded 11 11 Digital Solutions in 2026, my objective was singular: to eliminate the bloated code, generic templates, and impersonal agency runarounds that hold visionary businesses back.",
-            "In this studio, every project is engineered with surgical precision. When you partner with 11 11, you don't get handed off to junior interns or account managers — you collaborate directly with me and our dedicated production craft.",
-            "Whether we are shipping sub-second web platforms, crafting viral vertical reels, or orchestrating high-ROAS acquisition funnels, our work is designed to outlast fleeting trends and deliver measurable enterprise growth.",
-        ],
-        commitments: [
-            {
-                title: 'Direct Partner Execution',
-                desc: 'Zero junior delegation. You work directly with the founder and lead engineer from day one.',
-            },
-            {
-                title: 'Sub-Second Performance',
-                desc: 'Handcrafted modern React architectures loading in under 0.8s with cinematic 60FPS motion.',
-            },
-            {
-                title: 'Measurable Enterprise Growth',
-                desc: 'Every design choice, ad funnel, and video cut is calculated to generate trust and drive conversions.',
-            },
-        ],
+    {
+      word: 'Passion',
+      number: '02',
+      description:
+        'We care deeply about the craft behind every website, reel, and edit—sweating the details that make a brand memorable.',
+      bg: 'bg-steel',
+      text: 'text-navy',
+      muted: 'text-navy/80',
     },
-    team: [
-        {
-            name: 'Mohamed Asper',
-            role: 'Founder & Lead Developer',
-            bio: 'Full-stack creative engineer with expertise in React, GSAP, and performance architecture.',
-            avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80',
-        },
-        {
-            name: 'Arjun Mehta',
-            role: 'Lead Art Director',
-            bio: 'Editorial designer specializing in typography systems and high-contrast digital interfaces.',
-            avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80',
-            isPlaceholder: true,
-        },
-        {
-            name: 'Priya Sharma',
-            role: 'Growth & Ads Strategist',
-            bio: 'Data analyst overseeing multi-channel ad spend, ROAS scaling, and conversion funnels.',
-            avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80',
-            isPlaceholder: true,
-        },
-        {
-            name: 'Rohan Nair',
-            role: 'Cinematographer & Post Lead',
-            bio: 'Director of photography and DaVinci colorist crafting viral short-form retention.',
-            avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80',
-            isPlaceholder: true,
-        },
+    {
+      word: 'Clarity',
+      number: '03',
+      description:
+        'Plain communication, transparent pricing, and straightforward timelines from kickoff to launch.',
+      bg: 'bg-teal',
+      text: 'text-white',
+      muted: 'text-white/85',
+    },
+    {
+      word: 'Commitment',
+      number: '04',
+      description:
+        'You work directly with the founder and production team, with dependable follow-through and post-launch support.',
+      bg: 'bg-navy',
+      text: 'text-white',
+      muted: 'text-steel',
+    },
+  ],
+  founder: {
+    eyebrow: 'Founder',
+    name: 'Mohamed Asper',
+    role: 'Founder & Creative Lead',
+    location: 'Tamil Nadu, India',
+    headline: 'Every digital touchpoint should earn trust.',
+    quote:
+      'When someone visits your website or watches your reel, they decide in seconds whether to stay. We make sure that first impression counts.',
+    letter: [
+      'When I started 11 11 Digital Solutions, my goal was simple: give growing businesses direct access to custom web development, thoughtful design, and in-house video production without agency bloat.',
+      'When you work with us, you communicate directly with me from day one—no handoffs, no confusion, and no generic templates.',
     ],
-    values: [
-        {
-            number: '01',
-            title: 'Surgical Precision',
-            tagline: 'Zero Clutter',
-            description: 'Every layout element, line of code, and animation curve exists for a measurable reason. If it does not build trust or drive action, it gets removed.',
-        },
-        {
-            number: '02',
-            title: 'Uncompromised Craft',
-            tagline: 'Awwwards Quality',
-            description: 'We do not build from standard templates. Each brand receives bespoke visual DNA, custom color grading, and tailored typography.',
-        },
-        {
-            number: '03',
-            title: 'Conversion Obsessed',
-            tagline: 'Aesthetics + Revenue',
-            description: 'A beautiful site that fails to generate inquiries is a failed project. We engineer speed, psychological hierarchy, and clear conversion paths into every screen.',
-        },
-        {
-            number: '04',
-            title: 'Radical Transparency',
-            tagline: 'Direct Access',
-            description: 'No account managers or bureaucratic ticketing systems. You collaborate directly with Mohamed Asper and the creative leads building your project.',
-        },
-    ],
-    timeline: [
-        {
-            year: '2026',
-            title: 'Genesis of 11 11',
-            description: 'Founded in 2026 by Mohamed Asper with a focus on custom, high-speed web architecture and zero generic templates.',
-            tag: 'Inception',
-        },
-        {
-            year: '2026',
-            title: 'Cinema 4K & Media',
-            description: 'Integrated Hollywood-grade DaVinci color grading, spatial sound design, and viral retention short-form video production.',
-            tag: 'Video & Media',
-        },
-        {
-            year: '2026',
-            title: 'Flagship Client Portals',
-            description: 'Engineered mission-critical digital platforms for healthcare, international export brands, and creative studios.',
-            tag: 'Client Proof',
-        },
-        {
-            year: '2026',
-            title: 'Performance Marketing',
-            description: 'Launched high-converting Meta and Google ad architectures with automated retargeting loops driving predictable ROI.',
-            tag: 'Growth Systems',
-        },
-        {
-            year: '2026+',
-            title: 'The Flagship Era',
-            description: 'Operating as Tamil Nadu’s premier digital solutions powerhouse, engineering Awwwards-standard digital experiences.',
-            tag: 'Today & Beyond',
-        },
-    ],
-    tools: [
-        'React',
-        'TypeScript',
-        'Vite',
-        'Tailwind CSS',
-        'GSAP 3',
-        'Figma',
-        'Three.js',
-        'Premiere Pro',
-        'After Effects',
-        'DaVinci Resolve',
-        'Photoshop',
-        'Lenis Scroll',
-    ],
+  },
+  tools: [
+    'React',
+    'Vite',
+    'Tailwind CSS',
+    'GSAP',
+    'Framer Motion',
+    'Figma',
+    'DaVinci Resolve',
+    'Meta Ads',
+    'Google Ads',
+  ],
 };

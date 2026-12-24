@@ -1,158 +1,183 @@
-import React, { useRef, useEffect } from 'react'
-import { gsap } from '@/lib/gsap'
-import { Search, PenTool, Code2, Rocket } from 'lucide-react'
-import { WordStream } from '@/components/motion/WordStream'
+import React, { useEffect, useRef } from 'react';
+import { gsap } from '@/lib/gsap';
+import { useReducedMotion } from '@/hooks/useReducedMotion';
+import discoverSvg from '@/assets/process/discover.svg';
+import designSvg from '@/assets/process/design.svg';
+import buildSvg from '@/assets/process/build.svg';
+import launchSvg from '@/assets/process/launch.svg';
+
+const STEPS = [
+  {
+    number: '01',
+    title: 'Discover',
+    description:
+      'We learn your business, audience, and goals so every design and technical decision has a clear purpose.',
+    icon: discoverSvg,
+  },
+  {
+    number: '02',
+    title: 'Design',
+    description:
+      'We craft the visual system, layout hierarchy, and motion direction tailored to your brand.',
+    icon: designSvg,
+  },
+  {
+    number: '03',
+    title: 'Build',
+    description:
+      'We engineer responsive, accessible code and produce cohesive video and marketing assets.',
+    icon: buildSvg,
+  },
+  {
+    number: '04',
+    title: 'Launch',
+    description:
+      'We test across devices, deploy cleanly, and support you as your business grows.',
+    icon: launchSvg,
+  },
+];
 
 export const ProcessSection = () => {
-  const containerRef = useRef(null)
-  const lineRef = useRef(null)
-
-  const steps = [
-    {
-      num: '01',
-      title: 'Discovery & Goal Alignment',
-      desc: 'We hop on a direct call, understand your exact business goals, and map out a clear plan tailored to your audience and industry.',
-      duration: '48 Hours',
-      icon: Search,
-      deliverable: 'Clear Roadmap & Scope'
-    },
-    {
-      num: '02',
-      title: 'Custom UI & Visual Design',
-      desc: 'Zero generic templates. We craft a bespoke, modern design in Figma for you to preview, test, and approve before a single line of code is written.',
-      duration: 'Day 02 - 03',
-      icon: PenTool,
-      deliverable: 'Interactive Figma Preview'
-    },
-    {
-      num: '03',
-      title: 'Fast Development & Media',
-      desc: 'We build your platform with lightning-fast code, write clear persuasive copy, and produce cinema-grade 4K videos ready to grab attention.',
-      duration: 'Day 04 - 05',
-      icon: Code2,
-      deliverable: 'High-Speed Site & 4K Media'
-    },
-    {
-      num: '04',
-      title: 'Launch & Direct Support',
-      desc: 'We handle your live domain setup, WhatsApp integration, and SEO indexation, backed by ongoing direct support with zero runarounds.',
-      duration: 'Day 07 Launch',
-      icon: Rocket,
-      deliverable: 'Live Website & Direct Support'
-    },
-  ]
+  const sectionRef = useRef(null);
+  const pathRef = useRef(null);
+  const reducedMotion = useReducedMotion();
 
   useEffect(() => {
+    if (reducedMotion || !sectionRef.current) return;
+
     const ctx = gsap.context(() => {
-      if (lineRef.current) {
-        gsap.fromTo(
-          lineRef.current,
-          { strokeDashoffset: 1400 },
-          {
-            strokeDashoffset: 0,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: containerRef.current,
-              start: 'top 70%',
-              end: 'bottom 80%',
-              scrub: true,
-            },
-          }
-        )
+      if (pathRef.current) {
+        const length = pathRef.current.getTotalLength();
+        gsap.set(pathRef.current, {
+          strokeDasharray: length,
+          strokeDashoffset: length,
+        });
+
+        gsap.to(pathRef.current, {
+          strokeDashoffset: 0,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 65%',
+            end: 'bottom 75%',
+            scrub: 0.6,
+          },
+        });
       }
-    }, containerRef)
-    return () => ctx.revert()
-  }, [])
+
+      const cards = sectionRef.current.querySelectorAll('.process-card');
+      cards.forEach((card, idx) => {
+        const fromX = idx % 2 === 0 ? -24 : 24;
+        gsap.from(card, {
+          x: fromX,
+          opacity: 0,
+          duration: 0.6,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: card,
+            start: 'top 85%',
+            once: true,
+          },
+        });
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, [reducedMotion]);
 
   return (
     <section
-      ref={containerRef}
-      className="py-24 sm:py-36 bg-gradient-to-b from-[#F5EFEB] via-white to-[#F5EFEB] relative border-b border-black/[0.06] overflow-hidden"
+      ref={sectionRef}
+      data-theme="light"
+      className="py-20 sm:py-28 bg-surface relative overflow-hidden border-b border-navy/10"
     >
-      {/* Subtle Ambient Radial Lighting */}
-      <div className="pointer-events-none absolute -top-40 right-10 w-[600px] h-[600px] rounded-full bg-crimson/[0.04] blur-[150px]" />
-      <div className="pointer-events-none absolute -bottom-40 left-10 w-[500px] h-[500px] rounded-full bg-crimson/[0.03] blur-[140px]" />
-
-      <div className="w-full max-w-[1720px] mx-auto px-6 sm:px-10 lg:px-16 relative z-10">
-        <div className="text-center max-w-3xl mx-auto mb-20">
-          <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-crimson/[0.08] border border-crimson/25 shadow-sm mb-4">
-            <span className="w-2 h-2 rounded-full bg-crimson animate-pulse" />
-            <span className="text-xs sm:text-sm font-mono font-bold tracking-[0.2em] text-crimson uppercase">
-              // EXECUTION FRAMEWORK
-            </span>
-          </div>
-          <WordStream
-            as="h2"
-            className="text-3xl sm:text-5xl font-display font-extrabold tracking-tight mb-4 text-[#2F4156]"
-          >
-            From concept to launch, <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#7BA3B8] via-[#C8D9E6] to-[#7BA3B8] font-display font-extrabold">made seamless</span>.
-          </WordStream>
-          <WordStream
-            as="p"
-            className="text-[#4A6678] text-base sm:text-lg leading-relaxed max-w-2xl mx-auto"
-          >
-            A simple, transparent 4-step workflow from our first call to your live website and growth.
-          </WordStream>
+      <div className="max-w-5xl mx-auto px-5 sm:px-8 lg:px-12 relative">
+        <div className="text-center max-w-2xl mx-auto mb-14 sm:mb-20">
+          <span className="inline-flex items-center gap-2 rounded-full border border-steel/50 bg-cloud px-4 py-1.5 font-body text-xs font-semibold uppercase tracking-[0.18em] text-teal mb-4">
+            <span className="h-1.5 w-1.5 rounded-full bg-teal" />
+            How We Work
+          </span>
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-navy tracking-tight">
+            From idea to launch, step by step.
+          </h2>
         </div>
 
-        {/* Steps Grid: 4 Dark Rose Luxury Tiles */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
-          {steps.map((step) => {
-            const Icon = step.icon
+        <div className="relative">
+          {/* Mobile straight vertical line */}
+          <div
+            aria-hidden="true"
+            className="md:hidden absolute left-5 top-4 bottom-4 w-0.5 bg-steel/40"
+          />
 
-            return (
-              <div
-                key={step.num}
-                className="rounded-[28px] bg-gradient-to-br from-[#243447] via-[#2F4156] to-[#1A2635] border border-crimson/25 p-7 sm:p-8 flex flex-col justify-between shadow-[0_20px_50px_rgba(47,65,86,0.35)] hover:shadow-[0_24px_60px_rgba(86,124,141,0.25)] hover:border-crimson/50 hover:scale-[1.02] transition-all duration-300 group relative overflow-hidden"
-              >
-                {/* Internal Subtle Ambient Crimson Hover Glow */}
-                <div className="pointer-events-none absolute -top-16 -right-16 w-36 h-36 rounded-full bg-crimson/[0.18] blur-[60px]" />
+          {/* Desktop flowing ribbon SVG path */}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 120 800"
+            preserveAspectRatio="none"
+            className="hidden md:block absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-28 h-full pointer-events-none"
+          >
+            <path
+              d="M60 0 C105 130, 15 260, 60 400 C105 540, 15 670, 60 800"
+              fill="none"
+              stroke="#A8C4DB"
+              strokeOpacity="0.35"
+              strokeWidth="3"
+            />
+            <path
+              ref={pathRef}
+              d="M60 0 C105 130, 15 260, 60 400 C105 540, 15 670, 60 800"
+              fill="none"
+              stroke="#507F91"
+              strokeWidth="3"
+              strokeLinecap="round"
+            />
+          </svg>
 
-                {/* Top Accent Strip on Hover */}
-                <div className="absolute top-0 left-8 right-8 h-[2px] bg-gradient-to-r from-[#7BA3B8] via-[#C8D9E6] to-[#7BA3B8] opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-full" />
-
-                <div>
-                  {/* Top Bar: Number & Icon */}
-                  <div className="flex items-center justify-between mb-8">
-                    <span className="font-mono text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#7BA3B8] to-[#C8D9E6]">
-                      {step.num}
-                    </span>
-                    <div className="p-3 rounded-2xl bg-crimson/20 border border-crimson/35 text-[#C8D9E6] group-hover:scale-110 group-hover:bg-crimson group-hover:text-white transition-all duration-300 shadow-sm">
-                      <Icon className="w-5 h-5" />
-                    </div>
+          <div className="space-y-8 sm:space-y-12">
+            {STEPS.map((step, idx) => {
+              const isLeft = idx % 2 === 0;
+              return (
+                <div
+                  key={step.number}
+                  className={`relative flex items-center md:justify-between ${
+                    isLeft ? 'md:flex-row' : 'md:flex-row-reverse'
+                  }`}
+                >
+                  {/* Node */}
+                  <div className="absolute left-5 md:left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-navy text-white border-4 border-surface shadow-md flex items-center justify-center font-heading text-xs font-bold z-10">
+                    {step.number}
                   </div>
 
-                  {/* Title */}
-                  <WordStream
-                    as="h3"
-                    className="text-xl font-display font-extrabold text-white mb-3 leading-snug group-hover:text-[#C8D9E6] transition-colors tracking-tight"
+                  {/* Card */}
+                  <div
+                    className={`process-card ml-14 md:ml-0 w-full md:w-[43%] rounded-3xl border border-navy/10 bg-cloud/70 p-6 sm:p-7 shadow-sm`}
                   >
-                    {step.title}
-                  </WordStream>
+                    <div className="flex items-center gap-3 mb-3">
+                      <img
+                        src={step.icon}
+                        alt=""
+                        aria-hidden="true"
+                        loading="lazy"
+                        className="w-8 h-8 object-contain"
+                      />
+                      <h3 className="font-heading text-xl sm:text-2xl font-bold text-navy">
+                        {step.title}
+                      </h3>
+                    </div>
+                    <p className="font-body text-sm sm:text-base text-navy/80 leading-relaxed">
+                      {step.description}
+                    </p>
+                  </div>
 
-                  {/* Description */}
-                  <WordStream
-                    as="p"
-                    className="text-sm text-white/75 leading-relaxed mb-6 font-normal"
-                  >
-                    {step.desc}
-                  </WordStream>
+                  <div className="hidden md:block md:w-[43%]" />
                 </div>
-
-                {/* Bottom Deliverable Bar */}
-                <div className="pt-6 border-t border-white/10">
-                  <span className="text-[11px] font-mono font-bold text-[#8FB3C9] uppercase tracking-wider block mb-1">
-                    Deliverable
-                  </span>
-                  <p className="text-xs font-bold text-white">
-                    {step.deliverable}
-                  </p>
-                </div>
-              </div>
-            )
-          })}
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>
-  )
-}
+  );
+};
+
+export default ProcessSection;

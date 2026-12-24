@@ -12,6 +12,14 @@ export default defineConfig({
     },
     build: {
         sourcemap: false,
+        rollupOptions: {
+            output: {
+                manualChunks: {
+                    gsap: ['gsap'],
+                    'framer-motion': ['framer-motion'],
+                },
+            },
+        },
     },
     server: {
         port: 3000,

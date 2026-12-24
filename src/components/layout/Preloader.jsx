@@ -1,100 +1,267 @@
-import React, { useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useEffect, useRef, useState } from 'react';
+import { motion } from 'framer-motion';
 import logoImg from '@/assets/logo-dark-bg.png';
+import { useReducedMotion } from '@/hooks/useReducedMotion';
 
-export const Preloader = ({ onComplete }) => {
-  const [isFinished, setIsFinished] = useState(false);
-  const [phase, setPhase] = useState('line-expanding'); // 'line-expanding' -> 'opening' -> 'glowing'
+const SESSION_KEY = '1111_preloader_seen';
+
+export const Preloader = ({ onComplete, onExitStart }) => {
+  const prefersReducedMotion = useReducedMotion();
+  const [phase, setPhase] = useState('drawing'); // 'drawing' -> 'logo' -> 'exiting' -> 'done'
+  const [clockText, setClockText] = useState('00:00');
+  const [progress, setProgress] = useState(0);
+
+  const onCompleteRef = useRef(onComplete);
+  const onExitStartRef = useRef(onExitStart);
+  const completedRef = useRef(false);
+  const exitStartedRef = useRef(false);
+
+  onCompleteRef.current = onComplete;
+  onExitStartRef.current = onExitStart;
+
+  const finishOnce = () => {
+    if (completedRef.current) return;
+    completedRef.current = true;
+    document.body.style.overflow = '';
+    try {
+      sessionStorage.setItem(SESSION_KEY, '1');
+    } catch {
+      // Ignore storage errors in restricted contexts
+    }
+    onCompleteRef.current?.();
+  };
+
+  const triggerExitOnce = () => {
+    if (exitStartedRef.current) return;
+    exitStartedRef.current = true;
+    setPhase('exiting');
+    window.dispatchEvent(new CustomEvent('1111:preloader-exit'));
+    onExitStartRef.current?.();
+  };
 
   useEffect(() => {
-    // 0.0s - 1.0s: laser line expands across the center
-    const t1 = setTimeout(() => {
-      setPhase('opening'); // 1.0s: line opens the logo vertically
-    }, 1000);
+    // Check sessionStorage once per session
+    let alreadySeen = false;
+    try {
+      alreadySeen = sessionStorage.getItem(SESSION_KEY) === '1';
+    } catch {
+      alreadySeen = false;
+    }
 
-    // 2.3s: logo is fully open with ambient crimson bloom
-    const t2 = setTimeout(() => {
-      setPhase('glowing');
-    }, 2300);
+    if (alreadySeen) {
+      triggerExitOnce();
+      finishOnce();
+      return;
+    }
 
-    // 3.4s: curtain wipe slides smoothly up
-    const t3 = setTimeout(() => {
-      setIsFinished(true);
-    }, 3400);
+    // Lock scrolling while preloader runs
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
 
-    // 4.0s: complete and transition to home page
-    const t4 = setTimeout(() => {
-      onComplete();
-    }, 4000);
+    if (prefersReducedMotion) {
+      setClockText('11:11');
+      setProgress(100);
+      const tReduced = setTimeout(() => {
+        triggerExitOnce();
+        finishOnce();
+      }, 350);
+      return () => {
+        clearTimeout(tReduced);
+        document.body.style.overflow = prevOverflow;
+      };
+    }
+
+    // Animate counter 00:00 -> 11:11 and progress bar over 1.55s
+    const startTime = performance.now();
+    const countDuration = 1550;
+    let rafId = null;
+
+    const tick = (now) => {
+      const elapsed = now - startTime;
+      const t = Math.min(1, elapsed / countDuration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      const mins = Math.round(eased * 11);
+      const secs = Math.round(eased * 11);
+      setClockText(`${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`);
+      setProgress(Math.round(eased * 100));
+      if (t < 1) {
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+    rafId = requestAnimationFrame(tick);
+
+    // Sequence under 2.4s:
+    // 0.00s - 0.85s: SVG ribbons draw & leaves slide in
+    // 0.85s: Logo clip-path wipe & decorative SVG fade
+    // 1.70s: Curved vertical panels lift one after another (hero starts)
+    // 2.35s: Complete
+    const tLogo = setTimeout(() => setPhase('logo'), 850);
+    const tExit = setTimeout(() => triggerExitOnce(), 1700);
+    const tDone = setTimeout(() => {
+      setPhase('done');
+      finishOnce();
+    }, 2350);
+
+    // Hard timeout of 3 seconds
+    const tHard = setTimeout(() => {
+      triggerExitOnce();
+      setPhase('done');
+      finishOnce();
+    }, 3000);
 
     return () => {
-      clearTimeout(t1);
-      clearTimeout(t2);
-      clearTimeout(t3);
-      clearTimeout(t4);
+      if (rafId) cancelAnimationFrame(rafId);
+      clearTimeout(tLogo);
+      clearTimeout(tExit);
+      clearTimeout(tDone);
+      clearTimeout(tHard);
+      document.body.style.overflow = prevOverflow;
     };
-  }, [onComplete]);
+  }, [prefersReducedMotion]);
+
+  if (phase === 'done') return null;
+
+  const isExiting = phase === 'exiting';
+  const showLogo = phase === 'logo' || isExiting;
+
+  // Reduced motion: short logo fade only
+  if (prefersReducedMotion) {
+    return (
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: 0.25 }}
+        className="fixed inset-0 z-[10000] bg-midnight flex items-center justify-center select-none"
+      >
+        <img
+          src={logoImg}
+          alt="11 11 Digital Solutions"
+          className="w-auto h-16 sm:h-20 object-contain"
+        />
+      </motion.div>
+    );
+  }
 
   return (
-    <AnimatePresence>
-      {!isFinished && (
-        <motion.div
-          initial={{ y: 0 }}
-          exit={{
-            y: '-100%',
-            transition: { duration: 0.6, ease: [0.77, 0, 0.175, 1] },
-          }}
-          className="fixed inset-0 z-[10000] bg-[#101924] flex items-center justify-center select-none overflow-hidden text-white"
-        >
-          {/* Volumetric Radial Ambient Sky Blue & Teal Glowing Nebula */}
-          <div
-            className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] rounded-full bg-[#567C8D]/20 blur-[170px]"
-            aria-hidden="true"
+    <div
+      aria-hidden="true"
+      className="fixed inset-0 z-[10000] pointer-events-auto select-none overflow-hidden flex items-center justify-center"
+    >
+      {/* 4 Curved Vertical Exit Panels */}
+      <div className="absolute inset-0 grid grid-cols-4 pointer-events-none">
+        {[0, 1, 2, 3].map((idx) => (
+          <motion.div
+            key={idx}
+            initial={{ y: '0%', borderBottomLeftRadius: '0px', borderBottomRightRadius: '0px' }}
+            animate={
+              isExiting
+                ? {
+                    y: '-105%',
+                    borderBottomLeftRadius: '48px',
+                    borderBottomRightRadius: '48px',
+                  }
+                : { y: '0%' }
+            }
+            transition={{
+              duration: 0.62,
+              delay: isExiting ? idx * 0.065 : 0,
+              ease: [0.76, 0, 0.24, 1],
+            }}
+            className="h-full w-full bg-midnight will-change-transform"
           />
+        ))}
+      </div>
 
-          {/* Line Opens the Logo Stage */}
-          <div className="relative flex items-center justify-center w-[280px] sm:w-[420px] md:w-[500px]">
-            {/* High-Resolution Brand Logo with clipPath vertical reveal from center */}
-            <motion.div
-              initial={{ clipPath: 'inset(50% 0 50% 0)' }}
-              animate={{
-                clipPath: phase === 'line-expanding' ? 'inset(50% 0 50% 0)' : 'inset(0% 0 0% 0)',
-                scale: phase === 'glowing' ? 1.03 : 1,
-              }}
-              transition={{
-                clipPath: { duration: 1.3, ease: [0.7, 0, 0.2, 1] },
-                scale: { duration: 1.0, ease: 'easeOut' },
-              }}
-              className="relative z-10 w-full flex items-center justify-center"
-            >
-              <img
-                src={logoImg}
-                alt="11 11 Digital Solutions"
-                className="w-auto h-20 sm:h-24 md:h-28 object-contain drop-shadow-[0_0_35px_rgba(200,217,230,0.45)]"
-              />
-            </motion.div>
+      {/* Center Stage (fades out as panels lift) */}
+      <motion.div
+        animate={{ opacity: isExiting ? 0 : 1, y: isExiting ? -20 : 0 }}
+        transition={{ duration: 0.28, ease: 'easeOut' }}
+        className="relative z-10 flex flex-col items-center justify-center px-6 w-full max-w-[460px]"
+      >
+        {/* Decorative SVG Ribbons + Leaves (fade out as official logo appears) */}
+        <div className="relative w-full h-32 sm:h-36 flex items-center justify-center">
+          <motion.svg
+            viewBox="0 0 220 120"
+            fill="none"
+            className="absolute w-44 sm:w-52 h-auto"
+            animate={{ opacity: showLogo ? 0 : 1, scale: showLogo ? 0.92 : 1 }}
+            transition={{ duration: 0.35, ease: 'easeOut' }}
+          >
+            {/* Left flowing vertical ribbon */}
+            <motion.path
+              d="M88 102 C 88 72, 106 72, 106 36 C 106 20, 96 18, 90 22 C 92 26, 96 46, 80 68 C 72 80, 76 102, 88 102 Z"
+              stroke="#507F91"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              fill="rgba(80, 127, 145, 0.16)"
+              initial={{ pathLength: 0, opacity: 0 }}
+              animate={{ pathLength: 1, opacity: 1 }}
+              transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+            />
+            {/* Right flowing vertical ribbon */}
+            <motion.path
+              d="M114 102 C 114 72, 132 72, 132 36 C 132 20, 122 18, 116 22 C 118 26, 122 46, 106 68 C 98 80, 102 102, 114 102 Z"
+              stroke="#A8C4DB"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              fill="rgba(168, 196, 219, 0.16)"
+              initial={{ pathLength: 0, opacity: 0 }}
+              animate={{ pathLength: 1, opacity: 1 }}
+              transition={{ duration: 0.75, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+            />
+            {/* Left leaf sliding in */}
+            <motion.path
+              d="M46 60 C 58 52, 72 55, 82 60 C 72 65, 58 68, 46 60 Z"
+              fill="#507F91"
+              initial={{ x: -34, opacity: 0 }}
+              animate={{ x: 0, opacity: 0.9 }}
+              transition={{ duration: 0.55, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
+            />
+            {/* Right leaf sliding in */}
+            <motion.path
+              d="M174 60 C 162 52, 148 55, 138 60 C 148 65, 162 68, 174 60 Z"
+              fill="#A8C4DB"
+              initial={{ x: 34, opacity: 0 }}
+              animate={{ x: 0, opacity: 0.9 }}
+              transition={{ duration: 0.55, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
+            />
+          </motion.svg>
 
-            {/* Glowing Laser Light Line that expands then opens and fades */}
-            <motion.div
-              initial={{ scaleX: 0, opacity: 1 }}
-              animate={{
-                scaleX: phase === 'line-expanding' ? 1 : 1,
-                opacity: phase === 'opening' || phase === 'glowing' ? 0 : 1,
-              }}
-              transition={{
-                scaleX: { duration: 1.0, ease: [0.7, 0, 0.2, 1] },
-                opacity: { duration: 0.6, delay: 0.2, ease: 'easeInOut' },
-              }}
-              className="absolute left-[-15%] right-[-15%] top-1/2 -translate-y-1/2 h-[2.5px] z-20 pointer-events-none"
-              style={{
-                background: 'linear-gradient(90deg, transparent, #FFFFFF, #C8D9E6, #567C8D, transparent)',
-                boxShadow: '0 0 18px #C8D9E6, 0 0 35px #567C8D',
-              }}
+          {/* Official Logo Reveal with Clip-Path Wipe */}
+          <motion.div
+            initial={{ clipPath: 'inset(0 100% 0 0)', opacity: 0 }}
+            animate={
+              showLogo
+                ? { clipPath: 'inset(0 0% 0 0)', opacity: 1 }
+                : { clipPath: 'inset(0 100% 0 0)', opacity: 0 }
+            }
+            transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+            className="relative z-10 flex items-center justify-center"
+          >
+            <img
+              src={logoImg}
+              alt="11 11 Digital Solutions"
+              className="w-auto h-16 sm:h-20 md:h-24 object-contain"
+            />
+          </motion.div>
+        </div>
+
+        {/* Thin Progress Line + 00:00 -> 11:11 Counter */}
+        <div className="w-full max-w-[260px] sm:max-w-[320px] mt-6">
+          <div className="h-[2px] w-full bg-white/10 rounded-full overflow-hidden">
+            <div
+              className="h-full bg-gradient-to-r from-teal via-steel to-white transition-all duration-75"
+              style={{ width: `${progress}%` }}
             />
           </div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+          <div className="flex items-center justify-between mt-2.5 text-[11px] font-mono tracking-[0.2em] text-steel/80">
+            <span>INITIALIZING</span>
+            <span className="text-white font-bold">{clockText}</span>
+          </div>
+        </div>
+      </motion.div>
+    </div>
   );
 };
 

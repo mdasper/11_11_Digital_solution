@@ -61,7 +61,7 @@ const AuroraShaderMaterial = {
       float n2 = snoise(uv * 3.0 - vec2(time * 0.2, time * 0.4));
       float combined = n1 * 0.6 + n2 * 0.4;
 
-      // Luxury Palette: Beige (#F5EFEB), Sky Blue (#C8D9E6), Teal (#567C8D)
+      // Luxury Palette: Beige (#F0F5F8), Sky Blue (#A8C4DB), Teal (#507F91)
       vec3 colorBase = vec3(0.961, 0.937, 0.922);
       vec3 colorSky = vec3(0.784, 0.851, 0.902);
       vec3 colorTeal = vec3(0.337, 0.486, 0.553);
@@ -116,7 +116,7 @@ export const HeroAuroraCanvas = () => {
     // CSS Fallback for mobile/tablet/low-power
     return (
       <div
-        className="absolute inset-0 bg-gradient-to-br from-[#F5EFEB] via-[#FFF0F4] to-[#C8D9E6]/60 opacity-80 pointer-events-none"
+        className="absolute inset-0 bg-gradient-to-br from-[#F0F5F8] via-[#FFF0F4] to-[#A8C4DB]/60 opacity-80 pointer-events-none"
         aria-hidden="true"
       />
     )

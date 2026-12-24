@@ -18,6 +18,7 @@ export function useLenis() {
             touchMultiplier: 1.5,
         });
         lenisRef.current = lenis;
+        window.__lenis = lenis;
         // Sync Lenis with GSAP ScrollTrigger
         lenis.on('scroll', ScrollTrigger.update);
         const tickerCallback = (time) => {
@@ -29,6 +30,9 @@ export function useLenis() {
             gsap.ticker.remove(tickerCallback);
             lenis.destroy();
             lenisRef.current = null;
+            if (window.__lenis === lenis) {
+                delete window.__lenis;
+            }
         };
     }, []);
     return lenisRef;

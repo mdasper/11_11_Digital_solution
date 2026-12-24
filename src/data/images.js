@@ -11,7 +11,7 @@ import snapitImg from '@/assets/projects/snapit-studio.svg';
 export const IMAGES = {
     hero: {
         darkWorkspace: jbImg,
-        alt: 'Dark minimalist creative workspace with laptop and ambient crimson backlight',
+        alt: 'Dark minimalist creative workspace with laptop and ambient teal backlight',
     },
     manifesto: [
         {

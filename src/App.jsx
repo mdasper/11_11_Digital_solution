@@ -1,4 +1,4 @@
-import React, { Suspense, lazy } from 'react';
+import React, { lazy } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import { RootLayout } from '@/components/layout/RootLayout';
@@ -15,31 +15,25 @@ const CaseStudy = lazy(() => import('@/pages/CaseStudy'));
 const Pricing = lazy(() => import('@/pages/Pricing'));
 const Contact = lazy(() => import('@/pages/Contact'));
 const NotFound = lazy(() => import('@/pages/NotFound'));
-// Clean Luxury Loading fallback for code splitting (instant zero-flash dark placeholder)
-const PageLoader = () => (
-  <div className="min-h-screen bg-[#101924]" />
-);
 export const App = () => {
     return (<HelmetProvider>
       <BrowserRouter>
-        <Suspense fallback={<PageLoader />}>
-          <Routes>
-            <Route path="/" element={<RootLayout />}>
-              <Route index element={<Home />}/>
-              <Route path="about" element={<About />}/>
-              <Route path="services" element={<Services />}/>
-              <Route path="services/websites" element={<Websites />}/>
-              <Route path="services/marketing" element={<Marketing />}/>
-              <Route path="services/reels" element={<Reels />}/>
-              <Route path="services/editing" element={<Editing />}/>
-              <Route path="work" element={<Work />}/>
-              <Route path="work/:slug" element={<CaseStudy />}/>
-              <Route path="pricing" element={<Pricing />}/>
-              <Route path="contact" element={<Contact />}/>
-              <Route path="*" element={<NotFound />}/>
-            </Route>
-          </Routes>
-        </Suspense>
+        <Routes>
+          <Route path="/" element={<RootLayout />}>
+            <Route index element={<Home />}/>
+            <Route path="about" element={<About />}/>
+            <Route path="services" element={<Services />}/>
+            <Route path="services/websites" element={<Websites />}/>
+            <Route path="services/marketing" element={<Marketing />}/>
+            <Route path="services/reels" element={<Reels />}/>
+            <Route path="services/editing" element={<Editing />}/>
+            <Route path="work" element={<Work />}/>
+            <Route path="work/:slug" element={<CaseStudy />}/>
+            <Route path="pricing" element={<Pricing />}/>
+            <Route path="contact" element={<Contact />}/>
+            <Route path="*" element={<NotFound />}/>
+          </Route>
+        </Routes>
       </BrowserRouter>
     </HelmetProvider>);
 };

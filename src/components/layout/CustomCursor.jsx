@@ -60,7 +60,7 @@ export const CustomCursor = () => {
         return null;
     return (<div className="pointer-events-none fixed inset-0 z-[9999] select-none">
       {/* Center 8px Crimson Dot */}
-      <motion.div className="fixed top-0 left-0 w-2 h-2 rounded-full bg-crimson -translate-x-1/2 -translate-y-1/2" style={{
+      <motion.div className="fixed top-0 left-0 w-2 h-2 rounded-full bg-teal -translate-x-1/2 -translate-y-1/2" style={{
             x: mouseX,
             y: mouseY,
             opacity: cursorText ? 0 : 1,
@@ -72,8 +72,8 @@ export const CustomCursor = () => {
             y: ringY,
             width: cursorText ? 80 : isPointer ? 56 : 36,
             height: cursorText ? 80 : isPointer ? 56 : 36,
-            backgroundColor: cursorText ? '#567C8D' : isPointer ? 'rgba(86, 124, 141, 0.15)' : 'transparent',
-            border: cursorText ? 'none' : '1.5px solid rgba(86, 124, 141, 0.5)',
+            backgroundColor: cursorText ? '#507F91' : isPointer ? 'rgba(80, 127, 145, 0.15)' : 'transparent',
+            border: cursorText ? 'none' : '1.5px solid rgba(80, 127, 145, 0.5)',
             backdropFilter: cursorText ? 'blur(4px)' : 'none',
         }}>
         {cursorText && (<span className="text-[11px] font-bold uppercase tracking-wider text-white">
