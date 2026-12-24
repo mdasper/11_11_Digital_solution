@@ -24,7 +24,7 @@ export function WebsiteExamples() {
             >
               <div className="aspect-[16/10] bg-midnight overflow-hidden">
                 <img
-                  src={project.image}
+                  src={project.featuredImage || project.mockupImage || project.image}
                   alt={project.title}
                   loading="lazy"
                   className="w-full h-full object-cover"

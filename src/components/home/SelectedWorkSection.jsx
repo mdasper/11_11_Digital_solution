@@ -153,7 +153,7 @@ export default function SelectedWorkSection() {
                   </div>
                   <div className="aspect-[16/10] w-full overflow-hidden bg-midnight">
                     <img
-                      src={project.image}
+                      src={project.featuredImage || project.mockupImage || project.image}
                       alt={project.title}
                       loading="lazy"
                       onLoad={() => ScrollTrigger.refresh()}

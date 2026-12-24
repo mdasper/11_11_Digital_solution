@@ -81,7 +81,7 @@ const CaseStudy = () => {
               <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
             </div>
             <img
-              src={project.image}
+              src={project.featuredImage || project.mockupImage || project.image}
               alt={project.title}
               className="w-full aspect-[16/9] object-cover"
             />

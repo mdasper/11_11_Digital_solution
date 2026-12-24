@@ -120,7 +120,7 @@ const Work = () => {
                 >
                   <Link to={`/work/${project.slug}`} className="block aspect-[16/10] bg-midnight overflow-hidden group">
                     <img
-                      src={project.image}
+                      src={project.featuredImage || project.mockupImage || project.image}
                       alt={project.title}
                       loading="lazy"
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
@@ -177,7 +177,7 @@ const Work = () => {
                 >
                   <div className="flex items-center gap-4">
                     <img
-                      src={project.image}
+                      src={project.featuredImage || project.mockupImage || project.image}
                       alt={project.title}
                       loading="lazy"
                       className="md:hidden w-16 h-12 rounded-lg object-cover shrink-0 border border-navy/10"
@@ -207,7 +207,7 @@ const Work = () => {
                   className="hidden md:block pointer-events-none fixed top-0 left-0 z-50 w-72 rounded-2xl overflow-hidden border border-navy/15 bg-midnight shadow-2xl transition-opacity duration-150"
                 >
                   <img
-                    src={hoveredProject.image}
+                    src={hoveredProject.featuredImage || hoveredProject.mockupImage || hoveredProject.image}
                     alt=""
                     className="w-full aspect-[16/10] object-cover"
                   />

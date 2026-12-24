@@ -145,7 +145,10 @@ export const HeroSection = () => {
         aria-hidden="true"
         className="pointer-events-none select-none absolute inset-0 flex items-center justify-center overflow-hidden"
       >
-        <span className="font-display font-extrabold text-[38vw] sm:text-[28vw] leading-none tracking-tighter text-navy/[0.035]">
+        <span
+          className="font-display font-extrabold text-[38vw] sm:text-[28vw] leading-none tracking-tighter text-navy"
+          style={{ opacity: 0.04 }}
+        >
           11 11
         </span>
       </div>
