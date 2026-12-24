@@ -10,8 +10,8 @@ import jbLogo from '@/assets/projects/client-jb-healthcare.png';
 import highlandLogo from '@/assets/projects/client-highland-origin.png';
 import fazilLogo from '@/assets/projects/client-fazil-garments.png';
 import snapitLogo from '@/assets/projects/client-snapit-studio.png';
-import alfathMockup from '@/assets/projects/alfath-online-academy.svg';
-import alfathDetail from '@/assets/projects/alfath-online-academy-detail.svg';
+import alfathMockup from '@/assets/projects/alfath-online-academy.png';
+import alfathDetail from '@/assets/projects/alfath-online-academy-detail.png';
 import alfathLogo from '@/assets/projects/client-alfath-online-academy.png';
 
 export const PROJECTS = [
