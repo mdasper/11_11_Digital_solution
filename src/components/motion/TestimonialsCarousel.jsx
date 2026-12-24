@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, ChevronDown, Quote, Star } from 'lucide-react';
 import { TESTIMONIALS } from '@/data/testimonials';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
-import { AmbientBackground, Eyebrow, GRADIENT_TEXT, CARD_SHADOW } from '@/components/home/premium';
+import { AmbientBackground, Eyebrow, GRADIENT_TEXT_LIGHT } from '@/components/home/premium';
 import { FadeUp } from '@/components/motion/FadeUp';
 import { LetterStream } from '@/components/motion/LetterStream';
 import { EASE } from '@/lib/motion';
@@ -40,20 +40,20 @@ export const TestimonialsCarousel = () => {
 
   return (
     <section
-      data-theme="light"
-      className="relative overflow-x-clip bg-gradient-to-b from-white via-cloud to-white py-20 sm:py-28"
+      data-theme="dark"
+      className="mesh-dark noise relative overflow-x-clip border-b border-white/10 bg-gradient-to-b from-midnight via-navy to-navy-deep py-20 text-white sm:py-28"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
     >
-      <AmbientBackground variant="light" />
+      <AmbientBackground variant="dark" />
       <div className="relative w-full px-[clamp(1.25rem,4vw,4.5rem)]">
         <div className="mb-10 flex flex-col justify-between gap-5 sm:mb-12 sm:flex-row sm:items-end">
           <FadeUp>
-            <Eyebrow className="mb-4">Client Stories</Eyebrow>
-            <LetterStream as="h2" className="font-display text-3xl font-extrabold tracking-[-0.025em] text-midnight sm:text-4xl md:text-5xl">
-              Loved by <span className={GRADIENT_TEXT}>real business owners.</span>
+            <Eyebrow dark className="mb-4">Client Stories</Eyebrow>
+            <LetterStream as="h2" className="font-display text-3xl font-extrabold tracking-[-0.025em] text-white sm:text-4xl md:text-5xl">
+              Loved by <span className={GRADIENT_TEXT_LIGHT}>real business owners.</span>
             </LetterStream>
           </FadeUp>
 
@@ -63,7 +63,7 @@ export const TestimonialsCarousel = () => {
                 type="button"
                 onClick={() => goTo(activeIndex - 1, -1)}
                 aria-label="Previous testimonial"
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-navy/15 bg-white text-navy shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-navy hover:text-white"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/[0.06] text-white shadow-sm backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-white hover:text-navy"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
@@ -71,7 +71,7 @@ export const TestimonialsCarousel = () => {
                 type="button"
                 onClick={() => goTo(activeIndex + 1, 1)}
                 aria-label="Next testimonial"
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-navy/15 bg-white text-navy shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-navy hover:text-white"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/[0.06] text-white shadow-sm backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-white hover:text-navy"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
@@ -82,7 +82,7 @@ export const TestimonialsCarousel = () => {
         <div className="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-[0.82fr_1.18fr] lg:gap-6">
           {/* Supporting imagery — illustrative only, not the quoted client */}
           <FadeUp y={32} className="h-full">
-            <figure className="relative h-full min-h-[240px] overflow-hidden rounded-[30px] shadow-[0_36px_80px_-36px_rgba(14,34,56,0.65)] ring-1 ring-navy/10">
+            <figure className="relative h-full min-h-[240px] overflow-hidden rounded-[30px] shadow-[0_36px_80px_-36px_rgba(0,0,0,0.75)] ring-1 ring-white/15">
               <img
                 src={consultantImg}
                 alt="A consultant discussing a digital project at a desk"
@@ -119,11 +119,11 @@ export const TestimonialsCarousel = () => {
 
         <FadeUp y={32} className="h-full">
           {/* Gradient border shell */}
-          <div className={`relative h-full rounded-[30px] bg-gradient-to-br from-steel/70 via-white to-teal/50 p-px ${CARD_SHADOW}`}>
-            <article className="relative h-full overflow-hidden rounded-[29px] bg-white/95 p-7 backdrop-blur-md sm:p-10 md:p-12">
+          <div className="relative h-full rounded-[30px] bg-gradient-to-br from-teal/60 via-white/20 to-steel/40 p-px shadow-[0_36px_80px_-36px_rgba(0,0,0,0.75)]">
+            <article className="relative h-full overflow-hidden rounded-[29px] bg-white/[0.06] p-7 backdrop-blur-md sm:p-10 md:p-12">
               <Quote
                 aria-hidden="true"
-                className="pointer-events-none absolute -right-4 -top-4 h-36 w-36 rotate-12 text-cloud"
+                className="pointer-events-none absolute -right-4 -top-4 h-36 w-36 rotate-12 text-white/[0.06]"
               />
               <AnimatePresence mode="wait" custom={direction}>
                 <motion.div
@@ -136,10 +136,10 @@ export const TestimonialsCarousel = () => {
                   className="relative"
                 >
                   <div className="mb-7 flex flex-wrap items-center justify-between gap-4">
-                    <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-teal to-navy text-white shadow-[0_14px_30px_-10px_rgba(29,53,80,0.7)]">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#1B9AAA] to-[#146C7E] text-white shadow-[0_14px_30px_-10px_rgba(29,53,80,0.7)]">
                       <Quote className="h-5 w-5 fill-white" aria-hidden="true" />
                     </span>
-                    <span className="rounded-full border border-steel/50 bg-cloud px-3.5 py-1 font-body text-[11px] font-bold uppercase tracking-[0.16em] text-teal">
+                    <span className="rounded-full border border-white/15 bg-white/10 px-3.5 py-1 font-body text-[11px] font-bold uppercase tracking-[0.16em] text-[#8FD8E2]">
                       {current.serviceTag}
                     </span>
                   </div>
@@ -147,12 +147,12 @@ export const TestimonialsCarousel = () => {
                   {current.rating > 0 && (
                     <div className="mb-5 flex gap-1" aria-label={`Rated ${current.rating} out of 5`}>
                       {Array.from({ length: current.rating }).map((_, i) => (
-                        <Star key={i} className="h-[18px] w-[18px] fill-teal text-teal" aria-hidden="true" />
+                        <Star key={i} className="h-[18px] w-[18px] fill-[#57C4CE] text-[#57C4CE]" aria-hidden="true" />
                       ))}
                     </div>
                   )}
 
-                  <blockquote className="mb-6 font-display text-xl font-bold leading-snug tracking-tight text-navy sm:text-2xl md:text-[1.85rem] md:leading-[1.35]">
+                  <blockquote className="mb-6 font-display text-xl font-bold leading-snug tracking-tight text-white sm:text-2xl md:text-[1.85rem] md:leading-[1.35]">
                     “{expanded ? current.quote : current.shortQuote}”
                   </blockquote>
 
@@ -161,7 +161,7 @@ export const TestimonialsCarousel = () => {
                       type="button"
                       onClick={() => setExpanded((prev) => !prev)}
                       aria-expanded={expanded}
-                      className="group mb-8 inline-flex items-center gap-1.5 font-body text-sm font-bold text-teal transition-colors hover:text-navy"
+                      className="group mb-8 inline-flex items-center gap-1.5 font-body text-sm font-bold text-[#57C4CE] transition-colors hover:text-white"
                     >
                       <span>{expanded ? 'Show less' : 'Read the full story'}</span>
                       <ChevronDown
@@ -170,20 +170,20 @@ export const TestimonialsCarousel = () => {
                     </button>
                   )}
 
-                  <div className="flex items-center gap-4 border-t border-navy/10 pt-6">
+                  <div className="flex items-center gap-4 border-t border-white/10 pt-6">
                     {current.clientImage && (
                       <img
                         src={current.clientImage}
                         alt={current.company}
                         loading="lazy"
-                        className="h-14 w-14 rounded-full border border-steel/40 bg-cloud object-contain p-1.5 shadow-sm"
+                        className="h-14 w-14 rounded-full border border-white/25 bg-white object-contain p-1.5 shadow-sm"
                       />
                     )}
                     <div>
-                      <div className="font-display text-base font-extrabold text-navy sm:text-lg">
+                      <div className="font-display text-base font-extrabold text-white sm:text-lg">
                         {current.name}
                       </div>
-                      <div className="font-body text-sm text-navy/70">
+                      <div className="font-body text-sm text-steel">
                         {current.role}, {current.company}
                       </div>
                     </div>
@@ -208,7 +208,7 @@ export const TestimonialsCarousel = () => {
               >
                 <span
                   className={`block h-2 rounded-full transition-all duration-500 ${
-                    idx === activeIndex ? 'w-8 bg-gradient-to-r from-teal to-navy' : 'w-2 bg-steel hover:bg-teal/60'
+                    idx === activeIndex ? 'w-8 bg-gradient-to-r from-teal-vivid to-steel' : 'w-2 bg-white/25 hover:bg-teal-vivid/70'
                   }`}
                 />
               </button>

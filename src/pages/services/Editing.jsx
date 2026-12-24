@@ -88,13 +88,13 @@ const Editing = () => {
       />
 
       {/* Colour grade comparison */}
-      <section data-theme="light" className="relative overflow-hidden border-b border-navy/10 bg-surface py-16 sm:py-24">
+      <section data-theme="dark" className="relative overflow-hidden bg-midnight py-16 text-white sm:py-24">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-44 top-0 h-96 w-96 rounded-full bg-steel/25 blur-3xl"
+          className="pointer-events-none absolute -right-44 top-0 h-96 w-96 rounded-full bg-teal/20 blur-3xl"
         />
         <div className="relative w-full px-[clamp(1.25rem,4vw,4.5rem)]">
-          <SectionHeader eyebrow="See the Difference" title="Flat footage in. Rich film out." />
+          <SectionHeader eyebrow="See the Difference" title="Flat footage in. Rich film out." dark />
 
           <FadeUp y={36}>
             <div
@@ -122,7 +122,7 @@ const Editing = () => {
               }}
               onPointerUp={() => setDragging(false)}
               onPointerCancel={() => setDragging(false)}
-              className={`group relative aspect-[16/9] touch-pan-y select-none overflow-hidden rounded-[32px] border border-navy/15 bg-midnight shadow-[0_44px_92px_-40px_rgba(14,34,56,0.8)] focus:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2 ${
+              className={`group relative aspect-[16/9] touch-pan-y select-none overflow-hidden rounded-[32px] border border-steel/25 bg-navy shadow-[0_44px_92px_-40px_rgba(0,0,0,0.85)] focus:outline-none focus-visible:ring-2 focus-visible:ring-steel focus-visible:ring-offset-2 focus-visible:ring-offset-midnight ${
                 dragging ? 'cursor-grabbing' : 'cursor-ew-resize'
               }`}
             >
@@ -180,7 +180,7 @@ const Editing = () => {
               { src: reelsFilmingImg, alt: 'Production crew filming footage for post-production', label: 'Filming' },
             ].map((frame) => (
               <FadeUp key={frame.label} y={24}>
-                <div className="group relative aspect-[16/9] overflow-hidden rounded-[28px] border border-navy/10 bg-midnight shadow-[0_32px_70px_-34px_rgba(14,34,56,0.75)]">
+                <div className="group relative aspect-[16/9] overflow-hidden rounded-[28px] border border-steel/25 bg-navy shadow-[0_32px_70px_-34px_rgba(0,0,0,0.8)]">
                   <img
                     src={frame.src}
                     alt={frame.alt}
@@ -315,7 +315,7 @@ const Editing = () => {
         image={clapperboardImg}
       />
 
-      <FaqAccordion items={faqs} eyebrow="Good to Know" title="Questions? Answered." />
+      <FaqAccordion items={faqs} eyebrow="Good to Know" title="Questions? Answered." dark />
 
       <FreeAuditCTA />
     </>

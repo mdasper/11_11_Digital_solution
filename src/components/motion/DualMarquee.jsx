@@ -132,9 +132,9 @@ export default function DualMarquee() {
       ref={sectionRef}
       data-theme="dark"
       aria-label="Services and featured clients"
-      className="relative overflow-hidden bg-[#EDF3F7] py-7 sm:py-9"
+      className="relative overflow-hidden border-y border-white/10 bg-gradient-to-b from-midnight via-navy to-midnight py-7 text-white sm:py-9"
     >
-      <div className="relative -rotate-1 scale-[1.03] overflow-hidden border-y border-steel/20 bg-gradient-to-r from-midnight via-navy to-midnight py-6 shadow-[0_30px_60px_-30px_rgba(14,34,56,0.7)] sm:py-7">
+      <div className="relative -rotate-1 scale-[1.03] overflow-hidden border-y border-steel/25 bg-gradient-to-r from-teal-deep via-navy to-teal-deep py-6 shadow-[0_30px_60px_-30px_rgba(14,34,56,0.7)] sm:py-7">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_120%_at_50%_0%,rgba(27,154,170,0.35),transparent_70%)]" />
 
         {/* Top row: services, alternating solid / outline display type */}
@@ -156,7 +156,7 @@ export default function DualMarquee() {
                     >
                       {service}
                     </span>
-                    <DiamondDivider className="text-teal" />
+                    <DiamondDivider className="text-[#57C4CE]" />
                   </div>
                 ))}
               </div>
@@ -185,7 +185,7 @@ export default function DualMarquee() {
                     <span className="whitespace-nowrap font-body text-sm font-semibold tracking-wide text-steel sm:text-base">
                       {client.name}
                     </span>
-                    <DiamondDivider className="ml-3 text-steel/50 sm:ml-5" />
+                    <DiamondDivider className="ml-3 text-steel/70 sm:ml-5" />
                   </div>
                 ))}
               </div>
@@ -205,7 +205,7 @@ export default function DualMarquee() {
               {IMAGE_ITEMS.map((item) => (
                 <figure
                   key={`${dupIdx}-${item.label}`}
-                  className="group relative aspect-[16/10] w-56 shrink-0 overflow-hidden rounded-[20px] bg-midnight ring-1 ring-navy/10 shadow-[0_22px_44px_-20px_rgba(14,34,56,0.55)] sm:w-72 sm:rounded-[24px]"
+                  className="group relative aspect-[16/10] w-56 shrink-0 overflow-hidden rounded-[20px] bg-midnight ring-1 ring-white/15 shadow-[0_22px_44px_-20px_rgba(0,0,0,0.65)] sm:w-72 sm:rounded-[24px]"
                 >
                   <img
                     src={item.src}

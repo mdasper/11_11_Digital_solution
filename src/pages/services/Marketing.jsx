@@ -86,22 +86,22 @@ const Marketing = () => {
       {/* Campaign flow */}
       <section
         ref={flowRef}
-        data-theme="light"
-        className="relative overflow-hidden border-b border-navy/10 bg-surface py-16 sm:py-24"
+        data-theme="dark"
+        className="relative overflow-hidden bg-midnight py-16 text-white sm:py-24"
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-44 top-0 h-96 w-96 rounded-full bg-steel/25 blur-3xl"
+          className="pointer-events-none absolute -right-44 top-0 h-96 w-96 rounded-full bg-teal/20 blur-3xl"
         />
         <div className="relative w-full px-[clamp(1.25rem,4vw,4.5rem)]">
-          <SectionHeader eyebrow="How Ads Work" title="From seeing your ad to sending an enquiry." />
+          <SectionHeader eyebrow="How Ads Work" title="From seeing your ad to sending an enquiry." dark />
 
           <div className="relative">
             {/* Travelling dot + progress fill (desktop) */}
-            <div className="relative mb-10 hidden h-1.5 rounded-full bg-steel/35 md:block" aria-hidden="true">
+            <div className="relative mb-10 hidden h-1.5 rounded-full bg-white/15 md:block" aria-hidden="true">
               <div
                 ref={fillRef}
-                className="absolute inset-y-0 left-0 rounded-full bg-[linear-gradient(90deg,#146C7E,#1D3550)]"
+                className="absolute inset-y-0 left-0 rounded-full bg-[linear-gradient(90deg,#1B9AAA,#A9CBDD)]"
                 style={{ width: reducedMotion ? '100%' : '5%' }}
               />
               {!reducedMotion && (
@@ -116,7 +116,7 @@ const Marketing = () => {
             <StaggerGroup className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-4 lg:gap-5">
               {MARKETING_DATA.flow.map((item, idx) => (
                 <StaggerItem key={item.step} className={`h-full ${idx % 2 === 1 ? 'md:mt-8' : ''}`}>
-                  <article className="group relative h-full overflow-hidden rounded-[28px] border border-navy/10 bg-cloud/80 p-6 shadow-[0_18px_50px_-30px_rgba(14,34,56,0.5)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:border-teal/40 hover:bg-white hover:shadow-[0_34px_72px_-32px_rgba(14,34,56,0.55)] motion-reduce:transform-none motion-reduce:transition-none sm:p-7">
+                  <article className="group relative h-full overflow-hidden rounded-[28px] border border-steel/20 bg-navy/60 p-6 shadow-[0_18px_50px_-30px_rgba(0,0,0,0.7)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:border-steel/45 hover:bg-navy/80 hover:shadow-[0_34px_72px_-32px_rgba(0,0,0,0.8)] motion-reduce:transform-none motion-reduce:transition-none sm:p-7">
                     {FLOW_IMAGERY[idx] && (
                       <span className="relative -mx-6 -mt-6 mb-6 block aspect-[16/9] overflow-hidden bg-midnight sm:-mx-7 sm:-mt-7">
                         <img
@@ -134,17 +134,17 @@ const Marketing = () => {
                     )}
                     <span
                       aria-hidden="true"
-                      className="pointer-events-none absolute -right-3 -top-7 select-none font-display text-[5.5rem] font-extrabold leading-none text-navy/[0.05] transition-colors duration-500 group-hover:text-teal/10 motion-reduce:transition-none"
+                      className="pointer-events-none absolute -right-3 -top-7 select-none font-display text-[5.5rem] font-extrabold leading-none text-white/[0.05] transition-colors duration-500 group-hover:text-steel/15 motion-reduce:transition-none"
                     >
                       {item.step}
                     </span>
-                    <span className="relative mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-white font-mono text-sm font-bold text-teal shadow-[0_12px_28px_-14px_rgba(29,53,80,0.6)] transition-all duration-500 group-hover:bg-[linear-gradient(135deg,#146C7E,#1D3550)] group-hover:text-white motion-reduce:transition-none">
+                    <span className="relative mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 font-mono text-sm font-bold text-steel ring-1 ring-steel/25 shadow-[0_12px_28px_-14px_rgba(0,0,0,0.6)] transition-all duration-500 group-hover:bg-[linear-gradient(135deg,#146C7E,#1D3550)] group-hover:text-white motion-reduce:transition-none">
                       {item.step}
                     </span>
-                    <h3 className="relative font-display text-xl font-bold tracking-[-0.02em] text-navy">
+                    <h3 className="relative font-display text-xl font-bold tracking-[-0.02em] text-white">
                       {item.label}
                     </h3>
-                    <p className="relative mt-2 font-body text-sm leading-relaxed text-navy/75">
+                    <p className="relative mt-2 font-body text-sm leading-relaxed text-steel/90">
                       {item.desc}
                     </p>
                   </article>
@@ -178,7 +178,7 @@ const Marketing = () => {
         popularLabel="Most Popular"
       />
 
-      <FaqAccordion items={faqs} eyebrow="Good to Know" title="Questions? Answered." />
+      <FaqAccordion items={faqs} eyebrow="Good to Know" title="Questions? Answered." dark />
 
       <FreeAuditCTA />
     </>

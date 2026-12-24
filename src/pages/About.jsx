@@ -191,24 +191,24 @@ const About = () => {
       />
 
       {/* Story */}
-      <section data-theme="light" className="relative overflow-hidden border-b border-navy/10 bg-surface py-16 sm:py-24">
+      <section data-theme="dark" className="relative overflow-hidden bg-midnight py-16 text-white sm:py-24">
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute -right-8 top-6 select-none font-display text-[11rem] font-extrabold leading-none tracking-tighter text-cloud"
+          className="pointer-events-none absolute -right-8 top-6 select-none font-display text-[11rem] font-extrabold leading-none tracking-tighter text-white/[0.05]"
         >
           11
         </span>
         <div className="relative grid w-full grid-cols-1 items-start gap-10 px-[clamp(1.25rem,4vw,4.5rem)] lg:grid-cols-12 lg:gap-14">
           <FadeUp className="lg:sticky lg:top-32 lg:col-span-5">
-            <Eyebrow>{ABOUT_DATA.story.eyebrow}</Eyebrow>
-            <LetterStream as="h2" className="mt-5 font-display text-3xl font-bold leading-[1.05] tracking-[-0.03em] text-navy sm:text-4xl lg:text-[2.75rem]">
+            <Eyebrow dark>{ABOUT_DATA.story.eyebrow}</Eyebrow>
+            <LetterStream as="h2" className="mt-5 font-display text-3xl font-bold leading-[1.05] tracking-[-0.03em] text-white sm:text-4xl lg:text-[2.75rem]">
               {ABOUT_DATA.story.heading}
             </LetterStream>
             <span
               aria-hidden="true"
               className="mt-7 block h-1 w-20 rounded-full bg-[linear-gradient(90deg,#146C7E,#A9CBDD)]"
             />
-            <figure className="group relative mt-9 aspect-[16/10] overflow-hidden rounded-[28px] border border-navy/10 bg-midnight shadow-[0_36px_76px_-36px_rgba(14,34,56,0.75)] lg:aspect-[4/3]">
+            <figure className="group relative mt-9 aspect-[16/10] overflow-hidden rounded-[28px] border border-steel/25 bg-navy shadow-[0_36px_76px_-36px_rgba(0,0,0,0.8)] lg:aspect-[4/3]">
               <img
                 src={heroTeamImg}
                 alt="The 11 11 team working together across web, marketing and video"
@@ -229,8 +229,8 @@ const About = () => {
             {ABOUT_DATA.story.paragraphs.map((p, idx) => (
               <StaggerItem key={idx}>
                 <p
-                  className={`font-body leading-relaxed text-navy/80 ${
-                    idx === 0 ? 'text-lg font-medium text-navy/90 sm:text-xl' : 'text-base sm:text-lg'
+                  className={`font-body leading-relaxed text-steel/95 ${
+                    idx === 0 ? 'text-lg font-medium text-white/95 sm:text-xl' : 'text-base sm:text-lg'
                   }`}
                 >
                   {p}
@@ -333,7 +333,7 @@ const About = () => {
           </div>
         </section>
       ) : (
-        <section data-theme="light" className="bg-cloud py-16 sm:py-20">
+        <section data-theme="light" className="bg-[linear-gradient(180deg,#EDF3F7_0%,#A9CBDD_38%,#146C7E_72%,#102A44_100%)] py-16 sm:py-20">
           <div className="w-full px-[clamp(1.25rem,4vw,4.5rem)]">
             <FadeUp className="mb-10">
               <Eyebrow>What We Stand For</Eyebrow>
@@ -342,7 +342,7 @@ const About = () => {
               {ABOUT_DATA.values.map((val, valIdx) => (
                 <StaggerItem key={val.word}>
                   <article
-                    className={`group relative overflow-hidden rounded-[28px] border border-navy/10 p-7 shadow-[0_20px_50px_-28px_rgba(14,34,56,0.5)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:shadow-[0_34px_70px_-30px_rgba(14,34,56,0.55)] motion-reduce:transform-none motion-reduce:transition-none sm:p-9 ${val.bg} ${val.text}`}
+                    className={`group relative overflow-hidden rounded-[28px] border border-white/25 p-7 shadow-[0_20px_50px_-28px_rgba(14,34,56,0.5)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:shadow-[0_34px_70px_-30px_rgba(14,34,56,0.55)] motion-reduce:transform-none motion-reduce:transition-none sm:p-9 ${val.bg} ${val.text}`}
                   >
                     {VALUE_IMAGERY[valIdx] && (
                       <span className="relative -mx-7 -mt-7 mb-6 block aspect-[21/9] overflow-hidden bg-midnight sm:-mx-9 sm:-mt-9">
@@ -432,7 +432,7 @@ const About = () => {
 
               <div
                 ref={videoContainerRef}
-                className="group relative overflow-hidden rounded-[28px] border border-navy/10 bg-midnight shadow-[0_32px_70px_-34px_rgba(14,34,56,0.75)]"
+                className="group relative overflow-hidden rounded-[28px] border border-steel/25 bg-navy shadow-[0_32px_70px_-34px_rgba(0,0,0,0.8)]"
               >
                 <video
                   ref={videoRef}
@@ -536,11 +536,11 @@ const About = () => {
       </section>
 
       {/* Gallery strip: inside the studio (marquee, hover to pause/zoom) */}
-      <section data-theme="light" className="relative overflow-hidden border-b border-navy/10 bg-cloud/60 py-14 sm:py-20">
+      <section data-theme="dark" className="relative overflow-hidden bg-midnight py-14 text-white sm:py-20">
         <div className="relative w-full mb-9 px-[clamp(1.25rem,4vw,4.5rem)]">
           <FadeUp>
-            <Eyebrow>Inside Our Studio</Eyebrow>
-            <LetterStream as="h2" className="mt-5 font-display text-3xl font-bold leading-[1.05] tracking-[-0.03em] text-navy sm:text-4xl">
+            <Eyebrow dark>Inside Our Studio</Eyebrow>
+            <LetterStream as="h2" className="mt-5 font-display text-3xl font-bold leading-[1.05] tracking-[-0.03em] text-white sm:text-4xl">
               A look inside our studio.
             </LetterStream>
           </FadeUp>
@@ -550,7 +550,7 @@ const About = () => {
             {GALLERY.map((frame) => (
               <figure
                 key={frame.label}
-                className="group relative aspect-[4/3] overflow-hidden rounded-[28px] border border-navy/10 bg-midnight shadow-[0_32px_70px_-34px_rgba(14,34,56,0.75)]"
+                className="group relative aspect-[4/3] overflow-hidden rounded-[28px] border border-steel/25 bg-navy shadow-[0_32px_70px_-34px_rgba(0,0,0,0.8)]"
               >
                 <img
                   src={frame.src}
@@ -577,7 +577,7 @@ const About = () => {
                 <figure
                   key={`${frame.label}-${idx}`}
                   aria-hidden={idx >= GALLERY.length}
-                  className="group relative aspect-[4/3] w-[17rem] shrink-0 overflow-hidden rounded-[28px] border border-navy/10 bg-midnight shadow-[0_36px_76px_-36px_rgba(14,34,56,0.8)] sm:w-[24rem]"
+                  className="group relative aspect-[4/3] w-[17rem] shrink-0 overflow-hidden rounded-[28px] border border-steel/25 bg-navy shadow-[0_36px_76px_-36px_rgba(0,0,0,0.85)] sm:w-[24rem]"
                 >
                   <img
                     src={frame.src}
@@ -598,10 +598,8 @@ const About = () => {
             </div>
           </div>
         )}
-      </section>
-
-      {/* Tools marquee */}
-      <section data-theme="dark" className="relative overflow-hidden bg-midnight py-14 text-white sm:py-16">
+        {/* Tools marquee — same dark section as the gallery above */}
+        <div className="relative mt-14 border-t border-white/10 pt-12 sm:mt-20">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute left-1/3 top-0 h-56 w-96 rounded-full bg-teal/20 blur-3xl"
@@ -636,6 +634,7 @@ const About = () => {
             </div>
           </div>
         )}
+        </div>
       </section>
 
       <FreeAuditCTA />

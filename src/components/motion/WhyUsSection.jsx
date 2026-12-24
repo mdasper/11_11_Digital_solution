@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { MessageSquare, Smartphone, Sparkles, Film, ShieldCheck } from 'lucide-react';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
-import { AmbientBackground, Eyebrow, GRADIENT_TEXT } from '@/components/home/premium';
+import { AmbientBackground, Eyebrow, GRADIENT_TEXT_LIGHT } from '@/components/home/premium';
 import { FadeUp } from '@/components/motion/FadeUp';
 import { LetterStream } from '@/components/motion/LetterStream';
 import handshake from '@/assets/stock/handshake.jpg';
@@ -17,11 +17,11 @@ const WHY_TILES = [
       'You speak with the same people who design and build your project. No middlemen, nothing lost in between.',
     icon: MessageSquare,
     span: 'lg:col-span-7',
-    style: { backgroundImage: 'linear-gradient(135deg, #FFFFFF 0%, #F7F5F0 100%)' },
-    text: 'text-navy',
-    muted: 'text-navy/75',
-    badge: 'bg-cloud text-teal border-steel/50',
-    ghost: 'text-navy/[0.05]',
+    style: { backgroundImage: 'linear-gradient(135deg, rgba(255,255,255,0.10) 0%, rgba(169,203,221,0.05) 100%)' },
+    text: 'text-white',
+    muted: 'text-steel',
+    badge: 'bg-white/10 text-[#8FD8E2] border-white/15',
+    ghost: 'text-white/[0.07]',
     iconHover: 'group-hover:animate-pulse',
   },
   {
@@ -31,7 +31,7 @@ const WHY_TILES = [
       'Most customers find you on a phone, so every page is made to feel fast and easy on real phones.',
     icon: Smartphone,
     span: 'lg:col-span-5',
-    style: { backgroundImage: 'linear-gradient(135deg, #24466B 0%, #1D3550 60%, #0E2238 100%)' },
+    style: { backgroundImage: 'linear-gradient(135deg, #2C5A7A 0%, #24466B 60%, #173A5E 100%)' },
     text: 'text-white',
     muted: 'text-steel',
     badge: 'bg-white/10 text-steel border-steel/25',
@@ -59,7 +59,7 @@ const WHY_TILES = [
       'Websites, reels and editing under one roof, so your brand looks the same everywhere.',
     icon: Film,
     span: 'lg:col-span-4',
-    style: { backgroundImage: 'linear-gradient(135deg, #1B9AAA 0%, #146C7E 60%, #0E5566 100%)' },
+    style: { backgroundImage: 'linear-gradient(135deg, #146C7E 0%, #0E5566 60%, #0A4350 100%)' },
     text: 'text-white',
     muted: 'text-white/85',
     badge: 'bg-white/15 text-white border-white/25',
@@ -73,11 +73,11 @@ const WHY_TILES = [
       'Clear prices, honest timelines, and support you can count on after launch.',
     icon: ShieldCheck,
     span: 'lg:col-span-4',
-    style: { backgroundImage: 'linear-gradient(135deg, #FFFFFF 0%, #F7F5F0 100%)' },
-    text: 'text-navy',
-    muted: 'text-navy/75',
-    badge: 'bg-cloud text-teal border-steel/50',
-    ghost: 'text-navy/[0.05]',
+    style: { backgroundImage: 'linear-gradient(135deg, rgba(27,154,170,0.22) 0%, rgba(255,255,255,0.06) 100%)' },
+    text: 'text-white',
+    muted: 'text-steel',
+    badge: 'bg-white/10 text-[#8FD8E2] border-white/15',
+    ghost: 'text-white/[0.07]',
     iconHover: 'group-hover:animate-pulse',
   },
 ];
@@ -102,7 +102,7 @@ function WhyTile({ tile, index, activeOnTouch, reducedMotion }) {
       style={tile.style}
       onMouseMove={handleMove}
       onMouseLeave={() => setSpot((s) => ({ ...s, on: false }))}
-      className={`${tile.span} ${tile.text} group relative flex h-full flex-col justify-between gap-8 overflow-hidden rounded-[28px] border border-navy/10 p-7 shadow-[0_18px_44px_-22px_rgba(29,53,80,0.4)] transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[0_32px_64px_-26px_rgba(29,53,80,0.55)] sm:p-8`}
+      className={`${tile.span} ${tile.text} group relative flex h-full flex-col justify-between gap-8 overflow-hidden rounded-[28px] border border-white/10 p-7 shadow-[0_18px_44px_-22px_rgba(0,0,0,0.55)] transition-all duration-500 hover:-translate-y-1.5 hover:border-white/20 hover:shadow-[0_32px_64px_-26px_rgba(0,0,0,0.7)] sm:p-8`}
     >
       {/* Cursor spotlight */}
       <div
@@ -171,24 +171,24 @@ export const WhyUsSection = () => {
   return (
     <section
       ref={sectionRef}
-      data-theme="light"
-      className="relative overflow-x-clip border-b border-navy/10 bg-gradient-to-b from-cloud via-white to-cloud/70 py-20 sm:py-28"
+      data-theme="dark"
+      className="mesh-dark noise relative overflow-x-clip border-b border-white/10 bg-gradient-to-b from-midnight via-navy to-navy-deep py-20 text-white sm:py-28"
     >
-      <AmbientBackground variant="light" />
+      <AmbientBackground variant="dark" />
       <div className="relative w-full px-[clamp(1.25rem,4vw,4.5rem)]">
         <div className="mb-12 grid grid-cols-1 items-end gap-8 sm:mb-16 lg:grid-cols-12 lg:gap-10">
           <FadeUp className="max-w-2xl lg:col-span-7">
-            <Eyebrow className="mb-5">Why Choose Us</Eyebrow>
-            <LetterStream as="h2" className="font-display text-3xl font-extrabold tracking-[-0.025em] text-midnight sm:text-4xl md:text-5xl">
-              Made for you, <span className={GRADIENT_TEXT}>never from a template.</span>
+            <Eyebrow dark className="mb-5">Why Choose Us</Eyebrow>
+            <LetterStream as="h2" className="font-display text-3xl font-extrabold tracking-[-0.025em] text-white sm:text-4xl md:text-5xl">
+              Made for you, <span className={GRADIENT_TEXT_LIGHT}>never from a template.</span>
             </LetterStream>
-            <p className="mt-5 max-w-xl font-body text-base leading-relaxed text-muted sm:text-lg">
+            <p className="mt-5 max-w-xl font-body text-base leading-relaxed text-steel/90 sm:text-lg">
               Real people, honest words and everything made in-house, from our first conversation to launch day and beyond.
             </p>
           </FadeUp>
 
           <FadeUp delay={0.12} className="relative lg:col-span-5">
-            <figure className="group relative aspect-[16/10] overflow-hidden rounded-[26px] bg-midnight ring-1 ring-navy/10 shadow-[0_30px_60px_-26px_rgba(14,34,56,0.6)]">
+            <figure className="group relative aspect-[16/10] overflow-hidden rounded-[26px] bg-midnight ring-1 ring-white/15 shadow-[0_30px_60px_-26px_rgba(0,0,0,0.7)]">
               <img
                 src={handshake}
                 alt="Shaking hands with a client at the start of a project"
@@ -206,7 +206,7 @@ export const WhyUsSection = () => {
               alt="Team member working on a client project on her laptop"
               loading="lazy"
               decoding="async"
-              className="absolute -bottom-5 left-5 hidden aspect-[4/5] w-24 -rotate-3 rounded-2xl object-cover shadow-[0_22px_44px_-18px_rgba(14,34,56,0.65)] ring-[3px] ring-white sm:block"
+              className="absolute -bottom-5 left-5 hidden aspect-[4/5] w-24 -rotate-3 rounded-2xl object-cover shadow-[0_22px_44px_-18px_rgba(0,0,0,0.7)] ring-[3px] ring-steel/70 sm:block"
             />
           </FadeUp>
         </div>

@@ -153,23 +153,24 @@ const Services = () => {
       </div>
 
       {/* Alternating service blocks */}
-      <div className="bg-surface">
+      <div>
         {SERVICES.map((service, idx) => {
           const isReversed = idx % 2 === 1;
+          const isDark = idx % 2 === 0;
           const imagery = SERVICE_IMAGERY[service.id];
           return (
             <section
               key={service.id}
               id={`service-${service.id}`}
               data-service-section={service.id}
-              data-theme="light"
+              data-theme={isDark ? 'dark' : 'light'}
               className={`relative scroll-mt-36 overflow-hidden py-16 sm:py-24 ${
-                idx > 0 ? 'border-t border-navy/10' : ''
-              } ${isReversed ? 'bg-cloud/50' : ''}`}
+                isDark ? 'bg-midnight text-white' : 'bg-cloud/60 text-navy'
+              }`}
             >
               <span
                 aria-hidden="true"
-                className={`pointer-events-none absolute top-8 select-none font-display text-[10rem] font-extrabold leading-none tracking-tighter text-navy/[0.045] ${
+                className={`pointer-events-none absolute top-8 select-none font-display text-[10rem] font-extrabold leading-none tracking-tighter ${isDark ? 'text-white/[0.05]' : 'text-navy/[0.045]'} ${
                   isReversed ? 'left-2' : 'right-2'
                 }`}
               >
@@ -182,7 +183,7 @@ const Services = () => {
                       <Link
                         to={service.href}
                         aria-label={`Explore ${service.title}`}
-                        className="group relative block aspect-[16/11] overflow-hidden rounded-[32px] border border-navy/10 bg-midnight shadow-[0_40px_80px_-38px_rgba(14,34,56,0.7)] ring-1 ring-white/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2 lg:aspect-[10/9]"
+                        className={`group relative block aspect-[16/11] overflow-hidden rounded-[32px] border bg-midnight shadow-[0_40px_80px_-38px_rgba(14,34,56,0.7)] ring-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2 lg:aspect-[10/9] ${isDark ? 'border-steel/25 ring-white/10 focus-visible:ring-offset-midnight' : 'border-navy/10 ring-white/50'}`}
                       >
                         <img
                           src={imagery?.hero || service.image}
@@ -222,7 +223,7 @@ const Services = () => {
                         {imagery.duo.map((frame) => (
                           <div
                             key={frame.alt}
-                            className="group relative aspect-[16/10] overflow-hidden rounded-[22px] border border-navy/10 bg-midnight shadow-[0_24px_48px_-28px_rgba(14,34,56,0.65)]"
+                            className={`group relative aspect-[16/10] overflow-hidden rounded-[22px] border bg-midnight shadow-[0_24px_48px_-28px_rgba(14,34,56,0.65)] ${isDark ? 'border-steel/25' : 'border-navy/10'}`}
                           >
                             <img
                               src={frame.src}
@@ -244,18 +245,18 @@ const Services = () => {
                   <div className={`lg:col-span-7 ${isReversed ? 'lg:order-1' : ''}`}>
                     <FadeUp>
                       <div className="flex flex-wrap items-center gap-3">
-                        <span className="font-mono text-sm font-bold tracking-[0.18em] text-teal">
+                        <span className={`font-mono text-sm font-bold tracking-[0.18em] ${isDark ? 'text-steel' : 'text-teal'}`}>
                           {service.number}
                         </span>
                         <span className="h-px w-10 bg-[linear-gradient(90deg,#146C7E,#A9CBDD)]" aria-hidden="true" />
-                        <span className="font-body text-xs font-semibold uppercase tracking-[0.18em] text-navy/70">
+                        <span className={`font-body text-xs font-semibold uppercase tracking-[0.18em] ${isDark ? 'text-steel/90' : 'text-navy/70'}`}>
                           {service.tagline}
                         </span>
                       </div>
-                      <LetterStream as="h2" className="mt-4 font-display text-3xl font-bold leading-[1.05] tracking-[-0.03em] text-navy sm:text-4xl lg:text-[2.75rem]">
+                      <LetterStream as="h2" className={`mt-4 font-display text-3xl font-bold leading-[1.05] tracking-[-0.03em] sm:text-4xl lg:text-[2.75rem] ${isDark ? 'text-white' : 'text-navy'}`}>
                         {service.title}
                       </LetterStream>
-                      <p className="mt-4 max-w-2xl font-body text-base leading-relaxed text-navy/80 sm:text-lg">
+                      <p className={`mt-4 max-w-2xl font-body text-base leading-relaxed sm:text-lg ${isDark ? 'text-steel/95' : 'text-navy/80'}`}>
                         {service.fullDescription}
                       </p>
                     </FadeUp>
@@ -263,8 +264,8 @@ const Services = () => {
                     <StaggerGroup className="mt-7 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                       {service.deliverables.map((item) => (
                         <StaggerItem key={item} className="h-full">
-                          <div className="group flex h-full items-start gap-2.5 rounded-2xl border border-navy/[0.08] bg-white/80 px-4 py-3 font-body text-sm font-medium text-navy/90 shadow-[0_10px_28px_-22px_rgba(14,34,56,0.5)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:border-teal/40 motion-reduce:transform-none motion-reduce:transition-none">
-                            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-teal transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none" aria-hidden="true" />
+                          <div className={`group flex h-full items-start gap-2.5 rounded-2xl border px-4 py-3 font-body text-sm font-medium shadow-[0_10px_28px_-22px_rgba(14,34,56,0.5)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:border-teal/40 motion-reduce:transform-none motion-reduce:transition-none ${isDark ? 'border-steel/20 bg-navy/60 text-white/90 hover:bg-navy/80' : 'border-navy/[0.08] bg-white/80 text-navy/90'}`}>
+                            <CheckCircle2 className={`mt-0.5 h-4 w-4 shrink-0 transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none ${isDark ? 'text-steel' : 'text-teal'}`} aria-hidden="true" />
                             <span>{item}</span>
                           </div>
                         </StaggerItem>
@@ -274,11 +275,11 @@ const Services = () => {
                     <StaggerGroup className="relative mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
                       {service.process.map((step) => (
                         <StaggerItem key={step.step} className="h-full">
-                          <div className="group h-full rounded-[20px] border border-steel/40 bg-cloud/80 p-4 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-teal/50 hover:bg-white hover:shadow-[0_20px_40px_-26px_rgba(29,53,80,0.6)] motion-reduce:transform-none motion-reduce:transition-none">
-                            <span className="mb-2.5 flex h-8 w-8 items-center justify-center rounded-lg bg-white font-mono text-[11px] font-bold text-teal shadow-[0_8px_18px_-10px_rgba(29,53,80,0.6)] transition-all duration-300 group-hover:bg-[linear-gradient(135deg,#146C7E,#1D3550)] group-hover:text-white motion-reduce:transition-none">
+                          <div className={`group h-full rounded-[20px] border p-4 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-teal/50 hover:shadow-[0_20px_40px_-26px_rgba(29,53,80,0.6)] motion-reduce:transform-none motion-reduce:transition-none ${isDark ? 'border-steel/20 bg-navy/60 hover:bg-navy/80' : 'border-steel/40 bg-cloud/80 hover:bg-white'}`}>
+                            <span className={`mb-2.5 flex h-8 w-8 items-center justify-center rounded-lg font-mono text-[11px] font-bold shadow-[0_8px_18px_-10px_rgba(29,53,80,0.6)] transition-all duration-300 group-hover:bg-[linear-gradient(135deg,#146C7E,#1D3550)] group-hover:text-white motion-reduce:transition-none ${isDark ? 'bg-white/10 text-steel ring-1 ring-steel/25' : 'bg-white text-teal'}`}>
                               {step.step}
                             </span>
-                            <div className="font-display text-sm font-bold tracking-[-0.01em] text-navy">
+                            <div className={`font-display text-sm font-bold tracking-[-0.01em] ${isDark ? 'text-white' : 'text-navy'}`}>
                               {step.title}
                             </div>
                           </div>
@@ -290,7 +291,7 @@ const Services = () => {
                       <Magnetic>
                         <Link
                           to={service.href}
-                          className="group inline-flex min-h-[48px] items-center gap-2 rounded-full bg-[linear-gradient(135deg,#146C7E,#1D3550)] px-6 py-3 font-body text-sm font-semibold text-white shadow-[0_18px_40px_-18px_rgba(29,53,80,0.9)] transition-all duration-300 hover:shadow-[0_24px_48px_-18px_rgba(29,53,80,0.95)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2 active:scale-[0.98] motion-reduce:transition-none"
+                          className={`group inline-flex min-h-[48px] items-center gap-2 rounded-full px-6 py-3 font-body text-sm font-semibold transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2 active:scale-[0.98] motion-reduce:transition-none ${isDark ? 'bg-white text-navy shadow-[0_18px_40px_-18px_rgba(255,255,255,0.5)] hover:bg-cloud focus-visible:ring-offset-midnight' : 'bg-[linear-gradient(135deg,#146C7E,#1D3550)] text-white shadow-[0_18px_40px_-18px_rgba(29,53,80,0.9)] hover:shadow-[0_24px_48px_-18px_rgba(29,53,80,0.95)]'}`}
                         >
                           Explore {service.title}
                           <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden="true" />
@@ -299,7 +300,7 @@ const Services = () => {
                       <Magnetic>
                         <Link
                           to="/contact"
-                          className="group inline-flex min-h-[48px] items-center gap-2 rounded-full border border-navy/20 bg-white/80 px-6 py-3 font-body text-sm font-semibold text-navy transition-all duration-300 hover:border-teal/60 hover:bg-cloud focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2 active:scale-[0.98] motion-reduce:transition-none"
+                          className={`group inline-flex min-h-[48px] items-center gap-2 rounded-full border px-6 py-3 font-body text-sm font-semibold transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2 active:scale-[0.98] motion-reduce:transition-none ${isDark ? 'border-steel/35 bg-white/[0.06] text-white hover:border-steel/60 hover:bg-white/10 focus-visible:ring-offset-midnight' : 'border-navy/20 bg-white/80 text-navy hover:border-teal/60 hover:bg-cloud'}`}
                         >
                           Start Your Project
                           <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none" aria-hidden="true" />
@@ -314,7 +315,7 @@ const Services = () => {
         })}
       </div>
 
-      <FaqAccordion items={FAQS} eyebrow="Good to Know" title="Questions? Answered." />
+      <FaqAccordion items={FAQS} eyebrow="Good to Know" title="Questions? Answered." dark />
 
       <FreeAuditCTA />
     </>

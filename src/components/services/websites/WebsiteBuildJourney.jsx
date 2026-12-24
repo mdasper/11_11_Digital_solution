@@ -9,7 +9,6 @@ export function WebsiteBuildJourney() {
       steps={WEBSITES_DATA.journey}
       eyebrow="How We Build"
       title="Your website, step by step."
-      dark
       image={teamMeetingImg}
     />
   );

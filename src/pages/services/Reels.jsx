@@ -232,7 +232,7 @@ const Reels = () => {
         popularLabel="Most Popular"
       />
 
-      <FaqAccordion items={faqs} eyebrow="Good to Know" title="Questions? Answered." />
+      <FaqAccordion items={faqs} eyebrow="Good to Know" title="Questions? Answered." dark />
 
       <FreeAuditCTA />
     </>

@@ -129,10 +129,10 @@ const Pricing = () => {
       />
 
       {/* Segmented control & packages */}
-      <section data-theme="light" className="relative overflow-hidden border-b border-navy/10 bg-surface py-16 sm:py-24">
+      <section data-theme="dark" className="relative overflow-hidden bg-midnight py-16 text-white sm:py-24">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-28 h-80 w-[44rem] max-w-none -translate-x-1/2 rounded-full bg-steel/30 blur-3xl"
+          className="pointer-events-none absolute left-1/2 top-28 h-80 w-[44rem] max-w-none -translate-x-1/2 rounded-full bg-teal/20 blur-3xl"
         />
         <div className="relative w-full px-[clamp(1.25rem,4vw,4.5rem)]">
           {/* Category imagery — doubles as a visual selector for the packages below */}
@@ -147,7 +147,7 @@ const Pricing = () => {
                     onClick={() => setActiveCat(cat.id)}
                     aria-pressed={isActive}
                     className={`group relative overflow-hidden rounded-[22px] text-left shadow-[0_28px_60px_-32px_rgba(14,34,56,0.65)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2 active:scale-[0.99] motion-reduce:transform-none motion-reduce:transition-none sm:rounded-[28px] ${
-                      isActive ? 'ring-2 ring-teal ring-offset-2 ring-offset-surface' : 'ring-1 ring-navy/10 hover:-translate-y-1'
+                      isActive ? 'ring-2 ring-teal-vivid ring-offset-2 ring-offset-midnight' : 'ring-1 ring-steel/25 hover:-translate-y-1'
                     }`}
                   >
                     <img
@@ -188,7 +188,7 @@ const Pricing = () => {
 
           <FadeUp className="mb-12 flex justify-center">
             <div
-              className="inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-full border border-steel/40 bg-cloud p-1.5 shadow-[inset_0_2px_10px_rgba(29,53,80,0.08)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              className="inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-full border border-steel/30 bg-white/[0.06] p-1.5 shadow-[inset_0_2px_10px_rgba(0,0,0,0.35)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
               role="group"
               aria-label="Package category"
             >
@@ -201,7 +201,7 @@ const Pricing = () => {
                     onClick={() => setActiveCat(cat.id)}
                     aria-pressed={isActive}
                     className={`relative min-h-[44px] shrink-0 rounded-full px-5 py-2 font-body text-sm font-semibold transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal sm:px-7 ${
-                      isActive ? 'text-white' : 'text-navy/75 hover:text-navy'
+                      isActive ? 'text-white' : 'text-white/75 hover:text-white'
                     }`}
                   >
                     {isActive && (
@@ -237,8 +237,8 @@ const Pricing = () => {
                     transition={{ duration: reduced ? 0 : 0.55, delay: reduced ? 0 : idx * 0.09, ease: EASE.out }}
                     className={`group relative flex flex-col justify-between gap-7 overflow-hidden rounded-[28px] p-7 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-2 motion-reduce:transform-none motion-reduce:transition-none sm:p-8 ${
                       isHighlighted
-                        ? 'bg-[linear-gradient(160deg,#1D3550_0%,#0E2238_100%)] text-white shadow-[0_44px_88px_-34px_rgba(14,34,56,0.8)] ring-2 ring-teal/70 lg:-translate-y-3 lg:scale-[1.04] lg:hover:-translate-y-5'
-                        : 'border border-navy/10 bg-cloud/80 text-navy shadow-[0_18px_50px_-26px_rgba(14,34,56,0.4)] hover:border-teal/40 hover:bg-white hover:shadow-[0_34px_72px_-30px_rgba(14,34,56,0.5)]'
+                        ? 'bg-[linear-gradient(160deg,#146C7E_0%,#1D3550_55%,#0E2238_100%)] text-white shadow-[0_44px_88px_-34px_rgba(0,0,0,0.85)] ring-2 ring-teal-vivid/70 lg:-translate-y-3 lg:scale-[1.04] lg:hover:-translate-y-5'
+                        : 'border border-steel/20 bg-navy/60 text-white shadow-[0_18px_50px_-26px_rgba(0,0,0,0.7)] hover:border-steel/45 hover:bg-navy/80 hover:shadow-[0_34px_72px_-30px_rgba(0,0,0,0.8)]'
                     }`}
                   >
                     {isHighlighted && (
@@ -266,21 +266,21 @@ const Pricing = () => {
                       <div className="font-display text-4xl font-extrabold tabular-nums tracking-[-0.03em] sm:text-[2.6rem]">
                         ₹{pkg.priceINR.toLocaleString('en-IN')}
                         {pkg.period && (
-                          <span className={`ml-1.5 text-sm font-medium tracking-normal ${isHighlighted ? 'text-steel' : 'text-navy/60'}`}>
+                          <span className="ml-1.5 text-sm font-medium tracking-normal text-steel">
                             {pkg.period}
                           </span>
                         )}
                       </div>
 
-                      <p className={`font-body text-sm leading-relaxed ${isHighlighted ? 'text-steel' : 'text-navy/75'}`}>
+                      <p className="font-body text-sm leading-relaxed text-steel">
                         {pkg.tagline}
                       </p>
 
-                      <ul className={`space-y-2.5 border-t pt-5 ${isHighlighted ? 'border-white/15' : 'border-navy/10'}`}>
+                      <ul className="space-y-2.5 border-t border-white/15 pt-5">
                         {pkg.features.map((feat) => (
                           <li key={feat} className="flex items-start gap-2.5 font-body text-sm leading-relaxed">
                             <CheckCircle2
-                              className={`mt-0.5 h-4 w-4 shrink-0 ${isHighlighted ? 'text-steel' : 'text-teal'}`}
+                              className="mt-0.5 h-4 w-4 shrink-0 text-steel"
                               aria-hidden="true"
                             />
                             <span>{feat}</span>
@@ -292,10 +292,10 @@ const Pricing = () => {
                     <Magnetic className="relative w-full">
                       <Link
                         to={`/contact?package=${pkg.id}`}
-                        className={`inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-full px-5 py-3 font-body text-sm font-semibold transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2 active:scale-[0.98] motion-reduce:transition-none ${
+                        className={`inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-full px-5 py-3 font-body text-sm font-semibold transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-steel focus-visible:ring-offset-2 focus-visible:ring-offset-midnight active:scale-[0.98] motion-reduce:transition-none ${
                           isHighlighted
                             ? 'bg-white text-navy shadow-[0_16px_36px_-16px_rgba(255,255,255,0.55)] hover:bg-cloud'
-                            : 'bg-[linear-gradient(135deg,#146C7E,#1D3550)] text-white shadow-[0_16px_36px_-16px_rgba(29,53,80,0.85)] hover:shadow-[0_22px_44px_-16px_rgba(29,53,80,0.9)]'
+                            : 'border border-steel/35 bg-white/[0.06] text-white hover:border-steel/60 hover:bg-white/10'
                         }`}
                       >
                         {pkg.ctaText || `Choose ${pkg.name}`}
@@ -308,8 +308,13 @@ const Pricing = () => {
             </motion.div>
           </AnimatePresence>
 
-          {/* Comparison table */}
-          <FadeUp className="mt-16">
+        </div>
+      </section>
+
+      {/* Comparison table */}
+      <section data-theme="light" className="relative overflow-hidden bg-cloud py-16 text-navy sm:py-24">
+        <div className="relative w-full px-[clamp(1.25rem,4vw,4.5rem)]">
+          <FadeUp>
             <div className="overflow-x-auto rounded-[28px] border border-navy/10 bg-white shadow-[0_28px_64px_-36px_rgba(14,34,56,0.55)]">
               <table className="w-full min-w-[640px] border-collapse text-left">
                 <caption className="sr-only">What each package includes</caption>
@@ -691,7 +696,7 @@ const Pricing = () => {
       </section>
 
       {/* Imagery band leading into the FAQ */}
-      <section data-theme="light" className="bg-surface pt-16 sm:pt-20">
+      <section data-theme="light" className="bg-surface py-16 sm:py-20">
         <div className="w-full px-[clamp(1.25rem,4vw,4.5rem)]">
           <FadeUp>
             <figure className="group relative overflow-hidden rounded-[32px] shadow-[0_44px_100px_-44px_rgba(14,34,56,0.75)] ring-1 ring-navy/10">
@@ -730,7 +735,7 @@ const Pricing = () => {
         </div>
       </section>
 
-      <FaqAccordion items={FAQS} eyebrow="Good to Know" title="Questions? Answered." />
+      <FaqAccordion items={FAQS} eyebrow="Good to Know" title="Questions? Answered." dark />
 
       <FreeAuditCTA />
     </>

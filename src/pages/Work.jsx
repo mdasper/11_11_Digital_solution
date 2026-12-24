@@ -76,14 +76,14 @@ const Work = () => {
         imageCaption="Live websites, real clients"
       />
 
-      <section data-theme="light" className="relative min-h-[60vh] overflow-hidden bg-surface py-12 sm:py-20">
+      <section data-theme="dark" className="relative overflow-hidden bg-midnight py-10 text-white sm:py-12">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-44 top-24 h-96 w-96 rounded-full bg-steel/25 blur-3xl"
+          className="pointer-events-none absolute -right-44 top-0 h-72 w-96 rounded-full bg-teal/20 blur-3xl"
         />
         <div className="relative w-full px-[clamp(1.25rem,4vw,4.5rem)]">
           {/* Controls */}
-          <div className="mb-10 flex flex-col justify-between gap-5 sm:mb-12 lg:flex-row lg:items-center">
+          <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-center">
             <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter projects by industry">
               {categories.map((cat) => {
                 const isActive = selectedCategory === cat;
@@ -94,7 +94,7 @@ const Work = () => {
                     onClick={() => setSelectedCategory(cat)}
                     aria-pressed={isActive}
                     className={`relative min-h-[44px] rounded-full px-4 py-2 font-body text-xs font-semibold transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2 sm:text-sm ${
-                      isActive ? 'text-white' : 'bg-cloud text-navy/75 hover:bg-steel/30 hover:text-navy'
+                      isActive ? 'text-white' : 'bg-white/[0.07] text-white/80 ring-1 ring-steel/25 hover:bg-white/[0.14] hover:text-white'
                     }`}
                   >
                     {isActive && (
@@ -106,7 +106,7 @@ const Work = () => {
                     )}
                     <span className="relative z-10">
                       {cat}
-                      <span className={`ml-1.5 font-mono text-[11px] ${isActive ? 'text-steel' : 'text-teal'}`}>
+                      <span className={`ml-1.5 font-mono text-[11px] ${isActive ? 'text-steel' : 'text-steel/80'}`}>
                         {countFor(cat)}
                       </span>
                     </span>
@@ -116,10 +116,10 @@ const Work = () => {
             </div>
 
             <div className="flex items-center gap-4 self-start lg:self-auto">
-              <span className="font-body text-xs font-medium text-navy/60" aria-live="polite">
+              <span className="font-body text-xs font-medium text-steel/90" aria-live="polite">
                 {filtered.length} {filtered.length === 1 ? 'project' : 'projects'}
               </span>
-              <div className="inline-flex items-center gap-1 rounded-full border border-steel/40 bg-cloud p-1">
+              <div className="inline-flex items-center gap-1 rounded-full border border-steel/30 bg-white/[0.06] p-1">
                 {[
                   { mode: 'grid', label: 'Grid', Icon: LayoutGrid },
                   { mode: 'list', label: 'List', Icon: List },
@@ -133,14 +133,14 @@ const Work = () => {
                       aria-label={`${label} view`}
                       aria-pressed={isActive}
                       className={`relative inline-flex min-h-[40px] items-center gap-1.5 rounded-full px-4 py-1.5 font-body text-xs font-semibold transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal ${
-                        isActive ? 'text-white' : 'text-navy/70 hover:text-navy'
+                        isActive ? 'text-white' : 'text-white/75 hover:text-white'
                       }`}
                     >
                       {isActive && (
                         <motion.span
                           layoutId="workViewPill"
                           transition={reduced ? { duration: 0 } : { type: 'spring', stiffness: 380, damping: 34 }}
-                          className="absolute inset-0 rounded-full bg-navy"
+                          className="absolute inset-0 rounded-full bg-[linear-gradient(135deg,#146C7E,#1D3550)] ring-1 ring-steel/40"
                         />
                       )}
                       <Icon className="relative z-10 h-3.5 w-3.5" aria-hidden="true" />
@@ -151,7 +151,15 @@ const Work = () => {
               </div>
             </div>
           </div>
+        </div>
+      </section>
 
+      <section data-theme="light" className="relative min-h-[60vh] overflow-hidden bg-surface py-12 sm:py-20">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-44 top-24 h-96 w-96 rounded-full bg-steel/25 blur-3xl"
+        />
+        <div className="relative w-full px-[clamp(1.25rem,4vw,4.5rem)]">
           <AnimatePresence mode="wait" initial={false}>
             {viewMode === 'grid' ? (
               <motion.div
@@ -382,11 +390,11 @@ const Work = () => {
       </section>
 
       {/* Supporting studio / team imagery */}
-      <section data-theme="light" className="relative overflow-hidden border-t border-navy/10 bg-cloud/60 py-14 sm:py-20">
+      <section data-theme="dark" className="relative overflow-hidden bg-midnight py-14 text-white sm:py-20">
         <div className="relative w-full px-[clamp(1.25rem,4vw,4.5rem)]">
           <FadeUp y={32}>
             <div className="grid grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-12">
-              <figure className="group relative aspect-[16/10] overflow-hidden rounded-[32px] border border-navy/10 bg-midnight shadow-[0_44px_92px_-40px_rgba(14,34,56,0.8)] lg:col-span-7 lg:aspect-auto lg:min-h-[420px]">
+              <figure className="group relative aspect-[16/10] overflow-hidden rounded-[32px] border border-steel/25 bg-navy shadow-[0_44px_92px_-40px_rgba(0,0,0,0.85)] lg:col-span-7 lg:aspect-auto lg:min-h-[420px]">
                 <img
                   src={heroTeamImg}
                   alt="The 11 11 Digital Solutions team collaborating on client work"
@@ -415,7 +423,7 @@ const Work = () => {
                 ].map((frame) => (
                   <figure
                     key={frame.label}
-                    className="group relative aspect-[4/3] overflow-hidden rounded-[28px] border border-navy/10 bg-midnight shadow-[0_32px_70px_-34px_rgba(14,34,56,0.75)] lg:aspect-auto lg:min-h-[200px]"
+                    className="group relative aspect-[4/3] overflow-hidden rounded-[28px] border border-steel/25 bg-navy shadow-[0_32px_70px_-34px_rgba(0,0,0,0.8)] lg:aspect-auto lg:min-h-[200px]"
                   >
                     <img
                       src={frame.src}

@@ -189,12 +189,12 @@ const CaseStudy = () => {
       </section>
 
       {/* Hero image with parallax inside a browser frame */}
-      <section data-theme="light" className="bg-surface py-12 sm:py-16">
+      <section data-theme="dark" className="relative overflow-hidden bg-midnight py-12 text-white sm:py-16">
         <div className="w-full px-[clamp(1.25rem,4vw,4.5rem)]">
           <FadeUp y={36}>
             <div
               ref={heroRef}
-              className="overflow-hidden rounded-[32px] border border-navy/10 bg-midnight shadow-[0_48px_100px_-42px_rgba(14,34,56,0.8)]"
+              className="overflow-hidden rounded-[32px] border border-steel/25 bg-navy shadow-[0_48px_100px_-42px_rgba(0,0,0,0.85)]"
             >
               <div className="flex items-center gap-3 border-b border-white/10 px-5 py-3.5">
                 <span className="flex gap-1.5" aria-hidden="true">
@@ -229,7 +229,7 @@ const CaseStudy = () => {
           <StaggerGroup className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-3">
             {PROCESS_FRAMES.map((frame) => (
               <StaggerItem key={frame.label} className="h-full">
-                <figure className="group relative aspect-[16/10] overflow-hidden rounded-[28px] border border-navy/10 bg-midnight shadow-[0_32px_70px_-34px_rgba(14,34,56,0.75)] sm:aspect-[4/3]">
+                <figure className="group relative aspect-[16/10] overflow-hidden rounded-[28px] border border-steel/25 bg-navy shadow-[0_32px_70px_-34px_rgba(0,0,0,0.8)] sm:aspect-[4/3]">
                   <img
                     src={frame.src}
                     alt={frame.alt}
@@ -252,7 +252,7 @@ const CaseStudy = () => {
       </section>
 
       {/* Challenge & solution */}
-      <section data-theme="light" className="border-b border-navy/10 bg-surface pb-16 pt-2 sm:pb-24">
+      <section data-theme="light" className="bg-surface py-16 sm:py-24">
         <div className="w-full px-[clamp(1.25rem,4vw,4.5rem)]">
           <StaggerGroup className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:gap-6">
             <StaggerItem className="h-full">
@@ -374,12 +374,12 @@ const CaseStudy = () => {
 
       {/* Next project */}
       {nextProject && nextProject.slug !== project.slug && (
-        <section data-theme="light" className="bg-cloud py-14 sm:py-20">
+        <section data-theme="dark" className="relative overflow-hidden bg-midnight py-14 text-white sm:py-20">
           <div className="w-full px-[clamp(1.25rem,4vw,4.5rem)]">
             <FadeUp y={32}>
               <Link
                 to={`/work/${nextProject.slug}`}
-                className="group relative block overflow-hidden rounded-[32px] bg-midnight shadow-[0_44px_92px_-40px_rgba(14,34,56,0.85)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2"
+                className="group relative block overflow-hidden rounded-[32px] bg-navy shadow-[0_44px_92px_-40px_rgba(0,0,0,0.9)] ring-1 ring-steel/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-steel focus-visible:ring-offset-2 focus-visible:ring-offset-midnight"
               >
                 <img
                   src={projectImage(nextProject)}

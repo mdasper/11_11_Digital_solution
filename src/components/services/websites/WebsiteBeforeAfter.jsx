@@ -6,13 +6,13 @@ import designDeskImg from '@/assets/stock/design-desk.jpg';
 
 export function WebsiteBeforeAfter() {
   return (
-    <section data-theme="light" className="relative overflow-hidden border-b border-navy/10 bg-cloud py-16 sm:py-24">
+    <section data-theme="dark" className="relative overflow-hidden bg-midnight py-16 text-white sm:py-24">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-44 bottom-0 h-96 w-96 rounded-full bg-steel/35 blur-3xl"
+        className="pointer-events-none absolute -left-44 bottom-0 h-96 w-96 rounded-full bg-teal/20 blur-3xl"
       />
       <div className="relative w-full px-[clamp(1.25rem,4vw,4.5rem)]">
-        <SectionHeader eyebrow="See the Difference" title="A basic template vs. a website made for you." />
+        <SectionHeader eyebrow="See the Difference" title="A basic template vs. a website made for you." dark />
 
         <FadeUp y={36}>
           <BeforeAfterSlider

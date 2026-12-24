@@ -117,21 +117,21 @@ export const ProcessSection = () => {
   return (
     <section
       ref={sectionRef}
-      data-theme="dark"
-      className="mesh-dark noise relative overflow-x-clip border-b border-white/10 bg-gradient-to-b from-midnight via-navy to-navy-deep py-20 text-white sm:py-28"
+      data-theme="light"
+      className="noise relative overflow-x-clip border-b border-navy/10 bg-gradient-to-b from-white via-cloud to-white py-20 text-navy sm:py-28"
     >
-      <AmbientBackground variant="dark" />
+      <AmbientBackground variant="light" />
       <div className="relative w-full px-[clamp(1.25rem,4vw,4.5rem)]">
         <FadeUp className="mx-auto mb-14 max-w-2xl text-center sm:mb-20">
-          <Eyebrow dark className="mb-5">How We Work</Eyebrow>
-          <LetterStream as="h2" className="font-display text-3xl font-extrabold tracking-[-0.025em] text-white sm:text-4xl md:text-5xl">
-            From first call to launch day, <span className="serif-accent bg-gradient-to-r from-[#A9CBDD] to-[#57C4CE] bg-clip-text text-[1.08em] text-transparent">simple and clear.</span>
+          <Eyebrow className="mb-5">How We Work</Eyebrow>
+          <LetterStream as="h2" className="font-display text-3xl font-extrabold tracking-[-0.025em] text-midnight sm:text-4xl md:text-5xl">
+            From first call to launch day, <span className="serif-accent bg-gradient-to-r from-[#146C7E] to-[#1D3550] bg-clip-text text-[1.08em] text-transparent">simple and clear.</span>
           </LetterStream>
         </FadeUp>
 
         <div className="relative">
           {/* Mobile line: track + scrubbed progress */}
-          <div aria-hidden="true" className="absolute bottom-4 left-5 top-4 w-0.5 rounded-full bg-white/15 md:hidden" />
+          <div aria-hidden="true" className="absolute bottom-4 left-5 top-4 w-0.5 rounded-full bg-navy/15 md:hidden" />
           <div
             ref={mobileLineRef}
             aria-hidden="true"
@@ -155,8 +155,8 @@ export const ProcessSection = () => {
             <path
               d="M60 0 C105 130, 15 260, 60 400 C105 540, 15 670, 60 800"
               fill="none"
-              stroke="#A9CBDD"
-              strokeOpacity="0.4"
+              stroke="#146C7E"
+              strokeOpacity="0.22"
               strokeWidth="3"
             />
             <path
@@ -180,13 +180,13 @@ export const ProcessSection = () => {
                     isLeft ? 'md:flex-row' : 'md:flex-row-reverse'
                   }`}
                 >
-                  <div className="process-node absolute left-5 z-10 flex h-11 w-11 -translate-x-1/2 items-center justify-center rounded-full bg-gradient-to-br from-teal to-navy font-display text-xs font-extrabold text-white shadow-[0_12px_28px_-8px_rgba(29,53,80,0.65)] ring-4 ring-navy md:left-1/2">
+                  <div className="process-node absolute left-5 z-10 flex h-11 w-11 -translate-x-1/2 items-center justify-center rounded-full bg-gradient-to-br from-teal to-navy font-display text-xs font-extrabold text-white shadow-[0_12px_28px_-8px_rgba(29,53,80,0.65)] ring-4 ring-white md:left-1/2">
                     {step.number}
                     <span aria-hidden="true" className="absolute inset-0 -z-10 animate-ping rounded-full bg-teal/30" />
                   </div>
 
                   <div
-                    className={`process-card group relative ml-14 w-full overflow-hidden rounded-[24px] border border-navy/10 bg-white/85 p-6 backdrop-blur-md transition-all duration-500 hover:-translate-y-1 hover:border-teal/35 sm:p-7 md:ml-0 md:w-[43%] ${CARD_SHADOW}`}
+                    className={`process-card group relative ml-14 w-full overflow-hidden rounded-[24px] border border-navy/15 bg-white p-6 transition-all duration-500 hover:-translate-y-1 hover:border-teal/35 sm:p-7 md:ml-0 md:w-[43%] ${CARD_SHADOW}`}
                   >
                     <span
                       aria-hidden="true"

@@ -182,7 +182,7 @@ const Contact = () => {
       content: (
         <a
           href={`tel:+${CONTACT_INFO.phoneRaw}`}
-          className="font-display text-lg font-bold tracking-[-0.01em] text-navy transition-colors duration-300 hover:text-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
+          className="font-display text-lg font-bold tracking-[-0.01em] text-white transition-colors duration-300 hover:text-steel focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-steel"
         >
           {CONTACT_INFO.phone}
         </a>
@@ -199,7 +199,7 @@ const Contact = () => {
           href={CONTACT_INFO.whatsappInquiryUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="group/link inline-flex items-center gap-1.5 font-display text-lg font-bold tracking-[-0.01em] text-navy transition-colors duration-300 hover:text-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
+          className="group/link inline-flex items-center gap-1.5 font-display text-lg font-bold tracking-[-0.01em] text-white transition-colors duration-300 hover:text-steel focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-steel"
         >
           Chat on WhatsApp
           <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5 motion-reduce:transition-none" aria-hidden="true" />
@@ -217,7 +217,7 @@ const Contact = () => {
           href={CONTACT_INFO.gmailComposeUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="group/link inline-flex items-center gap-1.5 break-all font-display text-base font-bold tracking-[-0.01em] text-navy transition-colors duration-300 hover:text-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
+          className="group/link inline-flex items-center gap-1.5 break-all font-display text-base font-bold tracking-[-0.01em] text-white transition-colors duration-300 hover:text-steel focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-steel"
         >
           {CONTACT_INFO.email}
           <ArrowUpRight className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5 motion-reduce:transition-none" aria-hidden="true" />
@@ -251,15 +251,15 @@ const Contact = () => {
       />
 
       {/* Contact cards */}
-      <section data-theme="light" className="border-b border-navy/10 bg-surface py-12 sm:py-16">
+      <section data-theme="dark" className="relative overflow-hidden bg-midnight py-12 text-white sm:py-16">
         <div className="w-full px-[clamp(1.25rem,4vw,4.5rem)]">
           <StaggerGroup className="grid grid-cols-1 gap-5 md:grid-cols-3">
             {contactCards.map(({ key, label, Icon, iconClass, copyText, content }) => (
               <StaggerItem key={key} className="h-full">
-                <div className="group relative flex h-full flex-col justify-between gap-7 overflow-hidden rounded-[28px] border border-navy/10 bg-cloud/80 p-6 shadow-[0_18px_50px_-28px_rgba(14,34,56,0.45)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:border-teal/40 hover:bg-white hover:shadow-[0_34px_72px_-32px_rgba(14,34,56,0.55)] motion-reduce:transform-none motion-reduce:transition-none sm:p-7">
+                <div className="group relative flex h-full flex-col justify-between gap-7 overflow-hidden rounded-[28px] border border-steel/20 bg-navy/60 p-6 shadow-[0_18px_50px_-28px_rgba(0,0,0,0.7)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:border-steel/45 hover:bg-navy/80 hover:shadow-[0_34px_72px_-32px_rgba(0,0,0,0.8)] motion-reduce:transform-none motion-reduce:transition-none sm:p-7">
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute -right-14 -top-14 h-32 w-32 rounded-full bg-steel/30 blur-2xl transition-transform duration-700 group-hover:scale-150 motion-reduce:transition-none"
+                    className="pointer-events-none absolute -right-14 -top-14 h-32 w-32 rounded-full bg-teal/25 blur-2xl transition-transform duration-700 group-hover:scale-150 motion-reduce:transition-none"
                   />
                   <div className="relative flex items-start justify-between gap-3">
                     <span
@@ -270,7 +270,7 @@ const Contact = () => {
                     <CopyButton text={copyText} />
                   </div>
                   <div className="relative">
-                    <div className="mb-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-teal">
+                    <div className="mb-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-steel">
                       {label}
                     </div>
                     {content}
@@ -283,7 +283,7 @@ const Contact = () => {
       </section>
 
       {/* Conversational form */}
-      <section data-theme="light" className="relative overflow-hidden bg-surface py-16 sm:py-24">
+      <section data-theme="light" className="relative overflow-hidden bg-cloud py-16 sm:py-24">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -left-44 top-24 h-96 w-96 rounded-full bg-steel/25 blur-3xl"

@@ -57,7 +57,7 @@ const Websites = () => {
       <WebsiteBuildJourney />
       <WebsiteExamples />
       <WebsitePackages />
-      <FaqAccordion items={faqs} eyebrow="Good to Know" title="Questions? Answered." />
+      <FaqAccordion items={faqs} eyebrow="Good to Know" title="Questions? Answered." dark />
       <FreeAuditCTA />
     </>
   );

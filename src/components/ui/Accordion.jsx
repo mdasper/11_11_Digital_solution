@@ -9,7 +9,7 @@ import { useReducedMotion } from '@/hooks/useReducedMotion';
  * FAQ accordion — springy height reveal, gradient-ring open state,
  * full aria wiring (expanded / controls / region).
  */
-export const Accordion = ({ items, allowMultiple = false, defaultOpenId = null, className }) => {
+export const Accordion = ({ items, allowMultiple = false, defaultOpenId = null, className, dark = false }) => {
   const [openIds, setOpenIds] = useState(() => (defaultOpenId ? [defaultOpenId] : []));
   const baseId = useId().replace(/[:]/g, '');
   const reducedMotion = useReducedMotion();
@@ -33,10 +33,14 @@ export const Accordion = ({ items, allowMultiple = false, defaultOpenId = null, 
           <div
             key={item.id}
             className={cn(
-              'overflow-hidden rounded-[22px] border bg-white transition-all duration-300 ease-brand',
-              isOpen
-                ? 'border-teal-vivid/40 shadow-lift ring-1 ring-teal-vivid/15'
-                : 'border-navy/[0.08] shadow-card hover:-translate-y-0.5 hover:border-steel/70 hover:shadow-lift'
+              'overflow-hidden rounded-[22px] border transition-all duration-300 ease-brand',
+              dark
+                ? isOpen
+                  ? 'border-teal-vivid/50 bg-navy/80 shadow-lift ring-1 ring-teal-vivid/20'
+                  : 'border-steel/20 bg-navy/60 hover:-translate-y-0.5 hover:border-steel/45 hover:bg-navy/80'
+                : isOpen
+                  ? 'border-teal-vivid/40 bg-white shadow-lift ring-1 ring-teal-vivid/15'
+                  : 'border-navy/[0.08] bg-white shadow-card hover:-translate-y-0.5 hover:border-steel/70 hover:shadow-lift'
             )}
           >
             <button
@@ -50,7 +54,7 @@ export const Accordion = ({ items, allowMultiple = false, defaultOpenId = null, 
               <span
                 className={cn(
                   'font-display text-base font-semibold transition-colors duration-200 sm:text-lg',
-                  isOpen ? 'text-teal-deep' : 'text-navy-deep'
+                  isOpen ? (dark ? 'text-steel' : 'text-teal-deep') : dark ? 'text-white' : 'text-navy-deep'
                 )}
               >
                 {item.question}
@@ -60,7 +64,9 @@ export const Accordion = ({ items, allowMultiple = false, defaultOpenId = null, 
                   'flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-all duration-300 ease-brand',
                   isOpen
                     ? 'rotate-180 bg-brand-grad text-white shadow-brand-glow'
-                    : 'bg-cloud text-teal-deep'
+                    : dark
+                      ? 'bg-white/10 text-steel ring-1 ring-steel/25'
+                      : 'bg-cloud text-teal-deep'
                 )}
                 aria-hidden="true"
               >
@@ -85,7 +91,7 @@ export const Accordion = ({ items, allowMultiple = false, defaultOpenId = null, 
                   }}
                   className="overflow-hidden"
                 >
-                  <div className="mx-5 border-t border-navy/[0.07] pb-6 pt-4 text-sm leading-relaxed text-muted sm:mx-7 sm:text-base">
+                  <div className={cn('mx-5 border-t pb-6 pt-4 text-sm leading-relaxed sm:mx-7 sm:text-base', dark ? 'border-white/10 text-steel/95' : 'border-navy/[0.07] text-muted')}>
                     {item.answer}
                   </div>
                 </motion.div>

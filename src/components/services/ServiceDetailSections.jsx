@@ -47,16 +47,16 @@ export function SectionHeader({ eyebrow, title, dark = false, center = false }) 
 
 /* Deliverables as a bento: first item is the hero tile — photographic
    (navy-washed) when `image` is passed, gradient otherwise. */
-export function DeliverablesBento({ items = [], eyebrow = "What You Get", title, image, imageAlt = '' }) {
+export function DeliverablesBento({ items = [], eyebrow = "What You Get", title, image, imageAlt = '', dark = false }) {
   if (!items.length) return null;
   return (
-    <section data-theme="light" className="relative overflow-hidden border-b border-navy/10 bg-surface py-16 sm:py-24">
+    <section data-theme={dark ? 'dark' : 'light'} className={`relative overflow-hidden py-16 sm:py-24 ${dark ? 'bg-midnight text-white' : 'border-b border-navy/10 bg-surface'}`}>
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -right-40 -top-40 h-96 w-96 rounded-full bg-steel/25 blur-3xl"
       />
       <div className="relative w-full px-[clamp(1.25rem,4vw,4.5rem)]">
-        <SectionHeader eyebrow={eyebrow} title={title} />
+        <SectionHeader eyebrow={eyebrow} title={title} dark={dark} />
         <StaggerGroup className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((item, idx) =>
             idx === 0 ? (
@@ -96,16 +96,16 @@ export function DeliverablesBento({ items = [], eyebrow = "What You Get", title,
             ) : (
               <StaggerItem key={item}>
                 <div
-                  className={`group flex h-full items-start gap-3.5 rounded-[28px] border border-navy/10 bg-cloud/70 p-6 transition-all duration-500 ${EASE_CLASS} hover:-translate-y-1.5 hover:border-teal/40 hover:bg-white ${CARD_SHADOW} motion-reduce:transform-none motion-reduce:transition-none`}
+                  className={`group flex h-full items-start gap-3.5 rounded-[28px] border p-6 transition-all duration-500 ${EASE_CLASS} hover:-translate-y-1.5 hover:border-teal/40 motion-reduce:transform-none motion-reduce:transition-none ${dark ? 'border-steel/20 bg-navy/60 hover:bg-navy/80' : `border-navy/10 bg-cloud/70 hover:bg-white ${CARD_SHADOW}`}`}
                 >
-                  <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-teal shadow-[0_8px_20px_-10px_rgba(29,53,80,0.5)] transition-all duration-500 group-hover:bg-[linear-gradient(135deg,#146C7E,#1D3550)] group-hover:text-white motion-reduce:transition-none">
+                  <span className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full shadow-[0_8px_20px_-10px_rgba(29,53,80,0.5)] transition-all duration-500 group-hover:bg-[linear-gradient(135deg,#146C7E,#1D3550)] group-hover:text-white motion-reduce:transition-none ${dark ? 'bg-white/10 text-steel ring-1 ring-steel/30' : 'bg-white text-teal'}`}>
                     <CheckCircle2 className="h-[18px] w-[18px]" aria-hidden="true" />
                   </span>
                   <div>
-                    <span className="mb-1 block font-mono text-[11px] font-bold tracking-[0.2em] text-teal/80">
+                    <span className={`mb-1 block font-mono text-[11px] font-bold tracking-[0.2em] ${dark ? 'text-steel' : 'text-teal/80'}`}>
                       {String(idx + 1).padStart(2, '0')}
                     </span>
-                    <p className="font-body text-[15px] font-medium leading-relaxed text-navy/90">{item}</p>
+                    <p className={`font-body text-[15px] font-medium leading-relaxed ${dark ? 'text-white/90' : 'text-navy/90'}`}>{item}</p>
                   </div>
                 </div>
               </StaggerItem>
@@ -202,16 +202,16 @@ export function ProcessSteps({ steps = [], eyebrow = 'How We Work', title, dark 
 }
 
 /* Package cards with a scaled, glowing popular tier. Prices come from data only. */
-export function PackageCards({ packages = [], eyebrow = 'Simple Pricing', title, popularLabel = 'Most Popular' }) {
+export function PackageCards({ packages = [], eyebrow = 'Simple Pricing', title, popularLabel = 'Most Popular', dark = false }) {
   if (!packages.length) return null;
   return (
-    <section data-theme="light" className="relative overflow-hidden bg-cloud py-16 sm:py-24">
+    <section data-theme={dark ? 'dark' : 'light'} className={`relative overflow-hidden py-16 sm:py-24 ${dark ? 'bg-midnight text-white' : 'bg-cloud'}`}>
       <div
         aria-hidden="true"
         className="pointer-events-none absolute left-1/2 top-24 h-80 w-[42rem] max-w-none -translate-x-1/2 rounded-full bg-steel/30 blur-3xl"
       />
       <div className="relative w-full px-[clamp(1.25rem,4vw,4.5rem)]">
-        <SectionHeader eyebrow={eyebrow} title={title} />
+        <SectionHeader eyebrow={eyebrow} title={title} dark={dark} />
         <StaggerGroup className="grid grid-cols-1 items-stretch gap-5 pt-2 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
           {packages.map((pkg) => {
             const popular = Boolean(pkg.isPopular);
@@ -221,7 +221,9 @@ export function PackageCards({ packages = [], eyebrow = 'Simple Pricing', title,
                   className={`group relative flex h-full flex-col justify-between gap-7 overflow-hidden rounded-[28px] p-7 transition-all duration-500 ${EASE_CLASS} hover:-translate-y-2 motion-reduce:transform-none motion-reduce:transition-none sm:p-8 ${
                     popular
                       ? 'bg-[linear-gradient(160deg,#1D3550_0%,#0E2238_100%)] text-white shadow-[0_40px_80px_-32px_rgba(14,34,56,0.75)] ring-2 ring-teal/70 lg:-translate-y-3 lg:scale-[1.03] lg:hover:-translate-y-5'
-                      : `border border-navy/10 bg-white text-navy hover:border-teal/40 ${CARD_SHADOW}`
+                      : dark
+                        ? 'border border-steel/20 bg-navy/60 text-white hover:border-steel/45 hover:bg-navy/80'
+                        : `border border-navy/10 bg-white text-navy hover:border-teal/40 ${CARD_SHADOW}`
                   }`}
                 >
                   {popular && (
@@ -248,19 +250,19 @@ export function PackageCards({ packages = [], eyebrow = 'Simple Pricing', title,
                     <div className="font-display text-4xl font-extrabold tabular-nums tracking-[-0.03em]">
                       ₹{pkg.priceINR.toLocaleString('en-IN')}
                       {pkg.period && (
-                        <span className={`ml-1.5 text-sm font-medium tracking-normal ${popular ? 'text-steel' : 'text-navy/60'}`}>
+                        <span className={`ml-1.5 text-sm font-medium tracking-normal ${popular || dark ? 'text-steel' : 'text-navy/60'}`}>
                           {pkg.period}
                         </span>
                       )}
                     </div>
-                    <p className={`font-body text-sm leading-relaxed ${popular ? 'text-steel' : 'text-navy/75'}`}>
+                    <p className={`font-body text-sm leading-relaxed ${popular || dark ? 'text-steel' : 'text-navy/75'}`}>
                       {pkg.tagline}
                     </p>
-                    <ul className={`space-y-2.5 border-t pt-5 ${popular ? 'border-white/15' : 'border-navy/10'}`}>
+                    <ul className={`space-y-2.5 border-t pt-5 ${popular || dark ? 'border-white/15' : 'border-navy/10'}`}>
                       {pkg.features.map((feat) => (
                         <li key={feat} className="flex items-start gap-2.5 font-body text-sm leading-relaxed">
                           <CheckCircle2
-                            className={`mt-0.5 h-4 w-4 shrink-0 ${popular ? 'text-steel' : 'text-teal'}`}
+                            className={`mt-0.5 h-4 w-4 shrink-0 ${popular || dark ? 'text-steel' : 'text-teal'}`}
                             aria-hidden="true"
                           />
                           <span>{feat}</span>
@@ -292,24 +294,28 @@ export function PackageCards({ packages = [], eyebrow = 'Simple Pricing', title,
 }
 
 /* Animated FAQ accordion (height + icon motion, reduced-motion safe). */
-export function FaqAccordion({ items = [], eyebrow = 'Good to Know', title = 'Questions? Answered.' }) {
+export function FaqAccordion({ items = [], eyebrow = 'Good to Know', title = 'Questions? Answered.', dark = false }) {
   const [openId, setOpenId] = useState(items[0]?.id ?? null);
   const reduced = useReducedMotion();
   if (!items.length) return null;
   return (
-    <section data-theme="light" className="border-t border-navy/10 bg-surface py-16 sm:py-24">
+    <section data-theme={dark ? 'dark' : 'light'} className={`relative overflow-hidden py-16 sm:py-24 ${dark ? 'bg-midnight text-white' : 'border-t border-navy/10 bg-surface'}`}>
       <div className="w-full px-[clamp(1.25rem,4vw,4.5rem)]">
-        <SectionHeader eyebrow={eyebrow} title={title} center />
+        <SectionHeader eyebrow={eyebrow} title={title} center dark={dark} />
         <StaggerGroup className="space-y-3.5">
           {items.map((item) => {
             const isOpen = openId === item.id;
             return (
               <StaggerItem key={item.id}>
                 <div
-                  className={`overflow-hidden rounded-[24px] border bg-white transition-all duration-500 ${EASE_CLASS} motion-reduce:transition-none ${
-                    isOpen
-                      ? 'border-teal/45 shadow-[0_24px_50px_-28px_rgba(29,53,80,0.5)]'
-                      : 'border-navy/10 shadow-[0_10px_30px_-22px_rgba(14,34,56,0.4)] hover:border-teal/35'
+                  className={`overflow-hidden rounded-[24px] border transition-all duration-500 ${EASE_CLASS} motion-reduce:transition-none ${
+                    dark
+                      ? isOpen
+                        ? 'border-teal/60 bg-navy/80 shadow-[0_24px_50px_-28px_rgba(0,0,0,0.8)]'
+                        : 'border-steel/20 bg-navy/60 hover:border-steel/45 hover:bg-navy/80'
+                      : isOpen
+                        ? 'border-teal/45 bg-white shadow-[0_24px_50px_-28px_rgba(29,53,80,0.5)]'
+                        : 'border-navy/10 bg-white shadow-[0_10px_30px_-22px_rgba(14,34,56,0.4)] hover:border-teal/35'
                   }`}
                 >
                   <button
@@ -319,14 +325,16 @@ export function FaqAccordion({ items = [], eyebrow = 'Good to Know', title = 'Qu
                     aria-controls={`faq-panel-${item.id}`}
                     className="flex min-h-[56px] w-full items-center justify-between gap-4 px-5 py-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-teal sm:px-7 sm:py-5"
                   >
-                    <span className="font-display text-base font-semibold tracking-[-0.01em] text-navy sm:text-lg">
+                    <span className={`font-display text-base font-semibold tracking-[-0.01em] sm:text-lg ${dark ? 'text-white' : 'text-navy'}`}>
                       {item.question}
                     </span>
                     <span
                       className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-all duration-500 ${EASE_CLASS} motion-reduce:transition-none ${
                         isOpen
-                          ? 'rotate-45 bg-[linear-gradient(135deg,#146C7E,#1D3550)] text-white'
-                          : 'bg-cloud text-teal'
+                          ? 'rotate-45 bg-[linear-gradient(135deg,#146C7E,#1D3550)] text-white ring-1 ring-steel/40'
+                          : dark
+                            ? 'bg-white/10 text-steel ring-1 ring-steel/25'
+                            : 'bg-cloud text-teal'
                       }`}
                       aria-hidden="true"
                     >
@@ -343,7 +351,7 @@ export function FaqAccordion({ items = [], eyebrow = 'Good to Know', title = 'Qu
                         transition={{ duration: reduced ? 0 : 0.45, ease: EASE.out }}
                         className="overflow-hidden"
                       >
-                        <p className="max-w-3xl border-t border-navy/[0.07] px-5 pb-6 pt-4 font-body text-sm leading-relaxed text-navy/80 sm:px-7 sm:text-base">
+                        <p className={`max-w-3xl border-t px-5 pb-6 pt-4 font-body text-sm leading-relaxed sm:px-7 sm:text-base ${dark ? 'border-white/10 text-steel/95' : 'border-navy/[0.07] text-navy/80'}`}>
                           {item.answer}
                         </p>
                       </motion.div>
