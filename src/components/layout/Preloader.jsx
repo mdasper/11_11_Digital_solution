@@ -4,7 +4,6 @@ import logoImg from '@/assets/logo-light-enhanced.png';
 import { LetterStream } from '@/components/motion/LetterStream';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 
-const SESSION_KEY = '1111_preloader_seen';
 const SERVICES = ['Websites', 'Ads', 'Reels', 'Editing'];
 
 // Deterministic particles: premium depth without random layout shifts.
@@ -14,18 +13,11 @@ const PARTICLES = [
   [83, 38, 2, 0.7], [91, 78, 4, 0.5], [95, 16, 2, 0.25], [5, 52, 2, 0.75],
 ];
 
-const hasSeenPreloader = () => {
-  try {
-    return sessionStorage.getItem(SESSION_KEY) === '1';
-  } catch {
-    return false;
-  }
-};
-
 export const Preloader = ({ onComplete, onExitStart }) => {
   const prefersReducedMotion = useReducedMotion();
-  const [alreadySeen] = useState(hasSeenPreloader);
-  const [phase, setPhase] = useState(alreadySeen ? 'done' : 'entering');
+  // Welcome screen shows on every load / refresh, as requested.
+  const alreadySeen = false;
+  const [phase, setPhase] = useState('entering');
   const [progress, setProgress] = useState(prefersReducedMotion ? 100 : 0);
   const [serviceIndex, setServiceIndex] = useState(0);
 
@@ -50,11 +42,6 @@ export const Preloader = ({ onComplete, onExitStart }) => {
     document.body.style.overflow = '';
     document.documentElement.style.overflow = '';
     window.__lenis?.start?.();
-    try {
-      sessionStorage.setItem(SESSION_KEY, '1');
-    } catch {
-      // Storage can be unavailable in restricted browser contexts.
-    }
     onCompleteRef.current?.();
   };
 
