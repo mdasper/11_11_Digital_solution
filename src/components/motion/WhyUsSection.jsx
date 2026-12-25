@@ -72,7 +72,7 @@ const WHY_TILES = [
     description:
       'Clear prices, honest timelines, and support you can count on after launch.',
     icon: ShieldCheck,
-    span: 'lg:col-span-4',
+    span: 'sm:col-span-2 lg:col-span-4',
     style: { backgroundImage: 'linear-gradient(135deg, rgba(27,154,170,0.22) 0%, rgba(255,255,255,0.06) 100%)' },
     text: 'text-white',
     muted: 'text-steel',
@@ -102,7 +102,7 @@ function WhyTile({ tile, index, activeOnTouch, reducedMotion }) {
       style={tile.style}
       onMouseMove={handleMove}
       onMouseLeave={() => setSpot((s) => ({ ...s, on: false }))}
-      className={`${tile.span} ${tile.text} group relative flex h-full flex-col justify-between gap-8 overflow-hidden rounded-[28px] border border-white/10 p-7 shadow-[0_18px_44px_-22px_rgba(0,0,0,0.55)] transition-all duration-500 hover:-translate-y-1.5 hover:border-white/20 hover:shadow-[0_32px_64px_-26px_rgba(0,0,0,0.7)] sm:p-8`}
+      className={`${tile.span} ${tile.text} group relative flex h-full flex-col justify-start gap-4 overflow-hidden rounded-[24px] border border-white/10 p-5 shadow-[0_18px_44px_-22px_rgba(0,0,0,0.55)] transition-all duration-500 hover:-translate-y-1.5 hover:border-white/20 hover:shadow-[0_32px_64px_-26px_rgba(0,0,0,0.7)] sm:p-6`}
     >
       {/* Cursor spotlight */}
       <div
@@ -122,7 +122,7 @@ function WhyTile({ tile, index, activeOnTouch, reducedMotion }) {
 
       <div className="relative flex items-center justify-between">
         <div
-          className={`flex h-[52px] w-[52px] items-center justify-center rounded-2xl border p-3 shadow-sm transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110 ${tile.badge}`}
+          className={`flex h-11 w-11 items-center justify-center rounded-2xl border p-3 shadow-sm transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110 ${tile.badge}`}
         >
           <Icon
             className={`h-6 w-6 ${reducedMotion ? '' : activeOnTouch ? 'animate-pulse' : tile.iconHover}`}
@@ -131,7 +131,7 @@ function WhyTile({ tile, index, activeOnTouch, reducedMotion }) {
       </div>
 
       <div className="relative">
-        <h3 className="mb-2 font-display text-xl font-extrabold tracking-tight sm:text-2xl">
+        <h3 className="mb-2 font-display text-lg font-extrabold tracking-tight sm:text-xl">
           {tile.title}
         </h3>
         <p className={`font-body text-sm leading-relaxed sm:text-base ${tile.muted}`}>
@@ -172,11 +172,11 @@ export const WhyUsSection = () => {
     <section
       ref={sectionRef}
       data-theme="dark"
-      className="mesh-dark noise relative overflow-x-clip border-b border-white/10 bg-gradient-to-b from-midnight via-navy to-navy-deep py-20 text-white sm:py-28"
+      className="mesh-dark noise relative overflow-x-clip border-b border-white/10 bg-gradient-to-b from-midnight via-navy to-navy-deep py-14 text-white sm:py-16"
     >
       <AmbientBackground variant="dark" />
       <div className="relative w-full px-[clamp(1.25rem,4vw,4.5rem)]">
-        <div className="mb-12 grid grid-cols-1 items-end gap-8 sm:mb-16 lg:grid-cols-12 lg:gap-10">
+        <div className="mb-8 grid grid-cols-1 items-center gap-8 sm:mb-10 lg:grid-cols-12 lg:gap-10">
           <FadeUp className="max-w-2xl lg:col-span-7">
             <Eyebrow dark className="mb-5">Why Choose Us</Eyebrow>
             <LetterStream as="h2" className="font-display text-3xl font-extrabold tracking-[-0.025em] text-white sm:text-4xl md:text-5xl">
@@ -188,7 +188,7 @@ export const WhyUsSection = () => {
           </FadeUp>
 
           <FadeUp delay={0.12} className="relative lg:col-span-5">
-            <figure className="group relative aspect-[16/10] overflow-hidden rounded-[26px] bg-midnight ring-1 ring-white/15 shadow-[0_30px_60px_-26px_rgba(0,0,0,0.7)]">
+            <figure className="group relative aspect-[16/9] max-h-[320px] w-full overflow-hidden rounded-[26px] bg-midnight ring-1 ring-white/15 shadow-[0_30px_60px_-26px_rgba(0,0,0,0.7)]">
               <img
                 src={whyusHandshakeImg}
                 alt="Shaking hands with a client at the start of a project"
@@ -197,7 +197,7 @@ export const WhyUsSection = () => {
                 className="h-full w-full object-cover transition-transform duration-[1100ms] ease-out motion-safe:group-hover:scale-110"
               />
               <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,transparent_58%,rgba(16,42,68,0.68)_100%)]" />
-              <figcaption className="absolute bottom-3.5 left-3.5 rounded-full bg-midnight/55 px-3 py-1 font-body text-[10px] font-bold uppercase tracking-[0.18em] text-steel backdrop-blur-md">
+              <figcaption className="absolute bottom-3.5 left-3.5 sm:left-32 rounded-full bg-midnight/55 px-3 py-1 font-body text-[10px] font-bold uppercase tracking-[0.18em] text-steel backdrop-blur-md">
                 Direct, personal, responsible
               </figcaption>
             </figure>
@@ -211,7 +211,7 @@ export const WhyUsSection = () => {
           </FadeUp>
         </div>
 
-        <div className="grid grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-4 lg:grid-cols-12">
           {WHY_TILES.map((tile, index) => (
             <FadeUp key={tile.id} delay={index * 0.09} y={30} className={`${tile.span} h-full`}>
               <WhyTile

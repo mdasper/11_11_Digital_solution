@@ -21,30 +21,30 @@ import bentoEditingInsetImg from '@/assets/unique/c-bento-editing-inset.jpg';
 const SERVICE_PHOTOS = {
   websites: {
     main: bentoWebsitesMainImg,
-    mainAlt: 'Designer sketching a website wireframe layout on paper',
+    mainAlt: 'Website pages open on a laptop screen during development',
     inset: bentoWebsitesInsetImg,
-    insetAlt: 'Developer building the website on a laptop beside a phone',
+    insetAlt: 'Website programming code on a laptop screen',
     insetClass: 'aspect-[4/3] w-[40%]',
   },
   marketing: {
     main: bentoMarketingMainImg,
-    mainAlt: 'Marketing analytics charts and growth graphs on a laptop screen',
+    mainAlt: 'Digital marketing analytics dashboard on a tablet',
     inset: bentoMarketingInsetImg,
-    insetAlt: 'Online marketing campaign being reviewed on a tablet',
+    insetAlt: 'Campaign growth charts and performance graphs',
     insetClass: 'aspect-[4/3] w-[40%]',
   },
   reels: {
     main: bentoReelsMainImg,
-    mainAlt: 'Film crew shooting a vertical reel on a professional camera',
+    mainAlt: 'Creator filming a vertical reel on a smartphone on a tripod',
     inset: bentoReelsInsetImg,
-    insetAlt: 'Creator recording a podcast reel into a studio microphone',
-    insetClass: 'aspect-[3/4] w-[27%]',
+    insetAlt: 'Creator recording a reel with a smartphone and ring light',
+    insetClass: 'aspect-[4/3] w-[40%]',
   },
   editing: {
     main: bentoEditingMainImg,
-    mainAlt: 'Broadcast camera on a studio video shoot',
+    mainAlt: 'Video editing timeline with clips and audio waveforms on screen',
     inset: bentoEditingInsetImg,
-    insetAlt: 'Film clapperboard marking the start of a take',
+    insetAlt: 'Editors colour grading video on dual monitors',
     insetClass: 'aspect-[4/3] w-[40%]',
   },
 };
@@ -348,7 +348,7 @@ export const ServicesBento = () => {
                           <img
                             src={photo ? photo.main : service.image}
                             alt={photo ? photo.mainAlt : service.title}
-                            loading="lazy"
+                            loading="eager"
                             decoding="async"
                             className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1100ms] ease-out motion-safe:group-hover:scale-110"
                           />
@@ -365,7 +365,7 @@ export const ServicesBento = () => {
                             <img
                               src={photo.inset}
                               alt={photo.insetAlt}
-                              loading="lazy"
+                              loading="eager"
                               decoding="async"
                               className={`absolute bottom-3 right-3 z-10 rotate-2 rounded-xl object-cover shadow-[0_18px_36px_-14px_rgba(14,34,56,0.75)] ring-2 ring-white/80 transition-transform duration-700 ease-out motion-safe:group-hover:rotate-0 motion-safe:group-hover:scale-105 ${photo.insetClass}`}
                             />

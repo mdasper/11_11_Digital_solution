@@ -52,18 +52,18 @@ const SERVICE_IMAGERY = {
   },
   reels: {
     hero: servicesReelsHeroImg,
-    heroAlt: 'Film crew shooting vertical reels content on set',
+    heroAlt: 'Smartphone on a tripod recording a vertical reel',
     duo: [
-      { src: servicesReelsPodcastImg, alt: 'Creator recording short-form video with a studio microphone' },
-      { src: servicesReelsClapperImg, alt: 'Clapperboard on a video production set' },
+      { src: servicesReelsPodcastImg, alt: 'Creator filming a reel on a smartphone with a ring light' },
+      { src: servicesReelsClapperImg, alt: 'Hands filming vertical video on a smartphone' },
     ],
   },
   editing: {
     hero: servicesEditingHeroImg,
-    heroAlt: 'Cinema camera on a studio production set',
+    heroAlt: 'Video editor working on a timeline and colour grading monitors',
     duo: [
-      { src: servicesEditingClapperImg, alt: 'Clapperboard marking a take before the edit' },
-      { src: servicesEditingFootageImg, alt: 'Raw production footage ready for post-production' },
+      { src: servicesEditingClapperImg, alt: 'Editor at a dual-monitor video editing workstation' },
+      { src: servicesEditingFootageImg, alt: 'Close-up of a video editing timeline and audio waveform' },
     ],
   },
 };

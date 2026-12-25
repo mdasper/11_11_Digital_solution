@@ -52,3 +52,6 @@ CTA image source pages:
 - `d-cta-work-2.jpg` — https://ifreephoto.com/search.php?query=storting
 - `d-cta-work-3.jpg` — https://smartwealthlane.blogspot.com/2025/11/step-by-step-guide-to-start-freelancing.html
 - `c-manifesto-strip-ads.jpg` — Pexels photo 6476260 (replaced plain image 2026-12-25)
+
+## What We Do related service images (2026-12-25)
+Pexels photo IDs: websites 3584998/34803966, marketing 6476247/590041, reels 8359967/6333683, editing 11553189/8102691; services reels 17094499/13929352/13929364, services editing 8102676/8100053/29505140; detail heroes reels 4910386, editing 8100339.
