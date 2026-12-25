@@ -11,12 +11,12 @@ import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { FadeUp } from '@/components/motion/FadeUp';
 import { LetterStream } from '@/components/motion/LetterStream';
 import { Eyebrow } from '@/components/services/ServiceDetailSections';
-import designDeskImg from '@/assets/unique/a-work-hero.jpg';
-import heroTeamImg from '@/assets/unique/a-work-team.jpg';
-import studioCameraImg from '@/assets/unique/a-work-camera.jpg';
-import teamMeetingImg from '@/assets/unique/a-work-strategy.jpg';
+import designDeskImg from '@/assets/unique/v19-work-hero.jpg';
+import heroTeamImg from '@/assets/unique/v19-work-studio.jpg';
+import studioCameraImg from '@/assets/unique/v19-work-production.jpg';
+import teamMeetingImg from '@/assets/unique/v19-work-strategy.jpg';
 import ctaImg1 from '@/assets/unique/d-cta-work-1.jpg';
-import ctaImg2 from '@/assets/unique/d-cta-work-2.jpg';
+import ctaImg2 from '@/assets/unique/v19-work-cta.jpg';
 import ctaImg3 from '@/assets/unique/d-cta-work-3.jpg';
 
 const projectImage = (project) => project.featuredImage || project.mockupImage || project.image;
@@ -74,7 +74,7 @@ const Work = () => {
         intro="Take a look at live websites we built for five clients: a hospital, a coffee exporter, a garment exporter, a video studio and an online academy."
         shape="ribbon"
         image={designDeskImg}
-        imageAlt="Creative studio workspace with a laptop and design materials"
+        imageAlt="Team designing website screens together"
         imageCaption="Live websites, real clients"
       />
 

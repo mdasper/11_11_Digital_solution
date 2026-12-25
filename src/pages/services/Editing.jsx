@@ -5,13 +5,13 @@ import { MoveHorizontal, ArrowUpRight } from 'lucide-react';
 import { EDITING_DATA } from '@/data/editing';
 import { SERVICES } from '@/data/services';
 import { FAQS } from '@/data/faqs';
-import editingHeroCameraImg from '@/assets/unique/c-editing-hero-camera.jpg';
+import editingHeroCameraImg from '@/assets/unique/v19-edit-hero.jpg';
 import editingOnsetImg from '@/assets/unique/c-editing-onset.jpg';
-import editingGradedFrameImg from '@/assets/unique/c-editing-graded-frame.jpg';
-import editingFrameDecorImg from '@/assets/unique/c-editing-frame-decor.jpg';
-import editingCtaClapperImg from '@/assets/unique/c-editing-cta-clapper.jpg';
+import editingGradedFrameImg from '@/assets/unique/v19-edit-grade.jpg';
+import editingFrameDecorImg from '@/assets/unique/v19-edit-grade.jpg';
+import editingCtaClapperImg from '@/assets/unique/c-editing-footage-bg.jpg';
 import editingFilmingImg from '@/assets/unique/c-editing-filming.jpg';
-import editingFootageBgImg from '@/assets/unique/c-editing-footage-bg.jpg';
+import editingFootageBgImg from '@/assets/unique/v19-edit-timeline.jpg';
 import editingDeskImg from '@/assets/unique/c-editing-desk.jpg';
 import { PageHero } from '@/components/layout/PageHero';
 import { FreeAuditCTA } from '@/components/motion/FreeAuditCTA';
@@ -25,7 +25,7 @@ import {
 } from '@/components/services/ServiceDetailSections';
 import { gsap } from '@/lib/gsap';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
-import ctaImg1 from '@/assets/unique/d-cta-editing-1.jpg';
+import ctaImg1 from '@/assets/unique/v19-edit-cta.jpg';
 import ctaImg2 from '@/assets/unique/d-cta-editing-2.jpg';
 import ctaImg3 from '@/assets/unique/d-cta-editing-3.jpg';
 
@@ -90,7 +90,7 @@ const Editing = () => {
         intro={EDITING_DATA.hero.intro}
         shape="ribbon"
         image={editingHeroCameraImg}
-        imageAlt="Cinema camera on a studio production set"
+        imageAlt="Video editor working on a timeline with colour tools"
         imageCaption="Colour · Sound · Story"
       />
 
@@ -108,7 +108,7 @@ const Editing = () => {
               ref={gradeRef}
               role="slider"
               tabIndex={0}
-              aria-label="Compare raw LOG footage and graded footage"
+              aria-label="Drag to compare the same footage before and after colour grading"
               aria-valuemin={0}
               aria-valuemax={100}
               aria-valuenow={gradePos}
@@ -135,7 +135,7 @@ const Editing = () => {
             >
               <img
                 src={editingGradedFrameImg}
-                alt="Graded cinema frame from a production set"
+                alt="Same footage after colour grading — rich and vibrant"
                 loading="lazy"
                 decoding="async"
                 className="absolute inset-0 h-full w-full object-cover"
@@ -151,15 +151,15 @@ const Editing = () => {
                   alt=""
                   loading="lazy"
                   decoding="async"
-                  className="h-full w-full object-cover brightness-105 contrast-[0.78] saturate-[0.35]"
+                  className="h-full w-full object-cover brightness-110 contrast-[0.72] saturate-[0.18]"
                 />
               </div>
 
               <span className="absolute left-5 top-5 rounded-full bg-midnight/65 px-3.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-white ring-1 ring-white/25 backdrop-blur-md">
-                Before
+                Before · Dull
               </span>
               <span className="absolute right-5 top-5 rounded-full bg-teal/80 px-3.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-white ring-1 ring-white/25 backdrop-blur-md">
-                After
+                After · Rich
               </span>
 
               <div
@@ -240,15 +240,16 @@ const Editing = () => {
           className="pointer-events-none absolute -left-44 top-0 h-96 w-96 rounded-full bg-teal/20 blur-3xl"
         />
         <div className="relative w-full px-[clamp(1.25rem,4vw,4.5rem)]">
-          <SectionHeader eyebrow="Inside the Edit" title="How your video comes together." dark />
+          <SectionHeader eyebrow="What We Fix" title="We make your video easy to watch." dark />
+          <p className="-mt-6 mb-10 max-w-2xl font-body text-base leading-relaxed text-steel sm:-mt-8">You send the raw video. We remove the boring parts, fix the colour and sound, add clear words on screen, and give it back ready to post.</p>
 
           <FadeUp y={32}>
             <div className="relative space-y-5 overflow-hidden rounded-[32px] border border-steel/25 bg-navy/70 p-6 shadow-[0_44px_100px_-44px_rgba(0,0,0,0.9)] sm:p-8">
               {/* Time ruler */}
-              <div className="flex justify-between border-b border-white/10 pb-3 font-mono text-[10px] font-bold tracking-[0.14em] text-steel/70" aria-hidden="true">
-                {['00:00', '00:15', '00:30', '00:45', '01:00'].map((mark) => (
-                  <span key={mark}>{mark}</span>
-                ))}
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4 font-body text-sm font-semibold text-steel">
+                <span>Your raw video</span>
+                <span aria-hidden="true" className="text-teal">→ we edit →</span>
+                <span className="text-white">Finished video, ready to post</span>
               </div>
 
               {/* Playhead */}

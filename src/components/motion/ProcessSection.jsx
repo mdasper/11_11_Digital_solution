@@ -8,10 +8,10 @@ import discoverSvg from '@/assets/process/discover.svg';
 import designSvg from '@/assets/process/design.svg';
 import buildSvg from '@/assets/process/build.svg';
 import launchSvg from '@/assets/process/launch.svg';
-import processListenImg from '@/assets/unique/v18-process-listen.jpg';
-import processDesignImg from '@/assets/unique/v18-process-design.jpg';
-import processBuildImg from '@/assets/unique/v18-process-build.jpg';
-import processLaunchImg from '@/assets/unique/v18-process-launch.jpg';
+import processListenImg from '@/assets/unique/v19-process-listen.jpg';
+import processDesignImg from '@/assets/unique/v19-process-design.jpg';
+import processBuildImg from '@/assets/unique/v19-process-build.jpg';
+import processLaunchImg from '@/assets/unique/v19-process-launch.jpg';
 
 const STEPS = [
   {

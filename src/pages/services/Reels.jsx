@@ -19,13 +19,13 @@ import {
 } from '@/components/services/ServiceDetailSections';
 import { EASE } from '@/lib/motion';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
-import reelsPosterFilmingImg from '@/assets/unique/c-reels-poster-filming.jpg';
-import reelsHeroImg from '@/assets/unique/c-reels-hero.jpg';
-import reelsPosterPodcastImg from '@/assets/unique/c-reels-poster-podcast.jpg';
-import reelsPodcastImg from '@/assets/unique/c-reels-podcast.jpg';
-import reelsPosterCameraImg from '@/assets/unique/c-reels-poster-camera.jpg';
+import reelsPosterFilmingImg from '@/assets/unique/v19-reels-product.jpg';
+import reelsHeroImg from '@/assets/unique/v19-reels-hero.jpg';
+import reelsPosterPodcastImg from '@/assets/unique/v19-reels-story.jpg';
+import reelsPodcastImg from '@/assets/unique/v19-reels-setup.jpg';
+import reelsPosterCameraImg from '@/assets/unique/v19-reels-behind.jpg';
 import reelsCtaCameraImg from '@/assets/unique/c-reels-cta-camera.jpg';
-import reelsBgClapperImg from '@/assets/unique/c-reels-bg-clapper.jpg';
+import reelsBgClapperImg from '@/assets/unique/v19-reels-studio.jpg';
 import ctaImg1 from '@/assets/unique/d-cta-reels-1.jpg';
 import ctaImg2 from '@/assets/unique/d-cta-reels-2.jpg';
 import ctaImg3 from '@/assets/unique/d-cta-reels-3.jpg';
@@ -74,12 +74,12 @@ const Reels = () => {
         intro={REELS_DATA.hero.intro}
         shape="orbit"
         image={reelsHeroImg}
-        imageAlt="Film crew shooting vertical reels content on set"
+        imageAlt="Creator filming a vertical reel with a phone and ring light"
         imageCaption="Plan · Film · Post"
       />
 
       {/* Phone frames */}
-      <section data-theme="dark" className="relative overflow-hidden bg-midnight py-16 text-white sm:py-24">
+      <section data-theme="dark" className="relative overflow-hidden bg-midnight py-14 text-white sm:py-20">
         <img
           src={reelsBgClapperImg}
           alt=""
@@ -105,18 +105,18 @@ const Reels = () => {
         <div className="relative w-full px-[clamp(1.25rem,4vw,4.5rem)]">
           <SectionHeader eyebrow="Made for Phones" title="Tap any video to see it bigger." dark />
 
-          <StaggerGroup className="grid grid-cols-1 gap-6 sm:grid-cols-3 sm:gap-8">
+          <StaggerGroup className="mx-auto grid max-w-3xl grid-cols-3 gap-3 sm:gap-5">
             {REELS_DATA.samples.map((sample, idx) => (
-              <StaggerItem key={sample.id} className={idx === 1 ? 'sm:mt-10' : ''}>
+              <StaggerItem key={sample.id}>
                 <TiltCard maxTilt={5}>
                   <button
                     type="button"
                     onClick={() => setSelectedSample(sample)}
                     aria-label={`Preview ${sample.title}`}
                     aria-haspopup="dialog"
-                    className="group block w-full rounded-[2.2rem] border border-steel/25 bg-navy/60 p-3 text-left shadow-[0_40px_84px_-38px_rgba(0,0,0,0.9)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-2 hover:border-steel/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-steel focus-visible:ring-offset-2 focus-visible:ring-offset-midnight active:scale-[0.99] motion-reduce:transform-none motion-reduce:transition-none"
+                    className="group block w-full rounded-[1.6rem] border border-steel/25 bg-navy/60 p-2 text-left shadow-[0_40px_84px_-38px_rgba(0,0,0,0.9)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-2 hover:border-steel/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-steel focus-visible:ring-offset-2 focus-visible:ring-offset-midnight active:scale-[0.99] motion-reduce:transform-none motion-reduce:transition-none"
                   >
-                    <span className="relative block aspect-[9/16] overflow-hidden rounded-[1.7rem] bg-midnight">
+                    <span className="relative block aspect-[9/14] overflow-hidden rounded-[1.25rem] bg-midnight">
                       <img
                         src={samplePoster(sample, idx)}
                         alt={sample.title}
@@ -129,19 +129,19 @@ const Reels = () => {
                       />
                       <span
                         aria-hidden="true"
-                        className="absolute left-1/2 top-3 h-[22px] w-24 -translate-x-1/2 rounded-full bg-black/85 ring-1 ring-white/15"
+                        className="absolute left-1/2 top-3 h-[16px] w-16 -translate-x-1/2 rounded-full bg-black/85 ring-1 ring-white/15"
                       />
                       <span
                         aria-hidden="true"
-                        className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 scale-90 items-center justify-center rounded-full bg-white/15 text-white opacity-0 ring-1 ring-white/40 backdrop-blur-md transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-100 group-hover:opacity-100 motion-reduce:transform-none motion-reduce:opacity-100 motion-reduce:transition-none"
+                        className="absolute left-1/2 top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 scale-90 items-center justify-center rounded-full bg-white/15 text-white opacity-0 ring-1 ring-white/40 backdrop-blur-md transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-100 group-hover:opacity-100 motion-reduce:transform-none motion-reduce:opacity-100 motion-reduce:transition-none"
                       >
-                        <Play className="ml-1 h-6 w-6 fill-current" />
+                        <Play className="ml-0.5 h-4 w-4 fill-current" />
                       </span>
-                      <span className="absolute inset-x-0 bottom-0 flex flex-col p-5">
-                        <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-steel">
+                      <span className="absolute inset-x-0 bottom-0 flex flex-col p-3 sm:p-4">
+                        <span className="font-mono text-[9px] font-bold uppercase tracking-[0.14em] text-steel sm:text-[10px]">
                           {sample.format}
                         </span>
-                        <span className="mt-1 font-display text-xl font-bold tracking-[-0.02em] text-white">
+                        <span className="mt-1 font-display text-sm font-bold leading-tight tracking-[-0.02em] text-white sm:text-base">
                           {sample.title}
                         </span>
                       </span>
@@ -220,7 +220,7 @@ const Reels = () => {
         eyebrow="What You Get"
         title="All of this comes with your reels."
         image={reelsPodcastImg}
-        imageAlt="Creator recording short-form video with a studio microphone"
+        imageAlt="Ring light and phone filming setup for reels"
       />
 
       <ProcessSteps

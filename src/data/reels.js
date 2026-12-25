@@ -1,6 +1,6 @@
-import dataReelsStoryImg from '@/assets/unique/c-data-reels-story.jpg';
-import dataReelsProductImg from '@/assets/unique/c-data-reels-product.jpg';
-import dataReelsBehindscenesImg from '@/assets/unique/c-data-reels-behindscenes.jpg';
+import dataReelsStoryImg from '@/assets/unique/v19-reels-story.jpg';
+import dataReelsProductImg from '@/assets/unique/v19-reels-product.jpg';
+import dataReelsBehindscenesImg from '@/assets/unique/v19-reels-behind.jpg';
 
 export const REELS_DATA = {
   hero: {
@@ -13,21 +13,21 @@ export const REELS_DATA = {
     {
       id: 'reel-1',
       title: 'Tell Your Story',
-      format: '9:16 Vertical · Sample',
+      format: '9:16 · Sample',
       poster: dataReelsStoryImg,
       videoUrl: null,
     },
     {
       id: 'reel-2',
       title: 'Show Your Product',
-      format: '9:16 Vertical · Sample',
+      format: '9:16 · Sample',
       poster: dataReelsProductImg,
       videoUrl: null,
     },
     {
       id: 'reel-3',
       title: 'Behind the Scenes',
-      format: '9:16 Vertical · Sample',
+      format: '9:16 · Sample',
       poster: dataReelsBehindscenesImg,
       videoUrl: null,
     },

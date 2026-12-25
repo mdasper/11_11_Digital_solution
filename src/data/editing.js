@@ -6,8 +6,8 @@ export const EDITING_DATA = {
       'We turn your raw videos into polished brand films, YouTube episodes and ads, with rich colour and clean, balanced sound.',
   },
   timelineTracks: [
-    { label: 'Video', clips: ['Strong Start', 'Main Story', 'Extra Shots', 'Ending'] },
-    { label: 'Colour', clips: ['Flat to Rich', 'Natural Skin', 'Film Look'] },
-    { label: 'Sound', clips: ['Clear Voices', 'Background Music', 'Sound Effects'] },
+    { label: '1 · We Cut', clips: ['Boring parts removed', 'Best moments first', 'No long gaps', 'Clean ending'] },
+    { label: '2 · We Fix Colour', clips: ['Dull → bright', 'Skin looks natural', 'Rich film look', 'Same look throughout'] },
+    { label: '3 · We Fix Sound', clips: ['Voices clear', 'Soft background music', 'No loud noise', 'Captions added'] },
   ],
 };

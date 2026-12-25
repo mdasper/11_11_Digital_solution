@@ -16,23 +16,23 @@ import {
 } from '@/components/services/ServiceDetailSections';
 import { gsap } from '@/lib/gsap';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
-import marketingFlowCampaignImg from '@/assets/unique/c-marketing-flow-campaign.jpg';
-import marketingHeroImg from '@/assets/unique/c-marketing-hero.jpg';
-import marketingFlowAnalyticsImg from '@/assets/unique/c-marketing-flow-analytics.jpg';
-import marketingAnalyticsImg from '@/assets/unique/c-marketing-analytics.jpg';
-import marketingFlowConsultantImg from '@/assets/unique/c-marketing-flow-consultant.jpg';
-import marketingCtaConsultantImg from '@/assets/unique/c-marketing-cta-consultant.jpg';
-import marketingFlowHandshakeImg from '@/assets/unique/c-marketing-flow-handshake.jpg';
+import marketingFlowCampaignImg from '@/assets/unique/v19-mkt-ad.jpg';
+import marketingHeroImg from '@/assets/unique/v19-mkt-hero.jpg';
+import marketingFlowAnalyticsImg from '@/assets/unique/v19-mkt-customer.jpg';
+import marketingAnalyticsImg from '@/assets/unique/v19-mkt-analytics.jpg';
+import marketingFlowConsultantImg from '@/assets/unique/v19-mkt-page.jpg';
+import marketingCtaConsultantImg from '@/assets/unique/v19-mkt-team.jpg';
+import marketingFlowHandshakeImg from '@/assets/unique/v19-mkt-enquiry.jpg';
 import ctaImg1 from '@/assets/unique/d-cta-marketing-1.jpg';
 import ctaImg2 from '@/assets/unique/d-cta-marketing-2.jpg';
-import ctaImg3 from '@/assets/unique/d-cta-marketing-3.jpg';
+import ctaImg3 from '@/assets/unique/v19-mkt-cta.jpg';
 
 /* Photographic header per campaign-flow step, in flow order. */
 const FLOW_IMAGERY = [
-  { src: marketingFlowAnalyticsImg, alt: 'Audience research and campaign analytics on screen' },
-  { src: marketingFlowCampaignImg, alt: 'Marketer setting up a digital ad campaign' },
-  { src: marketingFlowConsultantImg, alt: 'Consultant optimising campaign performance on a laptop' },
-  { src: marketingFlowHandshakeImg, alt: 'Handshake closing a new client enquiry' },
+  { src: marketingFlowAnalyticsImg, alt: 'Customer scrolling on their phone' },
+  { src: marketingFlowCampaignImg, alt: 'Designing a clear ad creative on a computer' },
+  { src: marketingFlowConsultantImg, alt: 'Landing page on a laptop and phone' },
+  { src: marketingFlowHandshakeImg, alt: 'Customer sending a message enquiry on their phone' },
 ];
 
 const Marketing = () => {
@@ -85,7 +85,7 @@ const Marketing = () => {
         intro={MARKETING_DATA.hero.intro}
         shape="ribbon"
         image={marketingHeroImg}
-        imageAlt="Marketer planning a digital campaign on a laptop"
+        imageAlt="Running ads and checking results on a laptop and phone"
         imageCaption="Facebook · Instagram · Google"
       />
 
@@ -166,7 +166,7 @@ const Marketing = () => {
         eyebrow="What You Get"
         title="All of this comes with your ads."
         image={marketingAnalyticsImg}
-        imageAlt="Real-time campaign analytics and ROI reporting"
+        imageAlt="Ads analytics dashboard with growth charts"
       />
 
       <ProcessSteps
