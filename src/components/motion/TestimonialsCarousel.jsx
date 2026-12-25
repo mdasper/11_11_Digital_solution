@@ -7,7 +7,6 @@ import { AmbientBackground, Eyebrow, GRADIENT_TEXT_LIGHT } from '@/components/ho
 import { FadeUp } from '@/components/motion/FadeUp';
 import { LetterStream } from '@/components/motion/LetterStream';
 import { EASE } from '@/lib/motion';
-import consultantImg from '@/assets/unique/v18-client-review.jpg';
 
 export const TestimonialsCarousel = () => {
   // All five clients get a slide. Only JB Healthcare is verified so far;
@@ -81,32 +80,37 @@ export const TestimonialsCarousel = () => {
         </div>
 
         <div className="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-[0.82fr_1.18fr] lg:gap-6">
-          {/* Supporting imagery — illustrative only, not the quoted client */}
+          {/* Review object panel — stars + phone review card, no random person */}
           <FadeUp y={32} className="h-full">
-            <figure className="relative h-full min-h-[240px] overflow-hidden rounded-[30px] shadow-[0_36px_80px_-36px_rgba(0,0,0,0.75)] ring-1 ring-white/15">
-              <img
-                src={consultantImg}
-                alt="Happy client giving a five-star review on her phone beside the agency consultant"
-                loading="lazy"
-                decoding="async"
-                className="absolute inset-0 h-full w-full object-cover object-center"
-              />
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-[linear-gradient(200deg,rgba(20,108,126,0.08)_0%,transparent_42%,rgba(10,26,44,0.78)_100%)]"
-              />
-              <figcaption className="absolute inset-x-0 bottom-0 flex flex-wrap items-center gap-2 p-5 sm:p-6">
+            <figure aria-label="Five-star client reviews" className="relative flex h-full min-h-[300px] items-center justify-center overflow-hidden rounded-[30px] bg-[linear-gradient(150deg,#146C7E_0%,#1D3550_55%,#0E2238_100%)] p-7 shadow-[0_36px_80px_-36px_rgba(0,0,0,0.75)] ring-1 ring-white/15 sm:p-9">
+              <span aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-[#57C4CE]/25 blur-3xl" />
+              <span aria-hidden="true" className="pointer-events-none absolute -bottom-20 -left-12 h-56 w-56 rounded-full bg-[#C9A24B]/25 blur-3xl" />
+              <div className="relative w-full max-w-[320px] rotate-[-2deg] rounded-[28px] bg-white p-6 text-navy shadow-[0_36px_70px_-28px_rgba(0,0,0,0.65)] transition-transform duration-500 hover:rotate-0 motion-reduce:transform-none">
+                <div className="mb-1 flex items-center justify-between">
+                  <span className="font-body text-[11px] font-bold uppercase tracking-[0.18em] text-teal">Client Review</span>
+                  <Quote className="h-5 w-5 fill-[#C9A24B] text-[#C9A24B]" aria-hidden="true" />
+                </div>
+                <div className="flex gap-1" aria-label="Rated 5 out of 5">
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <Star key={i} className="h-7 w-7 fill-[#F5B301] text-[#F5B301]" aria-hidden="true" />
+                  ))}
+                </div>
+                <p className="mt-4 font-display text-xl font-extrabold leading-snug">Real words from real businesses.</p>
+                <div aria-hidden="true" className="mt-4 space-y-2">
+                  <span className="block h-2.5 w-full rounded-full bg-navy/10" />
+                  <span className="block h-2.5 w-4/5 rounded-full bg-navy/10" />
+                  <span className="block h-2.5 w-3/5 rounded-full bg-teal/25" />
+                </div>
+                <div className="mt-5 flex items-center gap-3 border-t border-navy/10 pt-4">
+                  <span aria-hidden="true" className="flex h-10 w-10 items-center justify-center rounded-full bg-[linear-gradient(135deg,#146C7E,#1D3550)] font-display text-sm font-extrabold text-white">5.0</span>
+                  <span className="font-body text-sm font-semibold text-navy/75">Honest stories,<br />told by our clients</span>
+                </div>
+              </div>
+              <figcaption className="absolute inset-x-0 bottom-0 flex flex-wrap items-center justify-center gap-2 p-5 sm:p-6">
                 {['5-Star Reviews', 'Happy Clients', 'Real Stories'].map((label) => (
-                  <span
-                    key={label}
-                    className="rounded-full border border-white/35 bg-midnight/45 px-3 py-1 font-body text-[11px] font-bold uppercase tracking-[0.14em] text-white backdrop-blur-md"
-                  >
-                    {label}
-                  </span>
+                  <span key={label} className="rounded-full border border-white/35 bg-midnight/45 px-3 py-1 font-body text-[11px] font-bold uppercase tracking-[0.14em] text-white backdrop-blur-md">{label}</span>
                 ))}
               </figcaption>
-              {/* Fixed aspect on mobile so the panel never collapses or shifts */}
-              <span aria-hidden="true" className="block aspect-[16/10] lg:hidden" />
             </figure>
           </FadeUp>
 

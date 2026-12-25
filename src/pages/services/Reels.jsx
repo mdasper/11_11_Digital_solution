@@ -63,7 +63,7 @@ const Reels = () => {
         />
       </Helmet>
 
-      <PageHero
+      <PageHero compact
         breadcrumbs={[
           { label: 'Home', href: '/' },
           { label: 'Services', href: '/services' },

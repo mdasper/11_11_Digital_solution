@@ -205,7 +205,7 @@ const About = () => {
           </span>
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute right-[clamp(1.25rem,4vw,4.5rem)] top-1/2 hidden aspect-[3/4] w-[24%] max-w-sm -translate-y-1/2 overflow-hidden rounded-[32px] border border-white/25 bg-midnight shadow-[0_48px_100px_-42px_rgba(14,34,56,0.85)] xl:block"
+            className="pointer-events-none absolute right-[clamp(1.25rem,4vw,4.5rem)] top-1/2 hidden aspect-[4/3] w-[34%] max-w-xl -translate-y-1/2 overflow-hidden rounded-[32px] border border-white/25 bg-midnight shadow-[0_48px_100px_-42px_rgba(14,34,56,0.85)] xl:block"
           >
             <AnimatePresence mode="wait">
               <motion.img
@@ -224,7 +224,7 @@ const About = () => {
               {activeValue.number} · {activeValue.word}
             </span>
           </div>
-          <div className="relative w-full px-[clamp(1.25rem,4vw,4.5rem)] py-20 xl:pr-[27%]">
+          <div className="relative w-full px-[clamp(1.25rem,4vw,4.5rem)] py-20 xl:pr-[38%]">
             <div className="mb-8 flex flex-wrap items-center gap-3">
               <span className="font-mono text-sm font-bold tracking-[0.2em] opacity-80">
                 {activeValue.number} / {String(ABOUT_DATA.values.length).padStart(2, '0')}
@@ -297,7 +297,7 @@ const About = () => {
                     className={`group relative overflow-hidden rounded-[28px] border border-white/25 p-7 shadow-[0_20px_50px_-28px_rgba(14,34,56,0.5)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:shadow-[0_34px_70px_-30px_rgba(14,34,56,0.55)] motion-reduce:transform-none motion-reduce:transition-none sm:p-9 ${val.bg} ${val.text}`}
                   >
                     {VALUE_IMAGERY[valIdx] && (
-                      <span className="relative -mx-7 -mt-7 mb-6 block aspect-[21/9] overflow-hidden bg-midnight sm:-mx-9 sm:-mt-9">
+                      <span className="relative -mx-7 -mt-7 mb-6 block aspect-[16/9] overflow-hidden bg-midnight sm:-mx-9 sm:-mt-9 sm:aspect-[2/1]">
                         <img
                           src={VALUE_IMAGERY[valIdx].src}
                           alt={VALUE_IMAGERY[valIdx].alt}

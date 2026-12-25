@@ -1,7 +1,8 @@
 import React from 'react';
 import { SectionHeader } from '@/components/services/ServiceDetailSections';
 import { FadeUp } from '@/components/motion/FadeUp';
-import customImg from '@/assets/unique/v18-process-design.jpg';
+import customImg from '@/assets/unique/v20-madeforyou-desk.jpg';
+import tabletImg from '@/assets/unique/v20-madeforyou-tablet.jpg';
 
 const BrowserDots = ({ dark = false }) => (
   <span className="flex gap-1.5" aria-hidden="true">
@@ -28,7 +29,7 @@ export function WebsiteBeforeAfter() {
                   <p className="font-serif text-2xl text-gray-500 sm:text-4xl">Welcome to Our Website</p>
                   <p className="mt-3 max-w-sm text-xs leading-relaxed text-gray-400 sm:text-sm">Lorem ipsum dolor sit amet. Same layout, same words and same grey boxes as thousands of other businesses.</p>
                   <div className="mt-5 grid w-full max-w-md grid-cols-3 gap-2">
-                    {[0,1,2].map(i => <div key={i} className="h-16 rounded bg-gray-300/80 sm:h-20" />)}
+                    {['bg-gray-300/80','bg-gray-300/60','bg-gray-300/80'].map((c,i) => <div key={i} className={`h-16 rounded sm:h-20 ${c}`} />)}
                   </div>
                   <span className="mt-5 rounded border border-gray-400 px-4 py-1.5 text-xs text-gray-500">Click Here</span>
                   <p className="mt-4 text-[11px] font-semibold uppercase tracking-wider text-gray-400">Looks like everyone else · Hard to trust · Easy to forget</p>
@@ -36,13 +37,13 @@ export function WebsiteBeforeAfter() {
               </div>
             </div>
             <div className="min-h-[380px] overflow-hidden rounded-[28px] shadow-[0_30px_70px_-30px_rgba(20,108,126,0.8)] ring-1 ring-teal/50">
-              <div className="relative flex h-full w-full flex-col overflow-hidden bg-[linear-gradient(145deg,#0E2238,#146C7E)] p-4 text-white sm:p-7">
-                <img src={customImg} alt="" aria-hidden="true" loading="eager" decoding="async" className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-55" />
+              <div className="relative flex h-full w-full flex-col overflow-hidden bg-[linear-gradient(145deg,#0E2238_0%,#146C7E_55%,#1B9AAA_100%)] p-4 text-white sm:p-7">
+                <img src={customImg} alt="" aria-hidden="true" loading="eager" decoding="async" className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-40" />
                 <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(100deg,rgba(10,26,44,0.94)_0%,rgba(14,34,56,0.78)_55%,rgba(20,108,126,0.35)_100%)]" />
                 <div className="relative mb-4 flex items-center justify-between rounded-lg bg-white/10 px-3 py-2 ring-1 ring-white/25 backdrop-blur-md">
                   <BrowserDots dark />
                   <span className="rounded bg-white/15 px-3 py-1 font-mono text-[10px] text-white">yourbusiness.com</span>
-                  <span className="rounded-full bg-teal px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white">Made for You</span>
+                  <span className="rounded-full bg-[linear-gradient(90deg,#F5B301,#FF7A59)] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white">Made for You</span>
                 </div>
                 <div className="relative flex flex-1 flex-col justify-center">
                   <span className="mb-3 text-[11px] font-bold uppercase tracking-[0.2em] text-[#8FD8E2]">Your brand · Your story · Your customers</span>
@@ -51,6 +52,11 @@ export function WebsiteBeforeAfter() {
                   <div className="mt-5 flex flex-wrap gap-2.5">
                     <span className="rounded-full bg-white px-5 py-2.5 text-xs font-bold text-navy">Get a Free Quote</span>
                     <span className="rounded-full border border-white/40 bg-white/10 px-5 py-2.5 text-xs font-bold text-white backdrop-blur-md">WhatsApp Us</span>
+                  </div>
+                  <div aria-hidden="true" className="mt-6 grid grid-cols-3 gap-2.5">
+                    <span className="overflow-hidden rounded-xl ring-1 ring-white/40"><img src={tabletImg} alt="" loading="lazy" decoding="async" className="h-16 w-full object-cover sm:h-20" /></span>
+                    <span className="flex h-16 flex-col justify-center rounded-xl bg-[linear-gradient(135deg,#FF7A59,#F5B301)] p-3 sm:h-20"><b className="font-display text-sm leading-tight">Your Colours</b><i className="text-[10px] not-italic opacity-90">Your brand, everywhere</i></span>
+                    <span className="flex h-16 flex-col justify-center rounded-xl bg-white p-3 text-navy sm:h-20"><b className="font-display text-sm leading-tight">Easy Enquiry</b><i className="text-[10px] not-italic text-teal">One tap to contact</i></span>
                   </div>
                   <p className="mt-4 text-[11px] font-semibold uppercase tracking-wider text-[#A9E6EE]">Fast on phones · Clear prices · Easy to contact</p>
                 </div>

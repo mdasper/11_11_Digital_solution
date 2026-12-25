@@ -8,17 +8,17 @@ import discoverSvg from '@/assets/process/discover.svg';
 import designSvg from '@/assets/process/design.svg';
 import buildSvg from '@/assets/process/build.svg';
 import launchSvg from '@/assets/process/launch.svg';
-import processListenImg from '@/assets/unique/v19-process-listen.jpg';
-import processDesignImg from '@/assets/unique/v19-process-design.jpg';
-import processBuildImg from '@/assets/unique/v19-process-build.jpg';
-import processLaunchImg from '@/assets/unique/v19-process-launch.jpg';
+import processListenImg from '@/assets/unique/v20-process-listen.jpg';
+import processDesignImg from '@/assets/unique/v20-process-design.jpg';
+import processBuildImg from '@/assets/unique/v20-process-build.jpg';
+import processLaunchImg from '@/assets/unique/v20-process-launch.jpg';
 
 const STEPS = [
   {
     number: '01',
     title: 'Listen',
     photo: processListenImg,
-    photoAlt: 'Consultant listening to a client on a video call and noting their goals',
+    photoAlt: 'Team around a table with laptops and notebooks, listening and planning together',
     description:
       'We listen first. We learn about your business, your customers and your goals.',
     icon: discoverSvg,
@@ -27,7 +27,7 @@ const STEPS = [
     number: '02',
     title: 'Design',
     photo: processDesignImg,
-    photoAlt: 'Designer creating a website layout with colour swatches and sketches',
+    photoAlt: 'Hand-drawn website wireframe sketches in a notebook beside a phone',
     description:
       'We design the look, the words and the movement, made to fit your brand.',
     icon: designSvg,
@@ -36,7 +36,7 @@ const STEPS = [
     number: '03',
     title: 'Build',
     photo: processBuildImg,
-    photoAlt: 'Developer building a website with code and live preview on dual monitors',
+    photoAlt: 'Developer building a website with code across a laptop and large monitors',
     description:
       'We build your website, videos and ads, all in one consistent style.',
     icon: buildSvg,
@@ -45,7 +45,7 @@ const STEPS = [
     number: '04',
     title: 'Launch and Grow',
     photo: processLaunchImg,
-    photoAlt: 'Client and team celebrating website launch day with a handshake',
+    photoAlt: 'Team shaking hands around the table on launch day',
     description:
       'We test everything, go live, and stay with you as you grow.',
     icon: launchSvg,
@@ -194,13 +194,13 @@ export const ProcessSection = () => {
                     >
                       {step.number}
                     </span>
-                    <div className="relative mb-5 aspect-[16/9] overflow-hidden rounded-2xl bg-midnight ring-1 ring-navy/10">
+                    <div className="relative mb-5 aspect-[16/10] overflow-hidden rounded-2xl bg-midnight ring-1 ring-navy/10">
                       <img
                         src={step.photo}
                         alt={step.photoAlt}
                         loading="lazy"
                         decoding="async"
-                        className="h-full w-full object-cover transition-transform duration-[1100ms] ease-out motion-safe:group-hover:scale-110"
+                        className="h-full w-full object-cover saturate-[1.12] contrast-[1.04] transition-transform duration-[1100ms] ease-out motion-safe:group-hover:scale-105"
                       />
                       <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-midnight/65 via-transparent to-transparent" />
                       <span className="absolute bottom-3 left-3 rounded-full bg-midnight/55 px-3 py-1 font-body text-[10px] font-bold uppercase tracking-[0.18em] text-steel backdrop-blur-md">

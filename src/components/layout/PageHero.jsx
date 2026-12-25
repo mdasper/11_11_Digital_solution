@@ -68,6 +68,7 @@ export const PageHero = ({
   image,
   imageAlt = '',
   imageCaption,
+  compact = false,
 }) => {
   const isDark = theme === 'dark';
   const hasImage = Boolean(image);
@@ -75,7 +76,7 @@ export const PageHero = ({
   return (
     <section
       data-theme={isDark ? 'dark' : 'light'}
-      className={`noise relative overflow-hidden pb-14 pt-36 sm:pb-20 sm:pt-44 ${
+      className={`noise relative overflow-hidden ${compact ? 'pb-10 pt-28 sm:pb-12 sm:pt-32' : 'pb-14 pt-36 sm:pb-20 sm:pt-44'} ${
         isDark ? 'mesh-dark bg-dark-grad text-white' : 'bg-[linear-gradient(165deg,#FFFFFF_0%,#EDF3F7_50%,#DCE9F1_100%)] text-navy-deep'
       }`}
     >
@@ -121,7 +122,7 @@ export const PageHero = ({
       <div className="shell relative z-10">
         {breadcrumbs.length > 0 && (
           <FadeUp y={14}>
-            <nav aria-label="Breadcrumb" className="mb-7">
+            <nav aria-label="Breadcrumb" className={compact ? 'mb-4' : 'mb-7'}>
               <ol
                 className={`inline-flex flex-wrap items-center gap-1 rounded-full border px-3.5 py-1.5 text-xs font-medium backdrop-blur ${
                   isDark
@@ -167,7 +168,7 @@ export const PageHero = ({
         <div
           className={
             hasImage
-              ? 'grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12'
+              ? compact ? 'grid grid-cols-1 items-center gap-7 lg:grid-cols-12 lg:gap-10' : 'grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12'
               : 'flex flex-col justify-between gap-10 lg:flex-row lg:items-center'
           }
         >
@@ -181,7 +182,7 @@ export const PageHero = ({
             <LetterStream
               as="h1"
               delay={0.08}
-              className={`mt-5 font-heading text-[2.7rem] font-extrabold leading-[1.02] tracking-tight sm:text-6xl lg:text-[4.6rem] ${
+              className={`${compact ? 'mt-4 text-[2.15rem] sm:text-5xl lg:text-[3.4rem]' : 'mt-5 text-[2.7rem] sm:text-6xl lg:text-[4.6rem]'} font-heading font-extrabold leading-[1.02] tracking-tight ${
                 isDark ? 'text-white' : 'text-navy-deep'
               }`}
             >
@@ -192,7 +193,7 @@ export const PageHero = ({
               <WordStream
                 as="p"
                 delay={0.35}
-                className={`mt-5 max-w-2xl text-base leading-relaxed sm:text-lg ${
+                className={`${compact ? 'mt-4 text-[15px] sm:text-base' : 'mt-5 text-base sm:text-lg'} max-w-2xl leading-relaxed ${
                   isDark ? 'text-steel/95' : 'text-muted'
                 }`}
               >
@@ -211,7 +212,7 @@ export const PageHero = ({
                 aria-hidden="true"
                 className="pointer-events-none absolute -bottom-5 -left-5 h-28 w-28 rounded-full bg-teal-vivid/25 blur-2xl"
               />
-              <figure className="group relative aspect-[16/10] overflow-hidden rounded-[32px] border border-white/60 bg-midnight shadow-[0_48px_100px_-42px_rgba(14,34,56,0.8)] ring-1 ring-navy/10 sm:aspect-[16/9] lg:aspect-[20/17]">
+              <figure className={`group relative overflow-hidden rounded-[32px] border border-white/60 bg-midnight shadow-[0_48px_100px_-42px_rgba(14,34,56,0.8)] ring-1 ring-navy/10 ${compact ? 'aspect-[16/9] lg:aspect-[16/10]' : 'aspect-[16/10] sm:aspect-[16/9] lg:aspect-[20/17]'}`}>
                 <img
                   src={image}
                   alt={imageAlt}
