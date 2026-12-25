@@ -1,0 +1,10 @@
+import puppeteer from 'puppeteer-core';
+const browser = await puppeteer.launch({executablePath:'/home/hatch/.cache/ms-playwright/chromium_headless_shell-1259/chrome-headless-shell-linux64/chrome-headless-shell', headless:true, args:['--no-sandbox','--disable-dev-shm-usage','--disable-gpu']});
+const page = await browser.newPage(); await page.setViewport({width:1440,height:1000});
+await page.goto('http://localhost:4175/', {waitUntil:'networkidle2'}); await new Promise(r=>setTimeout(r,3500));
+await page.evaluate(async()=>{const h=[...document.querySelectorAll('h2')].find(e=>e.textContent.includes('message us')); h.scrollIntoView(); window.scrollBy(0,-90);
+for(const i of document.querySelectorAll('img')){try{await i.decode()}catch{}}});
+await new Promise(r=>setTimeout(r,2500));
+await page.mouse.move(700,500); await new Promise(r=>setTimeout(r,1000));
+await page.screenshot({path:'/home/hatch/workspace/your_files/11-11-upgrade-screenshots/v17-new-section-desktop.png'});
+await browser.close(); console.log('ok');

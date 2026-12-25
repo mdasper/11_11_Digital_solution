@@ -33,7 +33,7 @@ export default function SelectedWorkSection() {
           <FadeUp delay={0.08}>
             <Link
               to="/work"
-              className="group inline-flex shrink-0 items-center gap-2 rounded-full border border-steel/40 px-5 py-2.5 font-body text-sm font-bold text-white backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-steel hover:bg-white/10"
+              className="group inline-flex shrink-0 items-center gap-2 rounded-full border border-steel/40 px-4 py-2 font-body text-[13px] font-bold text-white backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-steel hover:bg-white/10"
             >
               See All Work
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -42,16 +42,16 @@ export default function SelectedWorkSection() {
         </div>
 
         {/* Project grid — equal heights, aligned rows */}
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
           {PROJECTS.map((project, idx) => (
-            <FadeUp key={project.id} delay={(idx % 2) * 0.08} className="h-full">
+            <FadeUp key={project.id} delay={(idx % 3) * 0.08} className="h-full">
               <article className="group flex h-full flex-col overflow-hidden rounded-[28px] border border-white/10 bg-white/[0.06] shadow-[0_24px_60px_-24px_rgba(0,0,0,0.55)] backdrop-blur-xl transition-all duration-500 hover:-translate-y-1.5 hover:border-steel/30 motion-reduce:transform-none">
                 <Link
                   to={`/work/${project.slug}`}
                   aria-label={`${project.title} case study`}
                   className="relative block shrink-0 overflow-hidden"
                 >
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-midnight">
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-midnight">
                     <img
                       src={project.featuredImage || project.mockupImage || project.image}
                       alt={`${project.title} website preview`}
@@ -75,10 +75,10 @@ export default function SelectedWorkSection() {
                   </div>
                 </Link>
 
-                <div className="flex flex-1 flex-col p-6 sm:p-7">
+                <div className="flex flex-1 flex-col p-5">
                   <div className="flex items-center gap-3">
                     <div className="min-w-0">
-                      <h3 className="truncate font-display text-xl font-extrabold tracking-tight text-white sm:text-2xl">
+                      <h3 className="truncate font-display text-lg font-extrabold tracking-tight text-white sm:text-xl">
                         {project.title}
                       </h3>
                       <p className="truncate font-body text-[11px] font-semibold uppercase tracking-[0.16em] text-steel">
@@ -94,12 +94,12 @@ export default function SelectedWorkSection() {
                     </span>
                   </div>
 
-                  <p className="mt-4 min-h-[3.25rem] font-body text-[15px] leading-relaxed text-steel/90">
+                  <p className="mt-3 font-body text-sm leading-relaxed text-steel/90">
                     {project.tagline}
                   </p>
 
                   {project.deliverables?.length > 0 && (
-                    <div className="mt-4 flex min-h-[6.5rem] flex-wrap content-start gap-2 md:min-h-0">
+                    <div className="mt-3 flex flex-wrap content-start gap-1.5">
                       {project.deliverables.slice(0, 3).map((item) => (
                         <span
                           key={item}
@@ -111,10 +111,10 @@ export default function SelectedWorkSection() {
                     </div>
                   )}
 
-                  <div className="mt-auto flex flex-wrap items-center gap-3 pt-6">
+                  <div className="mt-auto flex flex-wrap items-center gap-2 pt-5">
                     <Link
                       to={`/work/${project.slug}`}
-                      className="group/btn inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 font-body text-sm font-bold text-navy shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-cloud hover:shadow-xl"
+                      className="group/btn inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 font-body text-[13px] font-bold text-navy shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-cloud hover:shadow-xl"
                     >
                       See the Story
                       <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-1" />
@@ -124,7 +124,7 @@ export default function SelectedWorkSection() {
                         href={project.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 rounded-full border border-steel/40 px-5 py-2.5 font-body text-sm font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:border-steel hover:bg-white/10"
+                        className="inline-flex items-center gap-2 rounded-full border border-steel/40 px-4 py-2 font-body text-[13px] font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:border-steel hover:bg-white/10"
                       >
                         Visit Website
                         <ArrowUpRight className="h-4 w-4" />

@@ -1,61 +1,61 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Clapperboard, Palette, PencilRuler, Rocket, Smartphone } from 'lucide-react';
+import { ArrowRight, Hammer, HeartHandshake, MessageCircle, PhoneCall, Rocket } from 'lucide-react';
 import { AmbientBackground, Eyebrow, GRADIENT_TEXT } from '@/components/home/premium';
 import { FadeUp } from '@/components/motion/FadeUp';
 import { LetterStream } from '@/components/motion/LetterStream';
 
-import stepSketch from '@/assets/unique/a-step-sketch.jpg';
-import stepDesign from '@/assets/unique/a-step-design.jpg';
-import stepMobile from '@/assets/unique/a-step-mobile.jpg';
-import stepReels from '@/assets/unique/a-step-reels.jpg';
-import stepGrowth from '@/assets/unique/a-step-growth.jpg';
+import journeyMessage from '@/assets/unique/d-journey-message.jpg';
+import journeyCall from '@/assets/unique/d-journey-call.jpg';
+import journeyBuild from '@/assets/unique/d-journey-build.jpg';
+import journeyLaunch from '@/assets/unique/d-journey-launch.jpg';
+import journeySupport from '@/assets/unique/d-journey-support.jpg';
 
 const STEPS = [
   {
     step: '01',
-    title: 'First Sketch',
-    caption: 'Every project starts with a simple plan: what goes where, and why.',
-    image: stepSketch,
-    alt: 'Hand-drawn website wireframe sketched in a notebook',
-    Icon: PencilRuler,
+    title: 'You Message Us',
+    caption: 'Send a WhatsApp message or fill the form. Tell us about your business in your own words.',
+    image: journeyMessage,
+    alt: 'Customer sending a message from a smartphone',
+    Icon: MessageCircle,
   },
   {
     step: '02',
-    title: 'Designed for You',
-    caption: 'Colours, fonts and layouts come together, made to fit your brand.',
-    image: stepDesign,
-    alt: 'Designer shaping a colourful website layout on a laptop',
-    Icon: Palette,
+    title: 'Free Call, Clear Quote',
+    caption: 'We talk, understand what you need, and give one clear price. No hidden fees, no pressure.',
+    image: journeyCall,
+    alt: 'Team discussing a project plan on laptops',
+    Icon: PhoneCall,
   },
   {
     step: '03',
-    title: 'Perfect on Phones',
-    caption: 'Most customers will see you on a phone. So we design for phones first.',
-    image: stepMobile,
-    alt: 'Customer browsing a website on a smartphone',
-    Icon: Smartphone,
+    title: 'We Build, You Watch',
+    caption: 'Our team builds your website, ads and reels, and shows you the progress as it happens.',
+    image: journeyBuild,
+    alt: 'Team planning and building a project together',
+    Icon: Hammer,
   },
   {
     step: '04',
-    title: 'Reels and Ads',
-    caption: 'Short videos and smart ads bring people to your website.',
-    image: stepReels,
-    alt: 'Creator filming a vertical reel on a phone tripod',
-    Icon: Clapperboard,
+    title: 'You Approve, We Launch',
+    caption: 'You check everything first. Only when you are happy do we put it live for customers.',
+    image: journeyLaunch,
+    alt: 'Laptop dashboard showing a launched business growing',
+    Icon: Rocket,
   },
   {
     step: '05',
-    title: 'Ready to Grow',
-    caption: 'Website, ads and videos, all working together for you.',
-    image: stepGrowth,
-    alt: 'Analytics dashboard showing a growing online business',
-    Icon: Rocket,
+    title: 'We Stay With You',
+    caption: 'After launch we keep helping with updates, ads and videos, so your business keeps growing.',
+    image: journeySupport,
+    alt: 'Handshake showing long-term support and partnership',
+    Icon: HeartHandshake,
   },
 ];
 
 /**
- * How It Happens — a rich, always-visible five-step process.
+ * What Happens Next — a rich, always-visible five-step journey.
  * No pinning, no scroll-gated reveal: every step card is on the page
  * at every screen size, so the section can never look blank.
  */
@@ -69,16 +69,16 @@ export default function IdeaToOnlineStory() {
       <div className="relative w-full px-[clamp(1.25rem,4vw,4.5rem)]">
         <div className="mb-10 flex flex-col gap-5 sm:mb-12 lg:flex-row lg:items-end lg:justify-between">
           <FadeUp>
-            <Eyebrow className="mb-4">How It Happens</Eyebrow>
+            <Eyebrow className="mb-4">What Happens Next</Eyebrow>
             <LetterStream
               as="h2"
               className="font-display text-3xl font-extrabold tracking-[-0.025em] text-midnight sm:text-4xl lg:text-5xl"
             >
-              From your idea to <span className={GRADIENT_TEXT}>online.</span>
+              What happens after you <span className={GRADIENT_TEXT}>message us.</span>
             </LetterStream>
             <p className="mt-4 max-w-2xl font-body text-base leading-relaxed text-navy/75 sm:text-lg">
-              Five clear steps take your business from a first sketch to a website,
-              reels and ads that bring in customers.
+              No confusion, no chasing different people. One team handles
+              everything, and you always know what happens next.
             </p>
           </FadeUp>
           <FadeUp delay={0.08}>
@@ -102,7 +102,7 @@ export default function IdeaToOnlineStory() {
                     alt={alt}
                     loading="eager"
                     decoding="async"
-                    className="h-full w-full object-cover transition-transform duration-[900ms] ease-out motion-safe:group-hover:scale-110"
+                    className="h-full w-full object-cover transition-transform duration-[900ms] ease-out motion-safe:group-hover:scale-105"
                   />
                   <div
                     aria-hidden="true"

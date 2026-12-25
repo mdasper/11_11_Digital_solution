@@ -164,10 +164,10 @@ const Work = () => {
                       onMouseEnter={() => setHoveredProject(project)}
                       onMouseLeave={() => setHoveredProject(null)}
                       onMouseMove={handleRowMouseMove}
-                      className="group -mx-3 flex flex-col justify-between gap-4 rounded-[24px] px-3 py-6 transition-colors duration-300 hover:bg-cloud/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal sm:flex-row sm:items-center sm:py-8"
+                      className="group -mx-3 flex flex-col justify-between gap-4 rounded-[24px] px-3 py-5 transition-colors duration-300 hover:bg-cloud/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal sm:flex-row sm:items-center sm:py-6"
                     >
                       <div className="flex items-center gap-4 sm:gap-6">
-                        <span className="relative block aspect-[16/10] w-24 shrink-0 overflow-hidden rounded-2xl border border-navy/10 bg-midnight shadow-[0_16px_36px_-18px_rgba(14,34,56,0.65)] sm:w-36 lg:w-44">
+                        <span className="relative block aspect-square w-20 shrink-0 overflow-hidden rounded-2xl border border-navy/10 bg-midnight shadow-[0_16px_36px_-18px_rgba(14,34,56,0.65)] sm:w-28 lg:w-32">
                           <img
                             src={projectImage(project)}
                             alt={`${project.title} website`}
@@ -218,7 +218,7 @@ const Work = () => {
                   key={hoveredProject.id}
                   ref={previewRef}
                   aria-hidden="true"
-                  className="pointer-events-none fixed left-0 top-0 z-50 hidden w-72 will-change-transform md:block"
+                  className="pointer-events-none fixed left-0 top-0 z-50 hidden w-56 will-change-transform md:block"
                 >
                   <motion.div
                     initial={{ opacity: 0, scale: 0.92 }}
@@ -230,7 +230,7 @@ const Work = () => {
                     <img
                       src={projectImage(hoveredProject)}
                       alt=""
-                      className="aspect-[16/10] w-full object-cover"
+                      className="aspect-[4/3] w-full object-cover"
                     />
                     <span className="absolute inset-x-0 bottom-0 bg-[linear-gradient(180deg,transparent,rgba(14,34,56,0.85))] px-4 pb-3 pt-8 font-display text-sm font-bold text-white">
                       {hoveredProject.title}
