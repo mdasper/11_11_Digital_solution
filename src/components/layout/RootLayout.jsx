@@ -5,7 +5,6 @@ import { Footer } from '@/components/layout/Footer';
 import { Preloader } from '@/components/layout/Preloader';
 import { WhatsAppButton } from '@/components/ui/WhatsAppButton';
 import { EnquiryHelper } from '@/components/ui/EnquiryHelper';
-import { CustomCursor } from '@/components/ui/CustomCursor';
 import { TwinBarRail } from '@/components/motion/TwinBarRail';
 import { EFFECTS_CONFIG } from '@/config/effects';
 import { PageTransition } from '@/components/layout/PageTransition';
@@ -137,7 +136,6 @@ export const RootLayout = () => {
       {/* Floating Full-Width Navbar */}
       <Navbar />
 
-      {EFFECTS_CONFIG.customCursor && <CustomCursor />}
       {EFFECTS_CONFIG.twinBarRail && <TwinBarRail />}
 
       {/* Page Content */}

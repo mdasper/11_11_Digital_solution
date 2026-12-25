@@ -45,73 +45,51 @@ export function SectionHeader({ eyebrow, title, dark = false, center = false }) 
   );
 }
 
-/* Deliverables as a bento: first item is the hero tile — photographic
-   (navy-washed) when `image` is passed, gradient otherwise. */
+/* What You Get — modern split presentation: sticky photographic panel
+   on the left, numbered checklist cards on the right. */
 export function DeliverablesBento({ items = [], eyebrow = "What You Get", title, image, imageAlt = '', dark = false }) {
   if (!items.length) return null;
   return (
-    <section data-theme={dark ? 'dark' : 'light'} className={`relative overflow-hidden py-16 sm:py-24 ${dark ? 'bg-midnight text-white' : 'border-b border-navy/10 bg-surface'}`}>
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-40 -top-40 h-96 w-96 rounded-full bg-steel/25 blur-3xl"
-      />
+    <section data-theme={dark ? 'dark' : 'light'} className={`relative overflow-hidden py-16 sm:py-24 ${dark ? 'bg-midnight text-white' : 'border-b border-navy/10 bg-[linear-gradient(180deg,#FFFFFF,#EDF3F7)]'}`}>
+      <div aria-hidden="true" className="pointer-events-none absolute -left-40 top-24 h-96 w-96 rounded-full bg-teal/15 blur-3xl" />
       <div className="relative w-full px-[clamp(1.25rem,4vw,4.5rem)]">
         <SectionHeader eyebrow={eyebrow} title={title} dark={dark} />
-        <StaggerGroup className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {items.map((item, idx) =>
-            idx === 0 ? (
-              <StaggerItem key={item} className="sm:col-span-2 lg:row-span-2">
-                <div
-                  className={`group relative flex h-full min-h-[220px] flex-col justify-between overflow-hidden rounded-[28px] bg-[linear-gradient(140deg,#146C7E_0%,#1D3550_55%,#0E2238_100%)] p-7 text-white transition-all duration-500 ${EASE_CLASS} hover:-translate-y-1.5 sm:p-9 ${CARD_SHADOW} motion-reduce:transform-none motion-reduce:transition-none`}
-                >
-                  {image && (
-                    <>
-                      <img
-                        src={image}
-                        alt={imageAlt}
-                        loading="lazy"
-                        decoding="async"
-                        className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.07] motion-reduce:transform-none motion-reduce:transition-none"
-                      />
-                      <span
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-0 bg-[linear-gradient(160deg,rgba(20,108,126,0.32)_0%,rgba(29,53,80,0.52)_52%,rgba(14,34,56,0.88)_100%)]"
-                      />
-                    </>
-                  )}
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full border border-white/15 transition-transform duration-700 group-hover:scale-125 motion-reduce:transition-none"
-                  />
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute -right-6 -top-6 h-24 w-24 rounded-full border border-white/20 transition-transform duration-700 group-hover:scale-125 motion-reduce:transition-none"
-                  />
-                  <span className="relative font-mono text-xs font-bold tracking-[0.2em] text-steel">01</span>
-                  <p className="relative mt-10 font-display text-2xl font-bold leading-snug tracking-[-0.02em] [text-shadow:0_2px_18px_rgba(14,34,56,0.55)] sm:text-3xl">
-                    {item}
-                  </p>
-                </div>
-              </StaggerItem>
-            ) : (
-              <StaggerItem key={item}>
-                <div
-                  className={`group flex h-full items-start gap-3.5 rounded-[28px] border p-6 transition-all duration-500 ${EASE_CLASS} hover:-translate-y-1.5 hover:border-teal/40 motion-reduce:transform-none motion-reduce:transition-none ${dark ? 'border-steel/20 bg-navy/60 hover:bg-navy/80' : `border-navy/10 bg-cloud/70 hover:bg-white ${CARD_SHADOW}`}`}
-                >
-                  <span className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full shadow-[0_8px_20px_-10px_rgba(29,53,80,0.5)] transition-all duration-500 group-hover:bg-[linear-gradient(135deg,#146C7E,#1D3550)] group-hover:text-white motion-reduce:transition-none ${dark ? 'bg-white/10 text-steel ring-1 ring-steel/30' : 'bg-white text-teal'}`}>
-                    <CheckCircle2 className="h-[18px] w-[18px]" aria-hidden="true" />
+        <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[0.92fr_1.08fr] lg:gap-10">
+          <FadeUp y={28} className="lg:sticky lg:top-28">
+            <figure className="group relative aspect-[4/3] overflow-hidden rounded-[32px] bg-navy shadow-[0_40px_90px_-40px_rgba(14,34,56,0.75)] ring-1 ring-navy/15 lg:aspect-auto lg:min-h-[540px]">
+              {image ? (
+                <img src={image} alt={imageAlt} loading="eager" decoding="async" className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06] motion-reduce:transform-none motion-reduce:transition-none" />
+              ) : (
+                <span aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(140deg,#146C7E,#1D3550_60%,#0E2238)]" />
+              )}
+              <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,transparent_45%,rgba(10,26,44,0.82)_100%)]" />
+              <figcaption className="absolute inset-x-0 bottom-0 p-7 sm:p-9">
+                <span className="mb-3 inline-flex rounded-full border border-white/35 bg-white/15 px-3.5 py-1.5 font-body text-[11px] font-bold uppercase tracking-[0.16em] text-white backdrop-blur-md">
+                  Included in every project
+                </span>
+                <p className="max-w-md font-display text-2xl font-extrabold leading-snug text-white sm:text-3xl">
+                  Everything listed here, planned and delivered by one team.
+                </p>
+              </figcaption>
+            </figure>
+          </FadeUp>
+          <StaggerGroup className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {items.map((item, idx) => (
+              <StaggerItem key={item} className={idx === 0 ? 'sm:col-span-2' : ''}>
+                <article className={`group relative h-full overflow-hidden rounded-[26px] border p-6 transition-all duration-500 ${EASE_CLASS} hover:-translate-y-1.5 motion-reduce:transform-none motion-reduce:transition-none sm:p-7 ${idx === 0 ? 'bg-[linear-gradient(135deg,#146C7E,#1D3550)] text-white shadow-[0_30px_70px_-32px_rgba(20,108,126,0.8)]' : dark ? 'border-steel/20 bg-navy/60 text-white hover:border-teal/50 hover:bg-navy/85' : `border-navy/10 bg-white text-navy hover:border-teal/45 ${CARD_SHADOW}`}`}>
+                  <span aria-hidden="true" className={`pointer-events-none absolute -right-2 -top-4 select-none font-display text-6xl font-extrabold leading-none ${idx === 0 ? 'text-white/10' : 'text-navy/[0.05]'}`}>
+                    {String(idx + 1).padStart(2, '0')}
                   </span>
-                  <div>
-                    <span className={`mb-1 block font-mono text-[11px] font-bold tracking-[0.2em] ${dark ? 'text-steel' : 'text-teal/80'}`}>
-                      {String(idx + 1).padStart(2, '0')}
-                    </span>
-                    <p className={`font-body text-[15px] font-medium leading-relaxed ${dark ? 'text-white/90' : 'text-navy/90'}`}>{item}</p>
-                  </div>
-                </div>
+                  <span className={`relative mb-4 flex h-11 w-11 items-center justify-center rounded-2xl transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6 motion-reduce:transition-none ${idx === 0 ? 'bg-white text-teal-deep' : 'bg-[linear-gradient(135deg,#146C7E,#1D3550)] text-white shadow-[0_12px_28px_-12px_rgba(20,108,126,0.9)]'}`}>
+                    <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <p className={`relative font-display font-bold leading-snug tracking-[-0.01em] ${idx === 0 ? 'text-xl sm:text-2xl' : 'text-[1.05rem]'}`}>{item}</p>
+                  <span aria-hidden="true" className={`absolute inset-x-6 bottom-0 h-1 origin-left scale-x-0 rounded-full transition-transform duration-500 group-hover:scale-x-100 ${idx === 0 ? 'bg-white/70' : 'bg-[linear-gradient(90deg,#146C7E,#57C4CE)]'}`} />
+                </article>
               </StaggerItem>
-            )
-          )}
-        </StaggerGroup>
+            ))}
+          </StaggerGroup>
+        </div>
       </div>
     </section>
   );

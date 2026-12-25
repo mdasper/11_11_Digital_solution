@@ -4,7 +4,7 @@
  * automatically when the visitor prefers reduced motion.
  */
 export const EFFECTS_CONFIG = {
-  customCursor: true,
+  customCursor: false,
   twinBarRail: true,
   footerConfetti: true,
   whatsappFloat: true,

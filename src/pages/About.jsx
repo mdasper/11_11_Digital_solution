@@ -5,7 +5,7 @@ import { MapPin } from 'lucide-react';
 import { ABOUT_DATA } from '@/data/about';
 import founderImg from '@/assets/founder-asper.jpg';
 import aboutHeroImg from '@/assets/unique/b-about-hero.jpg';
-import aboutStoryImg from '@/assets/unique/b-about-story.jpg';
+import aboutStoryImg from '@/assets/unique/v18-about-one-team.jpg';
 import valueDetailImg from '@/assets/unique/b-about-value-detail.jpg';
 import valueHeartImg from '@/assets/unique/b-about-value-heart.jpg';
 import valueHonestyImg from '@/assets/unique/b-about-value-honesty.jpg';
@@ -165,7 +165,7 @@ const About = () => {
           <div className="mt-12 grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12 lg:gap-8">
             <FadeUp className="lg:col-span-7">
               <figure className="group relative h-full min-h-[300px] overflow-hidden rounded-[28px] border border-steel/25 bg-navy shadow-[0_36px_76px_-36px_rgba(0,0,0,0.8)]">
-                <img src={aboutStoryImg} alt="The 11 11 team working together across web, marketing and video" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06] motion-reduce:transform-none motion-reduce:transition-none" />
+                <img src={aboutStoryImg} alt="One team planning website, ads and video together around one table" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06] motion-reduce:transform-none motion-reduce:transition-none" />
                 <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,transparent_50%,rgba(14,34,56,0.72)_100%)]" />
                 <figcaption className="absolute bottom-5 left-5 rounded-full bg-white/15 px-3.5 py-1.5 font-body text-[11px] font-semibold uppercase tracking-[0.14em] text-white ring-1 ring-white/30 backdrop-blur-md">
                   All Under One Roof
@@ -375,29 +375,42 @@ const About = () => {
             <div className="lg:col-span-7">
               <FadeUp>
                 <Eyebrow>{ABOUT_DATA.founder.eyebrow}</Eyebrow>
-                <LetterStream as="h2" className="mt-5 font-display text-3xl font-bold leading-[1.05] tracking-[-0.03em] text-navy sm:text-4xl lg:text-[2.75rem]">
+                <LetterStream as="h2" className="mt-5 font-display text-4xl font-extrabold leading-[1.02] tracking-[-0.03em] text-[#0B2A4A] sm:text-5xl lg:text-[3.4rem]">
                   {ABOUT_DATA.founder.headline}
                 </LetterStream>
               </FadeUp>
 
               <FadeUp delay={0.08}>
-                <blockquote className="relative mt-8 rounded-[28px] border border-steel/40 bg-cloud/70 p-7 sm:p-8">
+                <blockquote className="relative mt-9 rounded-[28px] border-2 border-teal/35 bg-[linear-gradient(135deg,#EAF6F8,#FFFFFF_55%,#FFF7E6)] p-8 shadow-[0_28px_60px_-30px_rgba(20,108,126,0.55)] sm:p-10">
                   <span aria-hidden="true" className="absolute -top-5 left-6 flex h-10 w-10 items-center justify-center rounded-full bg-[linear-gradient(135deg,#146C7E,#1D3550)] font-display text-2xl font-bold leading-none text-white shadow-[0_14px_30px_-12px_rgba(29,53,80,0.8)]">
                     &ldquo;
                   </span>
-                  <p className="font-display text-lg font-semibold leading-relaxed tracking-[-0.01em] text-navy sm:text-xl">
+                  <p className="font-display text-[1.45rem] font-extrabold leading-snug tracking-[-0.015em] text-[#0B2A4A] sm:text-[1.75rem]">
                     {ABOUT_DATA.founder.quote}
                   </p>
                 </blockquote>
+                <div className="mt-6 space-y-3 border-t border-teal/20 pt-6">
+                  {ABOUT_DATA.founder.quoteLines.map((line) => (
+                    <p key={line} className="font-display text-lg font-bold leading-snug text-[#146C7E] sm:text-xl">
+                      “{line}”
+                    </p>
+                  ))}
+                </div>
               </FadeUp>
 
-              <StaggerGroup className="mt-8 space-y-4">
+              <StaggerGroup className="mt-9 space-y-5">
                 {ABOUT_DATA.founder.letter.map((para, idx) => (
                   <StaggerItem key={idx}>
-                    <p className="font-body text-base leading-relaxed text-navy/80">{para}</p>
+                    <p className="font-body text-[1.075rem] font-medium leading-[1.85] text-[#173A5E] sm:text-lg">{para}</p>
                   </StaggerItem>
                 ))}
               </StaggerGroup>
+              <FadeUp delay={0.1}>
+                <p className="mt-8 font-display text-xl font-extrabold text-[#0B2A4A]">
+                  — {ABOUT_DATA.founder.name}
+                  <span className="mt-1 block font-body text-sm font-bold uppercase tracking-[0.16em] text-[#146C7E]">Founder, 11 11 Digital Solutions</span>
+                </p>
+              </FadeUp>
 
             </div>
           </div>
@@ -410,7 +423,7 @@ const About = () => {
           <FadeUp>
             <Eyebrow dark>Inside Our Studio</Eyebrow>
             <LetterStream as="h2" className="mt-5 font-display text-3xl font-bold leading-[1.05] tracking-[-0.03em] text-white sm:text-4xl">
-              A look inside our studio.
+              Where websites, ads and reels come to life.
             </LetterStream>
           </FadeUp>
         </div>
@@ -441,7 +454,7 @@ const About = () => {
         ) : (
           <div className="relative [mask-image:linear-gradient(90deg,transparent,black_6%,black_94%,transparent)]">
             <style>{`@keyframes about-gallery-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}`}</style>
-            <div className="flex w-max gap-4 pr-4 [animation:about-gallery-marquee_64s_linear_infinite] hover:[animation-play-state:paused] sm:gap-5 sm:pr-5">
+            <div className="flex w-max gap-4 pr-4 [animation:about-gallery-marquee_38s_linear_infinite] hover:[animation-play-state:paused] sm:gap-5 sm:pr-5">
               {[...GALLERY, ...GALLERY].map((frame, idx) => (
                 <figure
                   key={`${frame.label}-${idx}`}
@@ -451,7 +464,7 @@ const About = () => {
                   <img
                     src={frame.src}
                     alt={idx >= GALLERY.length ? '' : frame.alt}
-                    loading="lazy"
+                    loading="eager"
                     decoding="async"
                     className="h-full w-full object-cover transition-transform duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.09] motion-reduce:transform-none motion-reduce:transition-none"
                   />
@@ -467,6 +480,18 @@ const About = () => {
             </div>
           </div>
         )}
+        <div className="relative mt-8 overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_8%,black_92%,transparent)]">
+          <style>{`@keyframes about-studio-pills{from{transform:translateX(-50%)}to{transform:translateX(0)}}`}</style>
+          <div className="flex w-max gap-3 pr-3 [animation:about-studio-pills_28s_linear_infinite] hover:[animation-play-state:paused]">
+            {[...Array(2)].flatMap((_, copy) =>
+              ['Website Development','Digital Marketing','Reels Production','Video Editing','One Team','Clear Prices','Made For Phones','Honest Timelines','Support After Launch'].map((label) => (
+                <span key={`${copy}-${label}`} aria-hidden={copy === 1} className="shrink-0 rounded-full border border-teal/40 bg-white/[0.07] px-5 py-2.5 font-body text-sm font-bold uppercase tracking-[0.12em] text-[#A9E6EE] backdrop-blur-md">
+                  {label}
+                </span>
+              ))
+            )}
+          </div>
+        </div>
       </section>
 
       <FreeAuditCTA images={[ctaImg1, ctaImg2, ctaImg3]}

@@ -266,7 +266,7 @@ export const Navbar = () => {
 
                       <AnimatePresence>
                         {servicesOpen && (
-                          <div className="absolute left-1/2 top-full z-50 w-[540px] max-w-[calc(100vw-2rem)] -translate-x-1/2 pt-3">
+                          <div className="absolute left-1/2 top-full z-50 w-[320px] max-w-[calc(100vw-2rem)] -translate-x-1/2 pt-3">
                           <motion.div
                             initial={
                               reducedMotion
@@ -281,10 +281,10 @@ export const Navbar = () => {
                             }
                             transition={{ duration: DURATION.fast, ease: EASE.out }}
                           >
-                            <div className="glass-light relative grid grid-cols-12 gap-3 overflow-hidden rounded-[24px] bg-white/[0.97] p-3 shadow-lift">
+                            <div className="glass-light relative overflow-hidden rounded-[24px] bg-white/[0.98] p-2 shadow-lift">
                               <div className="hairline-grad pointer-events-none absolute inset-x-8 top-0" aria-hidden="true" />
 
-                              <div className="col-span-8 flex flex-col gap-1">
+                              <div className="flex flex-col gap-1">
                                 {SERVICES_MEGA_MENU.map((service, idx) => (
                                   <Link
                                     key={service.href}
@@ -315,30 +315,6 @@ export const Navbar = () => {
                                 ))}
                               </div>
 
-                              {/* Preview pane */}
-                              <div className="relative col-span-4 flex flex-col justify-between overflow-hidden rounded-2xl bg-dark-grad p-3.5 text-white">
-                                <div
-                                  className="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-teal-vivid/40 blur-2xl"
-                                  aria-hidden="true"
-                                />
-                                <span className="relative flex h-8 w-8 items-center justify-center rounded-lg border border-steel/30 bg-white/10 text-steel">
-                                  {iconMap[SERVICES_MEGA_MENU[hoveredServiceIdx]?.icon]}
-                                </span>
-                                <motion.div
-                                  key={hoveredServiceIdx}
-                                  initial={reducedMotion ? false : { opacity: 0, y: 8 }}
-                                  animate={{ opacity: 1, y: 0 }}
-                                  transition={{ duration: 0.22, ease: EASE.out }}
-                                  className="relative"
-                                >
-                                  <span className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-highlight">
-                                    {SERVICES_MEGA_MENU[hoveredServiceIdx]?.badge}
-                                  </span>
-                                  <p className="text-xs leading-relaxed text-white/85">
-                                    {SERVICES_MEGA_MENU[hoveredServiceIdx]?.description}
-                                  </p>
-                                </motion.div>
-                              </div>
                             </div>
                           </motion.div>
                           </div>

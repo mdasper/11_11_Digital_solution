@@ -55,3 +55,5 @@ CTA image source pages:
 
 ## What We Do related service images (2026-12-25)
 Pexels photo IDs: websites 3584998/34803966, marketing 6476247/590041, reels 8359967/6333683, editing 11553189/8102691; services reels 17094499/13929352/13929364, services editing 8102676/8100053/29505140; detail heroes reels 4910386, editing 8100339.
+
+- `v18-about-one-team.jpg` — Pexels photo 6476254 (Why We Started, 2026-12-25). How We Work, journey and client-review v18 images are AI-generated for this site.

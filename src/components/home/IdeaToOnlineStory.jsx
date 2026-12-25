@@ -5,11 +5,11 @@ import { AmbientBackground, Eyebrow, GRADIENT_TEXT } from '@/components/home/pre
 import { FadeUp } from '@/components/motion/FadeUp';
 import { LetterStream } from '@/components/motion/LetterStream';
 
-import journeyMessage from '@/assets/unique/d-journey-message.jpg';
-import journeyCall from '@/assets/unique/d-journey-call.jpg';
-import journeyBuild from '@/assets/unique/d-journey-build.jpg';
-import journeyLaunch from '@/assets/unique/d-journey-launch.jpg';
-import journeySupport from '@/assets/unique/d-journey-support.jpg';
+import journeyMessage from '@/assets/unique/v18-journey-message.jpg';
+import journeyCall from '@/assets/unique/v18-journey-call.jpg';
+import journeyBuild from '@/assets/unique/v18-journey-build.jpg';
+import journeyLaunch from '@/assets/unique/v18-journey-launch.jpg';
+import journeySupport from '@/assets/unique/v18-journey-support.jpg';
 
 const STEPS = [
   {
@@ -17,7 +17,7 @@ const STEPS = [
     title: 'You Message Us',
     caption: 'Send a WhatsApp message or fill the form. Tell us about your business in your own words.',
     image: journeyMessage,
-    alt: 'Customer sending a message from a smartphone',
+    alt: 'Shop owner sending a chat message from his smartphone',
     Icon: MessageCircle,
   },
   {
@@ -25,7 +25,7 @@ const STEPS = [
     title: 'Free Call, Clear Quote',
     caption: 'We talk, understand what you need, and give one clear price. No hidden fees, no pressure.',
     image: journeyCall,
-    alt: 'Team discussing a project plan on laptops',
+    alt: 'Consultant on a free call with a clear quotation on the desk',
     Icon: PhoneCall,
   },
   {
@@ -33,7 +33,7 @@ const STEPS = [
     title: 'We Build, You Watch',
     caption: 'Our team builds your website, ads and reels, and shows you the progress as it happens.',
     image: journeyBuild,
-    alt: 'Team planning and building a project together',
+    alt: 'Team building a website and filming a reel together',
     Icon: Hammer,
   },
   {
@@ -41,7 +41,7 @@ const STEPS = [
     title: 'You Approve, We Launch',
     caption: 'You check everything first. Only when you are happy do we put it live for customers.',
     image: journeyLaunch,
-    alt: 'Laptop dashboard showing a launched business growing',
+    alt: 'Client giving thumbs up approving his website launch on a laptop',
     Icon: Rocket,
   },
   {
@@ -49,7 +49,7 @@ const STEPS = [
     title: 'We Stay With You',
     caption: 'After launch we keep helping with updates, ads and videos, so your business keeps growing.',
     image: journeySupport,
-    alt: 'Handshake showing long-term support and partnership',
+    alt: 'Consultant supporting the client with updates and growth after launch',
     Icon: HeartHandshake,
   },
 ];

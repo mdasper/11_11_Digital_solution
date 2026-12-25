@@ -58,10 +58,15 @@ export const ABOUT_DATA = {
     location: 'Tamil Nadu, India',
     headline: 'First impressions decide everything.',
     quote:
-      'When someone opens your website or watches your reel, they decide in seconds whether to stay. We make those seconds count.',
+      'When someone opens your website or watches your reel, they decide in seconds whether to stay, trust you, or scroll away. We make those seconds count.',
+    quoteLines: [
+      'Your website is your first handshake. We make it warm, clear and impossible to ignore.',
+      'Good design is not decoration. It is trust, built one honest detail at a time.',
+    ],
     letter: [
-      'When I started 11 11 Digital Solutions, my goal was simple: give growing businesses a great website, thoughtful design and in-house video, without big-agency prices and delays.',
-      'When you work with us, you talk directly to me from day one. No confusion, no passing you around, and no ready-made templates.',
+      'When I started 11 11 Digital Solutions, my goal was simple: give growing businesses a great website, thoughtful design and in-house video, without big-agency prices and delays. A small business should look as confident online as it feels in real life.',
+      'That is why we plan your website, ads and videos together, as one story. The same colours, the same voice, the same promise, everywhere your customer meets you. Nothing feels copied, and nothing feels lost in between.',
+      'When you work with us, you talk directly to me from day one. No confusion, no passing you around, and no ready-made templates. We listen first, explain in simple words, show you the progress, and stay with you after launch too.',
     ],
   },
   tools: [

@@ -8,17 +8,17 @@ import discoverSvg from '@/assets/process/discover.svg';
 import designSvg from '@/assets/process/design.svg';
 import buildSvg from '@/assets/process/build.svg';
 import launchSvg from '@/assets/process/launch.svg';
-import processListenImg from '@/assets/unique/c-process-listen.jpg';
-import processDesignImg from '@/assets/unique/c-process-design.jpg';
-import processBuildImg from '@/assets/unique/c-process-build.jpg';
-import processLaunchImg from '@/assets/unique/c-process-launch.jpg';
+import processListenImg from '@/assets/unique/v18-process-listen.jpg';
+import processDesignImg from '@/assets/unique/v18-process-design.jpg';
+import processBuildImg from '@/assets/unique/v18-process-build.jpg';
+import processLaunchImg from '@/assets/unique/v18-process-launch.jpg';
 
 const STEPS = [
   {
     number: '01',
     title: 'Listen',
     photo: processListenImg,
-    photoAlt: 'Team discovering project goals around a table with laptops',
+    photoAlt: 'Consultant listening to a client on a video call and noting their goals',
     description:
       'We listen first. We learn about your business, your customers and your goals.',
     icon: discoverSvg,
@@ -27,7 +27,7 @@ const STEPS = [
     number: '02',
     title: 'Design',
     photo: processDesignImg,
-    photoAlt: 'Designer desk with sketches and design tools seen from above',
+    photoAlt: 'Designer creating a website layout with colour swatches and sketches',
     description:
       'We design the look, the words and the movement, made to fit your brand.',
     icon: designSvg,
@@ -36,7 +36,7 @@ const STEPS = [
     number: '03',
     title: 'Build',
     photo: processBuildImg,
-    photoAlt: 'Developer building the website on a laptop beside a phone',
+    photoAlt: 'Developer building a website with code and live preview on dual monitors',
     description:
       'We build your website, videos and ads, all in one consistent style.',
     icon: buildSvg,
@@ -45,7 +45,7 @@ const STEPS = [
     number: '04',
     title: 'Launch and Grow',
     photo: processLaunchImg,
-    photoAlt: 'Shaking hands with the client at launch',
+    photoAlt: 'Client and team celebrating website launch day with a handshake',
     description:
       'We test everything, go live, and stay with you as you grow.',
     icon: launchSvg,

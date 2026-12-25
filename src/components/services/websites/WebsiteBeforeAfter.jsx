@@ -1,77 +1,64 @@
 import React from 'react';
-import { BeforeAfterSlider } from '@/components/ui/BeforeAfterSlider';
 import { SectionHeader } from '@/components/services/ServiceDetailSections';
 import { FadeUp } from '@/components/motion/FadeUp';
-import beforeafterDeskImg from '@/assets/unique/c-beforeafter-desk.jpg';
+import customImg from '@/assets/unique/v18-process-design.jpg';
+
+const BrowserDots = ({ dark = false }) => (
+  <span className="flex gap-1.5" aria-hidden="true">
+    {[0,1,2].map(i => <span key={i} className={`h-2.5 w-2.5 rounded-full ${dark ? 'bg-white/35' : 'bg-gray-300'}`} />)}
+  </span>
+);
 
 export function WebsiteBeforeAfter() {
   return (
     <section data-theme="dark" className="relative overflow-hidden bg-midnight py-16 text-white sm:py-24">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-44 bottom-0 h-96 w-96 rounded-full bg-teal/20 blur-3xl"
-      />
+      <div aria-hidden="true" className="pointer-events-none absolute -left-44 bottom-0 h-96 w-96 rounded-full bg-teal/20 blur-3xl" />
       <div className="relative w-full px-[clamp(1.25rem,4vw,4.5rem)]">
         <SectionHeader eyebrow="See the Difference" title="A basic template vs. a website made for you." dark />
-
         <FadeUp y={36}>
-          <BeforeAfterSlider
-            ariaLabel="Compare basic layout and 11 11 custom design"
-            after={
-              <div className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-[linear-gradient(145deg,#1D3550_0%,#0E2238_100%)] p-6 text-white sm:p-10">
-                <img
-                  src={beforeafterDeskImg}
-                  alt=""
-                  aria-hidden="true"
-                  loading="lazy"
-                  decoding="async"
-                  className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-70"
-                />
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-[linear-gradient(120deg,rgba(14,34,56,0.88)_0%,rgba(29,53,80,0.66)_52%,rgba(20,108,126,0.32)_100%)]"
-                />
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-teal/35 blur-3xl"
-                />
-                <div className="relative flex items-center justify-between gap-3">
-                  <span className="font-display text-sm font-bold tracking-[0.14em] text-steel">
-                    11 11 CUSTOM
-                  </span>
-                  <span className="rounded-full bg-teal/30 px-3 py-1 font-body text-xs font-semibold ring-1 ring-steel/40">
-                    Made for You
-                  </span>
+          <div className="grid gap-5 lg:grid-cols-2">
+            <div className="min-h-[380px] overflow-hidden rounded-[28px] ring-1 ring-white/15">
+              <div className="flex h-full w-full flex-col bg-[#E8E8E6] p-4 text-gray-500 sm:p-7">
+                <div className="mb-4 flex items-center justify-between rounded-lg bg-white px-3 py-2 ring-1 ring-gray-300">
+                  <BrowserDots />
+                  <span className="rounded bg-gray-100 px-3 py-1 font-mono text-[10px] text-gray-400">your-business.template-site.com</span>
+                  <span className="rounded-full bg-gray-200 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-gray-500">Basic Template</span>
                 </div>
-                <div className="relative max-w-md space-y-4">
-                  <span
-                    aria-hidden="true"
-                    className="block h-1 w-16 rounded-full bg-[linear-gradient(90deg,#146C7E,#A9CBDD)]"
-                  />
-                  <div className="font-display text-2xl font-bold leading-tight tracking-[-0.025em] sm:text-4xl">
-                    Clear hierarchy &amp; purposeful motion.
+                <div className="flex flex-1 flex-col items-center justify-center text-center">
+                  <p className="font-serif text-2xl text-gray-500 sm:text-4xl">Welcome to Our Website</p>
+                  <p className="mt-3 max-w-sm text-xs leading-relaxed text-gray-400 sm:text-sm">Lorem ipsum dolor sit amet. Same layout, same words and same grey boxes as thousands of other businesses.</p>
+                  <div className="mt-5 grid w-full max-w-md grid-cols-3 gap-2">
+                    {[0,1,2].map(i => <div key={i} className="h-16 rounded bg-gray-300/80 sm:h-20" />)}
                   </div>
-                  <div className="inline-flex rounded-full bg-white px-5 py-2 font-body text-xs font-semibold text-navy shadow-[0_14px_30px_-14px_rgba(255,255,255,0.6)]">
-                    Start Your Project
-                  </div>
+                  <span className="mt-5 rounded border border-gray-400 px-4 py-1.5 text-xs text-gray-500">Click Here</span>
+                  <p className="mt-4 text-[11px] font-semibold uppercase tracking-wider text-gray-400">Looks like everyone else · Hard to trust · Easy to forget</p>
                 </div>
               </div>
-            }
-            before={
-              <div className="flex h-full w-full flex-col justify-between bg-gray-100 p-6 text-gray-600 sm:p-10">
-                <span className="font-mono text-xs uppercase tracking-wider text-gray-500">
-                  Basic Template
-                </span>
-                <div className="max-w-sm space-y-2.5">
-                  <div className="h-6 w-48 max-w-full rounded bg-gray-300" />
-                  <div className="h-3 w-64 max-w-full rounded bg-gray-200" />
-                  <div className="h-3 w-52 max-w-full rounded bg-gray-200" />
-                  <div className="mt-3 h-8 w-28 rounded bg-gray-300" />
+            </div>
+            <div className="min-h-[380px] overflow-hidden rounded-[28px] shadow-[0_30px_70px_-30px_rgba(20,108,126,0.8)] ring-1 ring-teal/50">
+              <div className="relative flex h-full w-full flex-col overflow-hidden bg-[linear-gradient(145deg,#0E2238,#146C7E)] p-4 text-white sm:p-7">
+                <img src={customImg} alt="" aria-hidden="true" loading="eager" decoding="async" className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-55" />
+                <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(100deg,rgba(10,26,44,0.94)_0%,rgba(14,34,56,0.78)_55%,rgba(20,108,126,0.35)_100%)]" />
+                <div className="relative mb-4 flex items-center justify-between rounded-lg bg-white/10 px-3 py-2 ring-1 ring-white/25 backdrop-blur-md">
+                  <BrowserDots dark />
+                  <span className="rounded bg-white/15 px-3 py-1 font-mono text-[10px] text-white">yourbusiness.com</span>
+                  <span className="rounded-full bg-teal px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white">Made for You</span>
+                </div>
+                <div className="relative flex flex-1 flex-col justify-center">
+                  <span className="mb-3 text-[11px] font-bold uppercase tracking-[0.2em] text-[#8FD8E2]">Your brand · Your story · Your customers</span>
+                  <p className="max-w-xl font-display text-3xl font-extrabold leading-[1.02] tracking-tight sm:text-5xl">A website people remember, trust and act on.</p>
+                  <p className="mt-3 max-w-md text-sm leading-relaxed text-white/85">Clear words, beautiful design and one easy next step — made only for your business.</p>
+                  <div className="mt-5 flex flex-wrap gap-2.5">
+                    <span className="rounded-full bg-white px-5 py-2.5 text-xs font-bold text-navy">Get a Free Quote</span>
+                    <span className="rounded-full border border-white/40 bg-white/10 px-5 py-2.5 text-xs font-bold text-white backdrop-blur-md">WhatsApp Us</span>
+                  </div>
+                  <p className="mt-4 text-[11px] font-semibold uppercase tracking-wider text-[#A9E6EE]">Fast on phones · Clear prices · Easy to contact</p>
                 </div>
               </div>
-            }
-          />
+            </div>
+          </div>
         </FadeUp>
+        <p className="mt-5 text-center font-body text-sm text-steel">Left: a dull basic template anyone can copy. Right: a premium website made only for your business.</p>
       </div>
     </section>
   );

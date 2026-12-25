@@ -7,8 +7,7 @@ import { AmbientBackground, Eyebrow, GRADIENT_TEXT_LIGHT } from '@/components/ho
 import { FadeUp } from '@/components/motion/FadeUp';
 import { LetterStream } from '@/components/motion/LetterStream';
 import { EASE } from '@/lib/motion';
-import consultantImg from '@/assets/unique/a-testimonial-consultant.jpg';
-import meetingImg from '@/assets/unique/a-testimonial-meeting.jpg';
+import consultantImg from '@/assets/unique/v18-client-review.jpg';
 
 export const TestimonialsCarousel = () => {
   // All five clients get a slide. Only JB Healthcare is verified so far;
@@ -87,7 +86,7 @@ export const TestimonialsCarousel = () => {
             <figure className="relative h-full min-h-[240px] overflow-hidden rounded-[30px] shadow-[0_36px_80px_-36px_rgba(0,0,0,0.75)] ring-1 ring-white/15">
               <img
                 src={consultantImg}
-                alt="A consultant discussing a digital project at a desk"
+                alt="Happy client giving a five-star review on her phone beside the agency consultant"
                 loading="lazy"
                 decoding="async"
                 className="absolute inset-0 h-full w-full object-cover object-center"
@@ -96,16 +95,8 @@ export const TestimonialsCarousel = () => {
                 aria-hidden="true"
                 className="absolute inset-0 bg-[linear-gradient(200deg,rgba(20,108,126,0.08)_0%,transparent_42%,rgba(10,26,44,0.78)_100%)]"
               />
-              <img
-                src={meetingImg}
-                alt=""
-                aria-hidden="true"
-                loading="lazy"
-                decoding="async"
-                className="absolute bottom-20 right-5 hidden aspect-[4/3] w-32 rotate-3 rounded-2xl border-2 border-white/85 object-cover shadow-[0_24px_48px_-20px_rgba(0,0,0,0.75)] sm:block lg:w-36"
-              />
               <figcaption className="absolute inset-x-0 bottom-0 flex flex-wrap items-center gap-2 p-5 sm:p-6">
-                {['Websites', 'Marketing', 'Reels'].map((label) => (
+                {['5-Star Reviews', 'Happy Clients', 'Real Stories'].map((label) => (
                   <span
                     key={label}
                     className="rounded-full border border-white/35 bg-midnight/45 px-3 py-1 font-body text-[11px] font-bold uppercase tracking-[0.14em] text-white backdrop-blur-md"
