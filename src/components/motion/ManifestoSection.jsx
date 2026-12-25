@@ -29,7 +29,7 @@ const STRIP_PHOTOS = [
   {
     src: manifestoStripAdsImg,
     label: 'Ads that work',
-    alt: 'Online marketing campaign being reviewed on a tablet',
+    alt: 'Marketing team reviewing colourful campaign dashboards, charts and laptops around a table',
   },
 ];
 
@@ -153,7 +153,7 @@ export default function ManifestoSection() {
               <img
                 src={photo.src}
                 alt={photo.alt}
-                loading="lazy"
+                loading="eager"
                 decoding="async"
                 className="h-full w-full object-cover transition-transform duration-[1100ms] ease-out motion-safe:group-hover:scale-110"
               />

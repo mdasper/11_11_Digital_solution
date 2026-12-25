@@ -51,3 +51,4 @@ CTA image source pages:
 - `d-cta-work-1.jpg` — https://modeling-start.co.uk/
 - `d-cta-work-2.jpg` — https://ifreephoto.com/search.php?query=storting
 - `d-cta-work-3.jpg` — https://smartwealthlane.blogspot.com/2025/11/step-by-step-guide-to-start-freelancing.html
+- `c-manifesto-strip-ads.jpg` — Pexels photo 6476260 (replaced plain image 2026-12-25)
