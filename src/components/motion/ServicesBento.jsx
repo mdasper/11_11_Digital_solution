@@ -4,7 +4,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { SERVICES } from '@/data/services';
 import { gsap } from '@/lib/gsap';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
-import { AmbientBackground, Eyebrow, GRADIENT_TEXT, ShineSweep } from '@/components/home/premium';
+import { AmbientBackground, Eyebrow } from '@/components/home/premium';
 import { FadeUp } from '@/components/motion/FadeUp';
 import { LetterStream } from '@/components/motion/LetterStream';
 import bentoWebsitesMainImg from '@/assets/unique/c-bento-websites-main.jpg';
@@ -92,118 +92,9 @@ const CARD_THEMES = [
   },
 ];
 
-function WebsitesVisual({ active }) {
-  return (
-    <div className="flex h-full w-full select-none flex-col justify-between p-4 sm:p-5">
-      <div className="flex items-center gap-1.5 border-b border-white/20 pb-3">
-        <span className="h-2.5 w-2.5 rounded-full bg-white/50" />
-        <span className="h-2.5 w-2.5 rounded-full bg-white/35" />
-        <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
-        <div className="ml-2 h-3.5 max-w-[140px] flex-1 rounded-full bg-white/25" />
-      </div>
-      <div className="grid flex-1 grid-cols-12 items-center gap-2.5 pt-3">
-        <div className={`col-span-12 h-10 rounded-lg border border-teal/50 bg-teal/40 backdrop-blur-sm transition-all duration-700 ${active ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-40'}`} />
-        <div className={`col-span-7 h-16 rounded-lg bg-white/25 backdrop-blur-sm transition-all delay-150 duration-700 ${active ? 'translate-x-0 opacity-100' : '-translate-x-3 opacity-40'}`} />
-        <div className={`col-span-5 h-16 rounded-lg border border-steel/60 bg-steel/45 backdrop-blur-sm transition-all delay-300 duration-700 ${active ? 'translate-x-0 opacity-100' : 'translate-x-3 opacity-40'}`} />
-        <div className={`col-span-4 h-8 rounded-md bg-white/25 transition-all delay-300 duration-700 ${active ? 'scale-100 opacity-100' : 'scale-95 opacity-40'}`} />
-        <div className={`col-span-4 h-8 rounded-md bg-white/25 transition-all delay-500 duration-700 ${active ? 'scale-100 opacity-100' : 'scale-95 opacity-40'}`} />
-        <div className={`col-span-4 h-8 rounded-md bg-teal/50 transition-all delay-500 duration-700 ${active ? 'scale-100 opacity-100' : 'scale-95 opacity-40'}`} />
-      </div>
-    </div>
-  );
-}
-
-function MarketingVisual({ active }) {
-  return (
-    <div className="relative flex h-full w-full select-none items-center justify-center overflow-hidden p-4 sm:p-5">
-      <svg viewBox="0 0 260 130" className="h-full w-full overflow-visible" aria-hidden="true">
-        <path d="M10 110 H250" stroke="white" strokeOpacity="0.35" strokeWidth="1.5" />
-        <path d="M10 75 H250" stroke="white" strokeOpacity="0.25" strokeDasharray="4 4" strokeWidth="1" />
-        <path d="M10 40 H250" stroke="white" strokeOpacity="0.25" strokeDasharray="4 4" strokeWidth="1" />
-        <path
-          d="M16 102 C56 96, 76 68, 112 72 C148 76, 174 38, 242 22"
-          fill="none"
-          stroke="white"
-          strokeWidth="3.5"
-          strokeLinecap="round"
-          strokeDasharray="280"
-          strokeDashoffset={active ? '0' : '280'}
-          style={{ transition: 'stroke-dashoffset 1.2s cubic-bezier(0.22, 1, 0.36, 1)', filter: 'drop-shadow(0 4px 10px rgba(14,34,56,0.45))' }}
-        />
-        <circle cx="242" cy="22" r="5" fill="white" className={active ? 'opacity-100 transition-opacity delay-700 duration-500' : 'opacity-0'} />
-      </svg>
-      <div className={`absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-[11px] font-semibold text-navy shadow-md transition-all duration-700 ${active ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0'}`}>
-        Ad is Live
-      </div>
-      <div className={`absolute bottom-4 right-4 rounded-full bg-midnight px-3 py-1 text-[11px] font-semibold text-white shadow-md transition-all delay-300 duration-700 ${active ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0'}`}>
-        New Enquiry Received
-      </div>
-    </div>
-  );
-}
-
-function ReelsVisual({ active }) {
-  return (
-    <div className="flex h-full w-full select-none items-center justify-center p-4">
-      <div className="relative h-44 w-28 overflow-hidden rounded-[1.5rem] border-2 border-white/40 bg-midnight/60 p-2 shadow-2xl backdrop-blur-md sm:h-48 sm:w-32">
-        <div className="mx-auto mb-1.5 h-1 w-8 rounded-full bg-white/40" />
-        <div className={`space-y-2 transition-transform duration-1000 ease-out ${active ? '-translate-y-6' : 'translate-y-0'}`}>
-          <div className="flex h-20 items-end rounded-xl border border-white/25 bg-white/20 p-2">
-            <span className="h-1.5 w-10 rounded-full bg-white/80" />
-          </div>
-          <div className="flex h-20 items-end rounded-xl border border-steel/50 bg-steel/40 p-2">
-            <span className="h-1.5 w-12 rounded-full bg-white/90" />
-          </div>
-          <div className="flex h-20 items-end rounded-xl border border-white/25 bg-white/15 p-2">
-            <span className="h-1.5 w-8 rounded-full bg-white/80" />
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function EditingVisual({ active }) {
-  return (
-    <div className="relative flex h-full w-full select-none flex-col justify-center gap-3 overflow-hidden p-4 sm:p-5">
-      <div className={`absolute bottom-3 top-3 w-0.5 bg-white shadow-[0_0_10px_rgba(255,255,255,0.8)] transition-all duration-1000 ease-in-out ${active ? 'left-[72%]' : 'left-[18%]'}`}>
-        <div className="-ml-[4px] h-2.5 w-2.5 rounded-sm bg-white" />
-      </div>
-      <div className="flex items-center gap-2">
-        <div className={`h-7 rounded-md border border-white/25 bg-teal/80 backdrop-blur-sm transition-all duration-700 ${active ? 'w-20 translate-x-0' : 'w-16 -translate-x-2'}`} />
-        <div className={`h-7 rounded-md border border-white/25 bg-steel/70 backdrop-blur-sm transition-all delay-150 duration-700 ${active ? 'w-24 translate-x-0' : 'w-20 translate-x-2'}`} />
-      </div>
-      <div className="flex items-center gap-2 pl-6">
-        <div className={`h-6 rounded-md border border-white/25 bg-white/35 backdrop-blur-sm transition-all delay-200 duration-700 ${active ? 'w-28 translate-x-0' : 'w-20 translate-x-3'}`} />
-        <div className={`h-6 rounded-md border border-white/25 bg-teal/60 backdrop-blur-sm transition-all delay-300 duration-700 ${active ? 'w-14 translate-x-0' : 'w-12 -translate-x-2'}`} />
-      </div>
-      <div className="flex h-4 items-center gap-1 rounded bg-midnight/40 px-2 backdrop-blur-sm">
-        {[40, 75, 55, 90, 60, 80, 45, 70, 85, 50, 65, 40].map((h, i) => (
-          <span key={i} className="flex-1 rounded-full bg-steel" style={{ height: `${h}%` }} />
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function ServiceVisual({ id, active }) {
-  switch (id) {
-    case 'websites':
-      return <WebsitesVisual active={active} />;
-    case 'marketing':
-      return <MarketingVisual active={active} />;
-    case 'reels':
-      return <ReelsVisual active={active} />;
-    case 'editing':
-    default:
-      return <EditingVisual active={active} />;
-  }
-}
-
 export const ServicesBento = () => {
   const sectionRef = useRef(null);
   const cardRefs = useRef([]);
-  const [visibleCards, setVisibleCards] = useState({});
   const [canStick, setCanStick] = useState(false);
   const reducedMotion = useReducedMotion();
 
@@ -212,21 +103,6 @@ export const ServicesBento = () => {
     checkViewport();
     window.addEventListener('resize', checkViewport);
     return () => window.removeEventListener('resize', checkViewport);
-  }, []);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          const id = entry.target.getAttribute('data-service-id');
-          if (!id) return;
-          setVisibleCards((prev) => ({ ...prev, [id]: entry.isIntersecting }));
-        });
-      },
-      { threshold: 0.25 }
-    );
-    cardRefs.current.forEach((el) => el && observer.observe(el));
-    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -275,7 +151,6 @@ export const ServicesBento = () => {
         <div className="space-y-6 sm:space-y-8">
           {SERVICES.map((service, index) => {
             const theme = CARD_THEMES[index % CARD_THEMES.length];
-            const isVisualActive = reducedMotion || Boolean(visibleCards[service.id]);
             const stickyTop = canStick ? `${88 + index * 20}px` : undefined;
 
             return (
@@ -339,7 +214,7 @@ export const ServicesBento = () => {
                   </div>
 
                   {/* Photo header (mobile) / photo panel (desktop): main real
-                      photo + inset photo, animated visual revealed on hover */}
+                      photo + inset photo, clean subtle zoom on hover */}
                   <div className="order-1 md:order-2 md:col-span-5">
                     {(() => {
                       const photo = SERVICE_PHOTOS[service.id];
@@ -350,17 +225,9 @@ export const ServicesBento = () => {
                             alt={photo ? photo.mainAlt : service.title}
                             loading="eager"
                             decoding="async"
-                            className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1100ms] ease-out motion-safe:group-hover:scale-110"
+                            className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1100ms] ease-out motion-safe:group-hover:scale-105"
                           />
                           <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,transparent_58%,rgba(16,42,68,0.68)_100%)]" />
-                          <ShineSweep />
-                          {/* Animated service visual, revealed over the photo on hover/focus */}
-                          <div
-                            aria-hidden="true"
-                            className="absolute inset-0 bg-midnight/40 text-white opacity-0 backdrop-blur-[2px] transition-opacity duration-500 group-hover:opacity-100 group-focus-within:opacity-100"
-                          >
-                            <ServiceVisual id={service.id} active={isVisualActive} />
-                          </div>
                           {photo && (
                             <img
                               src={photo.inset}
